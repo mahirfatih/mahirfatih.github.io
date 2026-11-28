@@ -225,10 +225,14 @@ mahirfatih.github.io/
 ├── fonts/                     # 50 self-hosted woff2 files (1.6 MB)
 │   └── LICENSES.md            # per-font license, copyright and upstream link + OFL-1.1 / MIT full text
 ├── images/                    # favicon.png · favicon.svg · og-image.png
+├── test/                      # zero-dependency runner + seven scopes (see test/README.md)
+│   ├── run.mjs                # single runner: --only, --list, --strict, --verbose
+│   ├── *.sh                   # one wrapper per scope; regression.sh runs everything
+│   └── lib/                   # harness, site/dom/server/browser helpers + suites/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-79 tracked files: ~1 910 lines of HTML/CSS/JS, 190 lines of content JSON, 50 font files, plus this README and its Turkish twin.
+100 tracked files: ~1 910 lines of HTML/CSS/JS, 190 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -341,6 +345,22 @@ Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfa
 - **Links:** `robots.txt`, `sitemap.xml`, `og-image` and every font path return HTTP 200 in production.
 - **Content keys:** every `data-i18n` key on both pages resolves in TR and EN — no empty or orphaned strings.
 
+<a id="tests"></a>
+
+### 🧪 Test suites
+
+`node test/run.mjs` runs seven scopes — **smoke, sanity, unit, ui, integration, e2e, regression** — in that order, cheap first. No build step and no devDependencies: the runner uses plain Node, a DOM stub and `http.server`; only `e2e` drives a browser (Playwright with the machine's Chrome). `test/regression.sh` is the release gate: it runs everything with `--strict`, so a skipped browser scope fails.
+
+| Scope | Gate | Covers |
+| :--- | :--- | :--- |
+| Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
+| Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
+| Integration | every change | real content through `i18n.js` + both designs; one formula text, two markups |
+| E2E | before release | real Chrome journeys, console/network clean, 11 viewport widths |
+| Regression | before release | no reintroduced duplication, true doc numbers, public surface |
+
+Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.
+
 ---
 
 <a id="documentation"></a>
@@ -348,6 +368,7 @@ Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfa
 ## 📚 Documentation
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 26 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
+- **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
 
 ---
 

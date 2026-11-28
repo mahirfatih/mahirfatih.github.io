@@ -1,0 +1,178 @@
+/* ==========================================================================
+   regression — the rules the repo must not drift away from.
+   The formula lives in one file; the documentation tells the truth; the
+   public pages are the ones the sitemap promises. These are the checks that
+   would have caught the duplication this refactor removed.
+   ========================================================================== */
+
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { PAGES, read, readJson, contentFiles, jsFiles, lineCount, keyPaths } from '../site.mjs';
+
+export const id = 'regression';
+export const title = 'single source, true documentation, public surface';
+export const scope = 'release-style pass';
+
+function git(root, args) {
+    try {
+        return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+    } catch (error) {
+        return null;
+    }
+}
+
+export async function run(t, context) {
+    const root = context.root;
+
+    /* ================= the formula has exactly one home ================= */
+    {
+        const formula = readJson(root, 'content/formula.json');
+        const blueprint = readJson(root, 'content/blueprint.json');
+        const terminalSource = read(root, 'js/terminal.js');
+
+        t.equal(blueprint.tr.formula, undefined, 'blueprint.json carries no formula object');
+        t.equal(blueprint.en.formula, undefined, 'blueprint.json carries no formula keys');
+
+        const strings = [];
+        for (const lang of ['tr', 'en']) {
+            for (const path of keyPaths(formula[lang], lang)) {
+                const value = path.split('.').reduce(function (node, key) {
+                    return node == null ? node : node[key];
+                }, formula);
+                if (typeof value === 'string' && value.length > 24) strings.push(value);
+            }
+        }
+        t.ok(strings.length >= 8, 'formula.json exposes its long strings for the check');
+
+        for (const value of strings) {
+            t.excludes(JSON.stringify(blueprint), value,
+                'blueprint.json does not repeat "' + value.slice(0, 32) + '…"');
+            t.excludes(terminalSource, value,
+                'terminal.js does not hardcode "' + value.slice(0, 32) + '…"');
+        }
+
+        /* both designs must still reference the shared keys */
+        for (const page of ['index.html', 'blueprint.html']) {
+            t.includes(read(root, page), 'formula', page + ' reads the shared formula');
+        }
+        t.includes(terminalSource, 'Site.data.formula', 'terminal.js reads content/formula.json');
+    }
+
+    /* ================= the public surface ================= */
+    {
+        const sitemap = read(root, 'sitemap.xml');
+        t.includes(sitemap, '<loc>https://mahirfatih.com/</loc>', 'sitemap lists the terminal page');
+        t.excludes(sitemap, 'blueprint.html', 'the noindex blueprint is not in the sitemap');
+
+        const robots = read(root, 'robots.txt');
+        t.includes(robots, 'Sitemap:', 'robots.txt points at the sitemap');
+
+        t.equal(read(root, 'CNAME').trim(), 'mahirfatih.com', 'CNAME points at the custom domain');
+
+        const blueprint = read(root, 'blueprint.html');
+        t.includes(blueprint, 'content="noindex, follow"', 'the blueprint stays out of the index');
+        t.includes(read(root, 'index.html'), 'content="index, follow"', 'the terminal page is indexable');
+    }
+
+    /* ================= documentation tells the truth ================= */
+    {
+        const readme = read(root, 'README.md');
+        const readmeTr = read(root, 'README.tr.md');
+
+        const fonts = readdirSync(join(root, 'fonts')).filter(function (file) { return file.slice(-6) === '.woff2'; });
+        t.equal(fonts.length, 50, 'fonts/ holds the 50 files the README promises');
+
+        const contentLines = contentFiles(root).reduce(function (sum, file) {
+            return sum + lineCount(read(root, 'content/' + file));
+        }, 0);
+        const codeLines = ['index.html', 'blueprint.html', '404.html']
+            .reduce(function (sum, file) { return sum + lineCount(read(root, file)); }, 0)
+            + readdirSync(join(root, 'css')).filter(function (f) { return f.slice(-4) === '.css'; })
+                .reduce(function (sum, file) { return sum + lineCount(read(root, 'css/' + file)); }, 0)
+            + jsFiles(root).reduce(function (sum, file) { return sum + lineCount(read(root, 'js/' + file)); }, 0);
+
+        t.includes(readme, String(contentLines) + ' lines of content JSON',
+            'README.md states the real content line count (' + contentLines + ')');
+        t.includes(readmeTr, String(contentLines) + ' satır içerik JSON',
+            'README.tr.md states the real content line count (' + contentLines + ')');
+
+        /* the code figure is rounded in prose: check it is within 30 lines */
+        const claimed = readme.match(/~?([\d\s]+) lines of HTML\/CSS\/JS/);
+        if (claimed) {
+            const number = Number(claimed[1].replace(/\s/g, ''));
+            t.ok(Math.abs(number - codeLines) <= 30,
+                'README.md code line count is within 30 of reality (' + number + ' vs ' + codeLines + ')');
+        } else {
+            t.fail('README.md states a code line count');
+        }
+
+        /* tracked-file count is only checkable on a clean tree */
+        const tracked = git(root, ['ls-files']);
+        const dirty = git(root, ['status', '--porcelain']);
+        if (tracked && !dirty) {
+            const count = tracked.split('\n').filter(Boolean).length;
+            t.includes(readme, String(count) + ' tracked files',
+                'README.md states the real tracked-file count (' + count + ')');
+            t.includes(readmeTr, String(count) + ' izlenen dosya',
+                'README.tr.md states the real tracked-file count (' + count + ')');
+        } else {
+            t.warn('tracked-file count not checked: the working tree is not clean');
+        }
+
+        /* the two READMEs stay parallel documents */
+        const anchors = function (text) {
+            return (text.match(/^<a id="([^"]+)"><\/a>/gm) || []).map(function (line) {
+                return line.replace(/<a id="|"><\/a>/g, '');
+            }).sort();
+        };
+        t.equal(anchors(readme).length, anchors(readmeTr).length,
+            'both READMEs expose the same number of anchors');
+        t.ok(anchors(readme).length >= 15, 'the English README keeps its full anchor set');
+        t.ok(anchors(readmeTr).length >= 15, 'the Turkish README keeps its full anchor set');
+        t.equal((readme.match(/^## /gm) || []).length, (readmeTr.match(/^## /gm) || []).length,
+            'both READMEs have the same number of sections');
+
+        /* the test suite is documented */
+        t.includes(readme, 'test/', 'README.md points at the test suite');
+    }
+
+    /* ================= content keys nobody renders ================= */
+    {
+        const formula = readJson(root, 'content/formula.json');
+        const markup = ['index.html', 'blueprint.html']
+            .map(function (page) { return read(root, page); }).join('\n');
+        const script = jsFiles(root).map(function (file) { return read(root, 'js/' + file); }).join('\n');
+        const both = markup + script;
+
+        for (const key of keyPaths(formula.tr, '')) {
+            if (key.indexOf('.') === -1) continue;
+            const used = both.indexOf('formula.' + key) !== -1 || both.indexOf(key.split('.').pop()) !== -1;
+            if (!used) t.warn('formula.' + key + ' is in content/formula.json but no design renders it');
+        }
+    }
+
+    /* ================= the runner knows every suite ================= */
+    {
+        const runner = read(root, 'test/run.mjs');
+        const files = readdirSync(join(root, 'test', 'lib', 'suites'))
+            .filter(function (file) { return file.slice(-4) === '.mjs'; })
+            .map(function (file) { return file.replace(/\.mjs$/, ''); });
+        for (const suite of files) {
+            t.includes(runner, "'" + suite + "'", 'test/run.mjs runs the ' + suite + ' suite');
+        }
+        t.equal(files.length, 7, 'the suite folder holds all seven scopes');
+    }
+
+    /* ================= no debug leftovers in shipped code ================= */
+    {
+        for (const file of jsFiles(root)) {
+            const source = read(root, 'js/' + file);
+            t.excludes(source, 'debugger', 'js/' + file + ' has no debugger statement');
+            t.excludes(source, 'console.log', 'js/' + file + ' has no console.log');
+        }
+        for (const page of PAGES) {
+            t.ok(existsSync(join(root, page)), page + ' exists');
+        }
+    }
+}

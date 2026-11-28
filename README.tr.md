@@ -225,10 +225,14 @@ mahirfatih.github.io/
 ├── fonts/                     # 50 self-hosted woff2 dosyası (1.6 MB)
 │   └── LICENSES.md            # font başına lisans, telif ve kaynak bağlantısı + OFL-1.1 / MIT tam metni
 ├── images/                    # favicon.png · favicon.svg · og-image.png
+├── test/                      # bağımlılıksız runner + yedi kapsam (bkz. test/README.md)
+│   ├── run.mjs                # tek runner: --only, --list, --strict, --verbose
+│   ├── *.sh                   # her kapsam için bir sarmalayıcı; regression.sh hepsini çalıştırır
+│   └── lib/                   # harness, site/dom/server/browser yardımcıları + suites/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-79 izlenen dosya: ≈1 910 satır HTML/CSS/JS, 190 satır içerik JSON'u, 50 font dosyası, artı bu README ve Türkçe ikizi.
+100 izlenen dosya: ≈1 910 satır HTML/CSS/JS, 190 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -341,6 +345,22 @@ Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.git
 - **Bağlantılar:** üretimde `robots.txt`, `sitemap.xml`, `og-image` ve tüm font yolları HTTP 200 döner.
 - **İçerik anahtarları:** iki sayfadaki her `data-i18n` anahtarı TR ve EN'de çözülüyor — boş ya da sahipsiz metin yok.
 
+<a id="testler"></a>
+
+### 🧪 Test takımı
+
+`node test/run.mjs` yedi kapsamı sırayla çalıştırır — **smoke, sanity, unit, ui, integration, e2e, regression** — önce ucuz olanlar. Build adımı ya da devDependency yok: runner düz Node, bir DOM taslağı ve `http.server` kullanır; yalnızca `e2e` gerçek tarayıcı sürer (Playwright + makinedeki Chrome). `test/regression.sh` yayın kapısıdır: hepsini `--strict` ile çalıştırır, yani atlanan bir tarayıcı kapsamı başarısız sayılır.
+
+| Kapsam | Kapı | Kapsadığı |
+| :--- | :--- | :--- |
+| Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
+| Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
+| Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + iki tasarım; tek formül metni, iki markup |
+| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 11 ekran genişliği |
+| Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
+
+Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/README.md](./test/README.md)**.
+
 ---
 
 <a id="dokumantasyon"></a>
@@ -348,6 +368,7 @@ Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.git
 ## 📚 Dokümantasyon
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — font sicili: 26 satır, lisans + telif + kaynak bağlantısı, artı SIL OFL 1.1 ve MIT/Bitstream Vera tam metinleri.
+- **[`test/README.md`](./test/README.md)** — yedi test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
 
 ---
 
