@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr" data-theme="light" data-font="plexsans" data-design="editorial">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahir Fatih — Editorial</title>
+    <meta name="description" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect. Okuma odaklı editoryal sayfa: manifesto, temel ilke ve iletişim.">
+    <meta name="author" content="Mahir Fatih">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://mahirfatih.com/editorial.html">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon.png" sizes="512x512" type="image/png">
+    <link rel="apple-touch-icon" href="/images/favicon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mahir Fatih">
+    <meta property="og:title" content="Mahir Fatih — Editorial">
+    <meta property="og:description" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect. Okuma odaklı editoryal sayfa.">
+    <meta property="og:url" content="https://mahirfatih.com/editorial.html">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- early boot: apply stored theme/lang/font before first paint (no FOUC) -->
+    <script>
+    try {
+        var d = document.documentElement;
+        var t = localStorage.getItem('theme');
+        d.dataset.theme = (t === 'light' || t === 'dark') ? t
+            : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var l = localStorage.getItem('lang');
+        if (l === 'en' || l === 'tr') { d.dataset.lang = l; d.lang = l; }
+        var f = localStorage.getItem('font:editorial');
+        if (f) d.dataset.font = f;
+    } catch (e) { /* private mode: defaults stay */ }
+    </script>
+
+    <!-- default reading face, self-hosted: no third-party request on first paint -->
+    <link rel="preload" href="/fonts/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/plexsans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/editorial.css">
+
+    <script defer src="/js/i18n.js"></script>
+    <script defer src="/js/fonts.js"></script>
+    <script defer src="/js/editorial.js"></script>
+</head>
+<body data-sections="ui,profile,manifesto,contact,terminal,formula,editorial">
+    <a class="skip-link" href="#main" data-i18n="ui.skipLink">İçeriğe geç</a>
+
+    <header class="ed-topbar">
+        <div class="wrap ed-topbar-in">
+            <a class="ed-brand" href="/">
+                <b data-i18n="profile.name">Mahir Fatih</b>
+                <span class="ver" data-i18n="profile.version">v…</span>
+            </a>
+            <nav class="ed-nav" aria-label="Sections">
+                <a href="#manifesto" data-i18n="editorial.navManifesto">manifesto</a>
+                <a href="#stack" data-i18n="editorial.navStack">stack</a>
+                <a href="#contact" data-i18n="editorial.navContact">contact</a>
+            </nav>
+            <div class="ed-controls">
+                <div class="seg" role="group" aria-label="Language">
+                    <button type="button" data-lang-btn="tr" aria-pressed="true">TR</button>
+                    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="ed-btn" id="font-btn"
+                        aria-label="Yazı tipini değiştir [ Plex Sans ]">[ Plex Sans ]</button>
+                <button type="button" class="ed-btn" id="theme-btn" aria-pressed="false"
+                        data-i18n-aria="ui.themeAria">[ Light / Dark ]</button>
+                <nav class="design-switch" aria-label="Design" data-i18n-aria="editorial.designLabel">
+                    <a href="/">terminal</a>
+                    <a href="/blueprint.html">blueprint</a>
+                    <a href="/editorial.html" aria-current="page">editorial</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <section class="ed-hero" aria-labelledby="ed-title">
+            <p class="eyebrow"><span class="cmd">whoami</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
+            <h1 id="ed-title" data-i18n="profile.name">Mahir Fatih</h1>
+            <p class="identity" data-i18n="profile.identity">Active Builder, Full-Spectrum Coder &amp; Architect</p>
+            <ul class="stats">
+                <li><span class="num" id="stat-work">…</span><span class="lbl" data-i18n="editorial.statsWork">yıllık saha</span></li>
+                <li><span class="num" id="stat-code">…</span><span class="lbl" data-i18n="editorial.statsCode">ilk satır kod</span></li>
+                <li><span class="num" id="stat-citations">…</span><span class="lbl" data-i18n="editorial.statsCitations">akademik atıf</span></li>
+            </ul>
+        </section>
+
+        <section id="manifesto" aria-labelledby="manifesto-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="manifesto-h" data-i18n="editorial.manifestoHeading">Manifesto</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="editorial.manifestoNote">v2026.11 · son rev 2026-11-24</span>
+            </div>
+            <div class="prose" id="manifesto-body"></div>
+        </section>
+
+        <blockquote class="epigraph">
+            <p id="epigraph-text"></p>
+            <span class="src" data-i18n="editorial.epigraphSource">epigraf · manifesto v2026.11</span>
+        </blockquote>
+
+        <section id="stack" aria-labelledby="stack-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="stack-h" data-i18n="editorial.stackHeading">Stack</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="editorial.stackNote">çalıştığım alanlar</span>
+            </div>
+            <ul class="chips" id="stack-list"></ul>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="contact-h" data-i18n="contact.heading">İletişim</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="contact.channelsNote">Altı kanal, hepsi doğrudan</span>
+            </div>
+            <div class="contact-grid" id="contact-grid"></div>
+        </section>
+
+        <footer class="ed-footer">
+            <div><span class="cmd">mahirfatih@architect:~#</span> <span data-i18n="editorial.footer">hâlâ inşa ediyorum</span></div>
+            <div>© <span id="year">2026</span> · <a href="/fonts/LICENSES.md" data-i18n="editorial.footerFonts">fontlar &amp; lisanslar</a></div>
+        </footer>
+    </main>
+</body>
+</html>

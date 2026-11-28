@@ -200,6 +200,7 @@ mahirfatih.github.io/
 ├── index.html                 # Tasarım 1 — terminal ana sayfa (data-design="terminal", index/follow)
 ├── blueprint.html             # Tasarım 2 — blueprint sayfası (data-design="blueprint", noindex/follow)
 ├── 404.html                   # Retro CRT hata sayfası — her zaman koyu, noindex, yalnızca i18n.js
+├── editorial.html             # Tasarım 3 — okuma odaklı editoryal sayfa (data-design="editorial", noindex/follow)
 ├── CNAME                      # Özel alan adı → mahirfatih.com
 ├── .nojekyll                  # GitHub Pages: dosyalar aynen sunulsun, Jekyll işlemesin
 ├── robots.txt                 # Tüm botlara izin + sitemap bağlantısı
@@ -210,18 +211,21 @@ mahirfatih.github.io/
 │   ├── blueprint.json         # sayfa satırı, antet bloğu, eksen etiketleri, ölçek, notlar
 │   ├── manifesto.json         # manifesto paragrafları (sınırlı satır içi HTML)
 │   ├── formula.json           # temel ilke bloğu: etiketler, iki ifade, legend, açıklama
+│   ├── editorial.json         # editorial metinleri: eyebrow, bölüm notları, stack, kanal etiketleri
 │   ├── contact.json           # 6 doğrudan kanal + yayınlar bağlantısı
 │   └── ui.json                # iki tasarımın paylaştığı denetim/aria etiketleri
 ├── css/
 │   ├── base.css               # reset · tema mekanizması · tipografi · odak halkaları · 50 @font-face
 │   ├── terminal.css           # tasarım 1 (+ yatay ekran ve baskı media sorguları)
 │   ├── blueprint.css          # tasarım 2 (koordinat çerçevesi, ölçek çubuğu, yapışkan çubuk, baskı)
+│   ├── editorial.css          # tasarım 3: okuma düzeni, formül bloğu, iletişim kartları
 │   └── 404.css                # her zaman koyu retro pencere
 ├── js/
 │   ├── i18n.js                # dil · tema · içerik yükleme · metin baskısı (tasarım bilmez)
 │   ├── fonts.js               # 26 ailelik seçici, tercih tasarıma göre saklanır
 │   ├── terminal.js            # tasarım 1: açılış logları, manifesto + formül bloğu
-│   └── blueprint.js           # tasarım 2: yalnızca ölçü yılı (gerisi JSON'dan)
+│   ├── blueprint.js           # tasarım 2: yalnızca ölçü yılı (gerisi JSON'dan)
+│   └── editorial.js           # tasarım 3: manifesto + formül + epigraf, stack ve iletişim kartları
 ├── fonts/                     # 50 self-hosted woff2 dosyası (1.6 MB)
 │   └── LICENSES.md            # font başına lisans, telif ve kaynak bağlantısı + OFL-1.1 / MIT tam metni
 ├── images/                    # favicon.png · favicon.svg · og-image.png
@@ -232,7 +236,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-100 izlenen dosya: ≈1 910 satır HTML/CSS/JS, 188 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+104 izlenen dosya: ≈2 388 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 

@@ -86,7 +86,7 @@ export async function run(t, context) {
         const contentLines = contentFiles(root).reduce(function (sum, file) {
             return sum + lineCount(read(root, 'content/' + file));
         }, 0);
-        const codeLines = ['index.html', 'blueprint.html', '404.html']
+        const codeLines = ['index.html', 'blueprint.html', 'editorial.html', '404.html']
             .reduce(function (sum, file) { return sum + lineCount(read(root, file)); }, 0)
             + readdirSync(join(root, 'css')).filter(function (f) { return f.slice(-4) === '.css'; })
                 .reduce(function (sum, file) { return sum + lineCount(read(root, 'css/' + file)); }, 0)

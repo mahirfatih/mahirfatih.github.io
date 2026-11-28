@@ -1,0 +1,76 @@
+{
+  "tr": {
+    "eyebrow": "1995'ten beri saha · 1998'den beri kod",
+    "navManifesto": "manifesto",
+    "navStack": "stack",
+    "navContact": "contact",
+    "statsWork": "yıllık saha",
+    "statsCode": "ilk satır kod",
+    "statsCitations": "akademik atıf",
+    "citations": "40+",
+    "manifestoHeading": "Manifesto",
+    "manifestoNote": "v2026.11 · son rev 2026-11-24",
+    "stackHeading": "Stack",
+    "stackNote": "çalıştığım alanlar",
+    "stack": [
+      "distributed systems",
+      "databases",
+      "blockchain",
+      "ai agents",
+      "local llm",
+      "infrastructure",
+      "systems architecture",
+      "security"
+    ],
+    "channels": {
+      "github": "açık kaynak · kod pratiği",
+      "linkedin": "mesleki deneyim",
+      "scholar": "yayınlar · akademik kayıt",
+      "x": "güncel düşünceler",
+      "youtube": "video içerikleri",
+      "email": "doğrudan iletişim",
+      "scholarHandle": "40+ atıf"
+    },
+    "epigraphSource": "epigraf · manifesto v2026.11",
+    "footer": "hâlâ inşa ediyorum",
+    "footerFonts": "fontlar & lisanslar",
+    "designLabel": "Tasarım"
+  },
+  "en": {
+    "eyebrow": "in the field since 1995 · writing code since 1998",
+    "navManifesto": "manifesto",
+    "navStack": "stack",
+    "navContact": "contact",
+    "statsWork": "years in the field",
+    "statsCode": "first line of code",
+    "statsCitations": "academic citations",
+    "citations": "40+",
+    "manifestoHeading": "Manifesto",
+    "manifestoNote": "v2026.11 · last rev 2026-11-24",
+    "stackHeading": "Stack",
+    "stackNote": "areas I work in",
+    "stack": [
+      "distributed systems",
+      "databases",
+      "blockchain",
+      "ai agents",
+      "local llm",
+      "infrastructure",
+      "systems architecture",
+      "security"
+    ],
+    "channels": {
+      "github": "open source · code practice",
+      "linkedin": "professional experience",
+      "scholar": "publications · academic record",
+      "x": "latest thoughts",
+      "youtube": "video content",
+      "email": "direct contact",
+      "scholarHandle": "40+ citations"
+    },
+    "epigraphSource": "epigraph · manifesto v2026.11",
+    "footer": "still building",
+    "footerFonts": "fonts & licenses",
+    "designLabel": "Design"
+  }
+}

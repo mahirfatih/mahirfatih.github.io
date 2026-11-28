@@ -200,6 +200,7 @@ mahirfatih.github.io/
 ├── index.html                 # Design 1 — terminal home page (data-design="terminal", index/follow)
 ├── blueprint.html             # Design 2 — blueprint sheet (data-design="blueprint", noindex/follow)
 ├── 404.html                   # Retro CRT error page — always dark, noindex, i18n.js only
+├── editorial.html             # Design 3 — reading-focused editorial page (data-design="editorial", noindex/follow)
 ├── CNAME                      # Custom domain → mahirfatih.com
 ├── .nojekyll                  # GitHub Pages: serve the files as-is, skip Jekyll
 ├── robots.txt                 # Allow all crawlers + pointer to the sitemap
@@ -210,18 +211,21 @@ mahirfatih.github.io/
 │   ├── blueprint.json         # sheet line, title block, axis labels, scale, notes
 │   ├── manifesto.json         # manifesto paragraphs (limited inline HTML allowed)
 │   ├── formula.json           # core-principle block: tags, both expressions, legend, explanation
+│   ├── editorial.json         # editorial copy: eyebrow, section notes, stack, channel labels
 │   ├── contact.json           # 6 direct channels + publications link
 │   └── ui.json                # control/aria labels shared by both designs
 ├── css/
 │   ├── base.css               # reset · theme mechanism · typography · focus rings · 50 @font-face
 │   ├── terminal.css           # design 1 (+ landscape and print media queries)
 │   ├── blueprint.css          # design 2 (coordinate frame, scale bar, sticky toolbar, print)
+│   ├── editorial.css          # design 3: reading layout, formula block, contact cards
 │   └── 404.css                # the always-dark retro window
 ├── js/
 │   ├── i18n.js                # language · theme · content loading · text painting (design-agnostic)
 │   ├── fonts.js               # 26-family picker, preference stored per design
 │   ├── terminal.js            # design 1: boot logs, manifesto + formula block rendering
-│   └── blueprint.js           # design 2: dimension year only (the rest comes from JSON)
+│   ├── blueprint.js           # design 2: dimension year only (the rest comes from JSON)
+│   └── editorial.js           # design 3: manifesto + formula + epigraph, stack and contact cards
 ├── fonts/                     # 50 self-hosted woff2 files (1.6 MB)
 │   └── LICENSES.md            # per-font license, copyright and upstream link + OFL-1.1 / MIT full text
 ├── images/                    # favicon.png · favicon.svg · og-image.png
@@ -232,7 +236,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-100 tracked files: ~1 910 lines of HTML/CSS/JS, 188 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+104 tracked files: ~2 388 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 

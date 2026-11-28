@@ -189,7 +189,7 @@ export async function run(t, context) {
             await page.goto(server.base + '/', { waitUntil: 'load' });
             await waitForManifesto(page);
 
-            await page.locator('a.design-toggle').click();
+            await page.locator('.design-switch a[href="/blueprint.html"]').click();
             await page.waitForURL(/blueprint\.html$/);
             t.ok(page.url().indexOf('/blueprint.html') !== -1, 'nav: the header link reaches the blueprint');
 
@@ -202,7 +202,7 @@ export async function run(t, context) {
             t.equal((await page.locator('[data-i18n="formula.simple"]').first().innerText()).trim(),
                 formula.tr.simple, 'blueprint: the formula text matches content/formula.json');
 
-            await page.locator('a.switch').click();
+            await page.locator('.design-switch a[href="/"]').click();
             await page.waitForURL(function (url) { return url.pathname === '/'; });
             await waitForManifesto(page);
             t.equal(await page.locator('.formula-block .tag-closed').first().innerText(), formula.tr.tagClosed,
