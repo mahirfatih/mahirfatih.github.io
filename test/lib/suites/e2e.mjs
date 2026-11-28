@@ -84,6 +84,8 @@ export async function run(t, context) {
                 formula.tr.simple, 'terminal: the formula text matches content/formula.json');
             t.equal((await page.locator('.formula-block .tag-closed').first().innerText()).trim(),
                 formula.tr.tagClosed, 'terminal: the closed tag matches content/formula.json');
+            t.equal(await page.locator('.formula-legend span').count(), 2,
+                'terminal: the legend stays at two rows');
             t.ok(await page.locator('#system-logs div').count() >= 8, 'terminal: the boot log is printed');
 
             /* the skip link is the first thing Tab reaches (before any click) */

@@ -44,14 +44,14 @@ const FORMULA = {
         tagClosed: 'KAPALI', tagOpen: 'AÇIK', sub: 'alt', summary: 'detaylar',
         simple: 'f(x) = f(x − y) + y', extended: 'f(x) ≈ α·f(x−y)',
         step: 'İnsan Hâli',
-        legend: { memory: 'α — hafıza', entropy: '−T·ΔS — entropi', chance: 'σ·ε(x) — şans' },
+        legend: { entropy: '−T·ΔS — entropi', chance: 'σ·ε(x) — şans' },
         explain: 'açıklama'
     },
     en: {
         tagClosed: 'CLOSED', tagOpen: 'OPEN', sub: 'sub', summary: 'details',
         simple: 'f(x) = f(x − y) + y', extended: 'f(x) ≈ α·f(x−y)',
         step: 'Human State',
-        legend: { memory: 'α — memory', entropy: '−T·ΔS — entropy', chance: 'σ·ε(x) — chance' },
+        legend: { entropy: '−T·ΔS — entropy', chance: 'σ·ε(x) — chance' },
         explain: 'explanation'
     }
 };
@@ -133,7 +133,7 @@ export async function run(t, context) {
         t.includes(html, 'formula-legend', 'terminal: the legend is rendered');
         t.includes(html, FORMULA.tr.legend.entropy, 'terminal: legend.entropy is shown');
         t.includes(html, FORMULA.tr.legend.chance, 'terminal: legend.chance is shown');
-        t.excludes(html, FORMULA.tr.legend.memory, 'terminal: legend.memory is not shown (documents current behaviour)');
+        t.excludes(html, FORMULA.tr.legend.memory, 'terminal: the legend stays at two rows');
     }
 
     /* ================= terminal.js — missing data ================= */
