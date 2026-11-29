@@ -84,6 +84,7 @@ export async function run(t, context) {
         for (const path of paths) {
             const response = await fetch(server.base + path);
             t.equal(response.status, 200, 'GET ' + path + ' → 200');
+            await response.arrayBuffer().catch(function () {});
         }
 
         const live = await fetch(server.base + '/content/formula.json').then(function (r) { return r.json(); });

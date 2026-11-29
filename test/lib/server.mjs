@@ -45,6 +45,9 @@ export async function startServer(root, options = {}) {
         }
         try {
             const response = await fetch(base + '/robots.txt');
+            // Drain the body: an undici response left unconsumed can assert
+            // when the static server is stopped at the end of a suite.
+            await response.arrayBuffer().catch(function () {});
             if (response.ok) return { base: base, port: port, stop: stop };
         } catch (error) { /* not up yet */ }
         await delay(100);
