@@ -60,7 +60,7 @@ Three designs share one content layer inside a **single tabbed page**: **termina
 | :--- | :--- |
 | **Live site** | [mahirfatih.com](https://mahirfatih.com) (custom domain via `CNAME`) |
 | **Repository** | `mahirfatih/mahirfatih.github.io` — the GitHub Pages source |
-| **Current release** | [v2.0.1](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) (tags: `v1.0.0`, `v2.0.0`, `v2.0.1`) |
+| **Current release** | [v2.1.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) (tags: `v1.0.0`, `v2.0.0`, `v2.0.1`, `v2.1.0`) |
 | **Pages** | `index.html` (three tabbed designs) · `blueprint.html` / `editorial.html` (redirect stubs) · `404.html` (retro, always dark) |
 | **Languages** | Turkish + English, switched in place with a `TR / EN` toggle |
 | **Stack** | Static HTML5 · CSS3 (custom properties) · vanilla JS · runtime `fetch()` of JSON |
@@ -345,7 +345,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Before the restructure: single-file terminal design |
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | Two designs, shared JSON content, 26 self-hosted fonts |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Runtime year/month tokens, manifesto revision, Plex Sans default on blueprint |
-| Unreleased (`main`) | `59a9abb` | Tabbed SPA with a third editorial design, icon-led terminal controls and a 50-viewport responsive matrix |
+| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `c70f77d` | Tabbed SPA with a third editorial design, icon-led terminal controls and a 50-viewport responsive matrix |
 
 ---
 

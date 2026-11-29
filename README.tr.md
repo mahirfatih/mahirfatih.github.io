@@ -60,7 +60,7 @@
 | :--- | :--- |
 | **Canlı site** | [mahirfatih.com](https://mahirfatih.com) (`CNAME` ile özel alan adı) |
 | **Depo** | `mahirfatih/mahirfatih.github.io` — GitHub Pages kaynağı |
-| **Güncel sürüm** | [v2.0.1](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) (etiketler: `v1.0.0`, `v2.0.0`, `v2.0.1`) |
+| **Güncel sürüm** | [v2.1.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) (etiketler: `v1.0.0`, `v2.0.0`, `v2.0.1`, `v2.1.0`) |
 | **Sayfalar** | `index.html` (üç sekmeli tasarım) · `blueprint.html` / `editorial.html` (yönlendirme stub'ları) · `404.html` (retro, her zaman koyu) |
 | **Diller** | Türkçe + İngilizce, `TR / EN` düğmesiyle yerinde geçiş |
 | **Teknoloji** | Statik HTML5 · CSS3 (custom properties) · saf JS · çalışma anında JSON `fetch()` |
@@ -345,7 +345,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Yeniden yapılandırma öncesi: tek dosyalık terminal tasarımı |
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | İki tasarım, ortak JSON içerik, 26 self-hosted font |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Çalışma anında yıl/ay token'ları, manifesto revizyonu, blueprint'te Plex Sans varsayılanı |
-| Yayınlanmadı (`main`) | `59a9abb` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
+| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `c70f77d` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
 
 ---
 
