@@ -36,13 +36,33 @@ try {
         : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var l = localStorage.getItem('lang');
     if (l === 'en' || l === 'tr') { d.dataset.lang = l; d.lang = l; }
-} catch (e) {}
+
+    /* Resolve the active view before first paint: hash wins, then saved tab. */
+    var ORDER = ['terminal', 'blueprint', 'editorial'];
+    var hash = (location.hash || '').replace(/^#/, '');
+    var tab = ORDER.indexOf(hash) !== -1 ? hash : (localStorage.getItem('activeTab') || 'terminal');
+    if (ORDER.indexOf(tab) === -1) tab = 'terminal';
+    d.dataset.tab = tab;
+    d.dataset.design = tab;
+    var font = localStorage.getItem('font:' + tab) || (tab === 'terminal' ? 'jetbrains' : 'plexsans');
+    d.dataset.font = font;
+
+    /* Preload only the faces the active design actually uses. */
+    var faces = tab === 'terminal'
+        ? ['jetbrains-latin', 'jetbrains-latin-ext']
+        : ['plexsans-latin', 'plexsans-latin-ext'];
+    if (tab === 'blueprint') faces.push('plexcond-latin');
+    faces.forEach(function (name) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.href = '/fonts/' + name + '.woff2';
+        link.as = 'font';
+        link.type = 'font/woff2';
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+    });
+} catch (e) { /* private mode: defaults stay */ }
 </script>
-    <link rel="preload" href="/fonts/jetbrains-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/jetbrains-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/plexsans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/plexcond-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>/* ==========================================================================
    base.css — ortak zemin
    reset · renk/tema mekanizması · tipografi · odak · @font-face
@@ -1174,6 +1194,36 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
 @media (max-width: 720px) {
     .tab-rail-label, .tab-rail-meta { display: none; }
     html[data-design="editorial"] .spa-tabs button { margin: 0 .3rem; }
+    .spa-tabs {
+        flex-wrap: nowrap; justify-content: flex-start;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+    }
+    .spa-tabs::-webkit-scrollbar { display: none; }
+    .spa-tabs button { flex: 0 0 auto; }
+}
+
+/* ---- first-paint guards: hide the inactive panels before JS boots ---- */
+html[data-tab="terminal"] #panel-blueprint, html[data-tab="terminal"] #panel-editorial,
+html[data-tab="blueprint"] #panel-terminal, html[data-tab="blueprint"] #panel-editorial,
+html[data-tab="editorial"] #panel-terminal, html[data-tab="editorial"] #panel-blueprint { display: none !important; }
+/* all three stylesheets are technically active until switchTab runs — pin the
+   body palette to the resolved design so there is no background flash. */
+html[data-design="terminal"]  body { background: var(--bg-color) !important; color: var(--text-color) !important; }
+html[data-design="blueprint"] body { background: var(--paper) !important; color: var(--ink) !important; }
+html[data-design="editorial"] body { background: var(--ed-bg) !important; color: var(--ed-ink) !important; }
+
+/* ---- per-design entrance transitions on the newly revealed panel ---- */
+html[data-design="terminal"]  [role="tabpanel"]:not([hidden]) .terminal-container { animation: spa-terminal-in .42s ease-out both; }
+html[data-design="blueprint"] [role="tabpanel"]:not([hidden]) .sheet { animation: spa-blueprint-in .55s ease-out both; }
+html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation: spa-editorial-in .48s ease-out both; }
+@keyframes spa-terminal-in  { from { opacity: 0; transform: translateY(7px); filter: brightness(1.35); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes spa-blueprint-in { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes spa-editorial-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    .spa-tabs *, [role="tabpanel"] * { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -2161,11 +2211,41 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
 <script>(function () {
     'use strict';
     var html = document.documentElement;
+    var ORDER = ['terminal', 'blueprint', 'editorial'];
+    var TITLES = {
+        terminal: 'Mahir Fatih — Active Builder, Full-Spectrum Coder & Architect',
+        blueprint: 'Mahir Fatih — Blueprint',
+        editorial: 'Mahir Fatih — Editorial'
+    };
+    var COLORS = {
+        terminal: { light: '#f4f5f7', dark: '#0d1117' },
+        blueprint: { light: '#e8edf0', dark: '#0f2a44' },
+        editorial: { light: '#f6f7f9', dark: '#0b0f14' }
+    };
     var tabs = document.querySelectorAll('[data-spa-tab]');
     var panels = document.querySelectorAll('[role="tabpanel"]');
     var tabStyles = document.querySelectorAll('.tab-styles');
+    var tabArray = Array.prototype.slice.call(tabs);
+    var currentTab = html.dataset.tab || 'terminal';
 
-    function switchTab(name) {
+    function fromHash() {
+        var name = (location.hash || '').replace(/^#/, '');
+        return ORDER.indexOf(name) !== -1 ? name : null;
+    }
+
+    function updateMeta(name) {
+        document.title = TITLES[name];
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+            var dark = /dark/.test(metas[i].getAttribute('media') || '');
+            metas[i].setAttribute('content', dark ? COLORS[name].dark : COLORS[name].light);
+        }
+    }
+
+    function switchTab(name, pushHistory) {
+        if (ORDER.indexOf(name) === -1) return;
+        currentTab = name;
+
         tabs.forEach(function (t) {
             t.setAttribute('aria-selected', t.getAttribute('data-spa-tab') === name ? 'true' : 'false');
         });
@@ -2178,20 +2258,36 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
         tabStyles.forEach(function (s) {
             s.media = s.getAttribute('data-tab') === name ? 'all' : 'not all';
         });
+
+        html.setAttribute('data-tab', name);
         html.setAttribute('data-design', name);
-        var defaultFont = name === 'terminal' ? 'jetbrains' : 'plexsans';
         var stored = null;
         try { stored = localStorage.getItem('font:' + name); } catch (e) {}
-        html.setAttribute('data-font', stored || defaultFont);
+        html.setAttribute('data-font', stored || (name === 'terminal' ? 'jetbrains' : 'plexsans'));
         if (window.Fonts) window.Fonts.refresh();
         try { localStorage.setItem('activeTab', name); } catch (e) {}
+        updateMeta(name);
+
+        if (pushHistory && location.hash !== '#' + name) {
+            history.pushState({ spaTab: name }, '', '#' + name);
+        }
+        if (window.innerWidth <= 720) {
+            var activeButton = null;
+            for (var b = 0; b < tabArray.length; b++) {
+                if (tabArray[b].getAttribute('data-spa-tab') === name) { activeButton = tabArray[b]; break; }
+            }
+            if (activeButton && activeButton.scrollIntoView) {
+                activeButton.scrollIntoView({ block: 'nearest', inline: 'center' });
+            }
+        }
         document.dispatchEvent(new CustomEvent('spa:tabChange', { detail: { tab: name } }));
     }
 
     tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () { switchTab(this.getAttribute('data-spa-tab')); });
+        tab.addEventListener('click', function () {
+            switchTab(this.getAttribute('data-spa-tab'), true);
+        });
     });
-    var tabArray = Array.prototype.slice.call(tabs);
     document.querySelector('.spa-tabs').addEventListener('keydown', function (e) {
         var ci = tabArray.indexOf(document.activeElement);
         if (ci === -1) return;
@@ -2200,14 +2296,44 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
         if (e.key === 'ArrowLeft') ni = Math.max(ci - 1, 0);
         if (ni !== -1 && ni !== ci) {
             tabArray[ni].focus();
-            switchTab(tabArray[ni].getAttribute('data-spa-tab'));
+            switchTab(tabArray[ni].getAttribute('data-spa-tab'), true);
             e.preventDefault();
         }
     });
+
+    // browser back / forward and manual hash edits
+    function syncFromHash() {
+        var name = fromHash();
+        if (name && name !== currentTab) switchTab(name, false);
+    }
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('hashchange', syncFromHash);
+
+    // mobile: horizontal swipe moves between adjacent designs
+    var startX = 0, startY = 0, tracking = false;
+    panels.forEach(function (panel) {
+        panel.addEventListener('touchstart', function (e) {
+            if (e.touches.length !== 1) { tracking = false; return; }
+            tracking = true;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+        panel.addEventListener('touchend', function (e) {
+            if (!tracking || !e.changedTouches.length) return;
+            tracking = false;
+            var dx = e.changedTouches[0].clientX - startX;
+            var dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                var index = ORDER.indexOf(currentTab);
+                var next = index + (dx < 0 ? 1 : -1);
+                if (next >= 0 && next < ORDER.length) switchTab(ORDER[next], true);
+            }
+        }, { passive: true });
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
-        var stored = null;
-        try { stored = localStorage.getItem('activeTab'); } catch (e) {}
-        if (stored && ['terminal', 'blueprint', 'editorial'].indexOf(stored) !== -1) switchTab(stored);
+        var initial = fromHash() || html.dataset.tab || 'terminal';
+        switchTab(initial, false);
     });
 }());</script>
 </body>
