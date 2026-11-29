@@ -1209,6 +1209,17 @@ html body { display: block; justify-content: normal; align-items: normal; }
 .spa-tabs button:focus-visible { outline: 2px solid var(--tab-accent, currentColor); outline-offset: 3px; }
 .tab-num { font-size: .68em; opacity: .5; letter-spacing: .08em; }
 .tab-caret { display: none; font-size: .9em; }
+.tab-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: none; width: 1.15em; height: 1.15em;
+    text-transform: none; letter-spacing: 0; line-height: 1;
+}
+.tab-icon svg { width: 100%; height: 100%; display: block; }
+.tab-icon-editorial {
+    width: auto; padding-right: .05em;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.02em; font-weight: 600;
+}
 .tab-rail-label, .tab-rail-meta {
     position: absolute; font-size: .62rem; letter-spacing: .2em;
     text-transform: uppercase; opacity: .45; white-space: nowrap; pointer-events: none;
@@ -1227,20 +1238,20 @@ html[data-design="terminal"] .spa-tabs {
 html[data-design="terminal"] .tab-rail-label::after { content: "sistem / görünüm"; }
 html[data-design="terminal"] .tab-rail-meta::after  { content: "~/design$"; }
 html[data-design="terminal"] .tab-caret { color: var(--accent-color); }
+html[data-design="terminal"] .tab-icon { opacity: .9; }
+html[data-design="terminal"] button[aria-selected="true"] .tab-icon { opacity: 1; }
 html[data-design="terminal"] .spa-tabs button {
     padding: .42rem .9rem;
     border: 1px solid var(--border-color);
     border-radius: 4px;
     background: var(--container-bg);
 }
-html[data-design="terminal"] .spa-tabs button::before { content: "> "; opacity: 0; color: var(--accent-color); }
 html[data-design="terminal"] .spa-tabs button:hover { border-color: var(--accent-color); }
 html[data-design="terminal"] .spa-tabs button[aria-selected="true"] {
     background: var(--accent-color); color: var(--accent-ink);
     border-color: var(--accent-color);
     box-shadow: 0 2px 10px rgba(9, 105, 218, .28);
 }
-html[data-design="terminal"] .spa-tabs button[aria-selected="true"]::before { opacity: 1; color: inherit; }
 html[data-design="terminal"] .spa-tabs button[aria-selected="true"] .tab-num { opacity: .8; }
 html[data-design="terminal"] button[aria-selected="true"] .tab-caret { display: inline; animation: spa-blink 1.1s steps(1) infinite; }
 @keyframes spa-blink { 50% { opacity: 0; } }
@@ -1271,6 +1282,8 @@ html[data-design="blueprint"] .spa-tabs button[aria-selected="true"] {
     box-shadow: 3px 3px 0 var(--line);
     transform: translate(-1px, -1px);
 }
+html[data-design="blueprint"] .tab-icon { opacity: .85; }
+html[data-design="blueprint"] button[aria-selected="true"] .tab-icon { opacity: 1; }
 html[data-design="blueprint"] .tab-num { opacity: 1; color: var(--accent); }
 html[data-design="blueprint"] button[aria-selected="true"] .tab-num { color: inherit; opacity: .7; }
 
@@ -1294,6 +1307,8 @@ html[data-design="editorial"] .spa-tabs button:hover { color: var(--ed-accent); 
 html[data-design="editorial"] .spa-tabs button[aria-selected="true"] {
     color: var(--ed-accent); border-bottom-color: var(--ed-accent); font-weight: 700;
 }
+html[data-design="editorial"] .tab-icon { opacity: .65; }
+html[data-design="editorial"] button[aria-selected="true"] .tab-icon { opacity: 1; }
 html[data-design="editorial"] .tab-num {
     font-size: 1.05rem; font-weight: 700; letter-spacing: 0; opacity: .35;
 }
@@ -1339,9 +1354,9 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 <a class="skip-link spa-skip-link" href="#terminal-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 <nav class="spa-tabs" role="tablist" aria-label="Design tabs">
     <span class="tab-rail-label" aria-hidden="true"></span>
-    <button type="button" role="tab" data-spa-tab="terminal" aria-selected="true" aria-controls="panel-terminal" id="spa-tab-terminal"><span class="tab-num" aria-hidden="true">01</span><span class="tab-name">terminal</span><span class="tab-caret" aria-hidden="true">▌</span></button>
-    <button type="button" role="tab" data-spa-tab="blueprint" aria-selected="false" aria-controls="panel-blueprint" id="spa-tab-blueprint"><span class="tab-num" aria-hidden="true">02</span><span class="tab-name">blueprint</span><span class="tab-caret" aria-hidden="true">▌</span></button>
-    <button type="button" role="tab" data-spa-tab="editorial" aria-selected="false" aria-controls="panel-editorial" id="spa-tab-editorial"><span class="tab-num" aria-hidden="true">03</span><span class="tab-name">editorial</span><span class="tab-caret" aria-hidden="true">▌</span></button>
+    <button type="button" role="tab" data-spa-tab="terminal" aria-selected="true" aria-controls="panel-terminal" id="spa-tab-terminal"><span class="tab-num" aria-hidden="true">01</span><span class="tab-icon tab-icon-terminal" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 4.4 7.4 8l-4.2 3.6"/><path d="M9.2 12.4h4"/></svg></span><span class="tab-name">terminal</span><span class="tab-caret" aria-hidden="true">▌</span></button>
+    <button type="button" role="tab" data-spa-tab="blueprint" aria-selected="false" aria-controls="panel-blueprint" id="spa-tab-blueprint"><span class="tab-num" aria-hidden="true">02</span><span class="tab-icon tab-icon-blueprint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M2.5 13.5V2.5l11 11z"/><path d="M5.5 13.5V6.5l7 7z"/></svg></span><span class="tab-name">blueprint</span><span class="tab-caret" aria-hidden="true">▌</span></button>
+    <button type="button" role="tab" data-spa-tab="editorial" aria-selected="false" aria-controls="panel-editorial" id="spa-tab-editorial"><span class="tab-num" aria-hidden="true">03</span><span class="tab-icon tab-icon-editorial" aria-hidden="true">Aa</span><span class="tab-name">editorial</span><span class="tab-caret" aria-hidden="true">▌</span></button>
     <span class="tab-rail-meta" aria-hidden="true"></span>
 </nav>
 <div role="tabpanel" id="panel-terminal" aria-labelledby="spa-tab-terminal">

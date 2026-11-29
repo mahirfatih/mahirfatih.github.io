@@ -183,6 +183,10 @@ export async function run(t, context) {
             t.equal((html.match(/id="[a-z]+-font-btn"/g) || []).length, VIEWS.length, page + ' has a font button per design');
             t.equal((html.match(/role="tablist"/g) || []).length, 1, page + ' has one tablist');
             t.equal((html.match(/data-spa-tab="/g) || []).length, VIEWS.length, page + ' has one control per design');
+            t.equal((html.match(/class="tab-icon [^"]*" aria-hidden="true"/g) || []).length, VIEWS.length,
+                page + ' gives every design tab a decorative icon');
+            t.equal((html.match(/class="tab-icon tab-icon-(terminal|blueprint|editorial)"/g) || []).length, VIEWS.length,
+                page + ' names the icon after its design');
         }
     }
 
