@@ -610,11 +610,10 @@ a:hover { color: var(--accent); }
 .regmarks span:nth-child(3) { bottom: 5px; left: 5px; }
 .regmarks span:nth-child(4) { bottom: 5px; right: 5px; }
 
-/* üst koordinat şeridi (akışta; yapışkan toolbar altında kalmaz) */
+/* üst koordinat şeridi (akışta) */
 .coords-x {
     display: flex; justify-content: space-between; align-items: center;
     padding: .22rem .9rem;
-    border-bottom: 1px solid var(--line);
     background: var(--paper);
     font: 500 .6rem/1 var(--font-cond);
     color: var(--soft);
@@ -634,9 +633,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- toolbar ---------- */
 .bar {
-    position: sticky; top: 0; z-index: 30;
     display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
     padding: .5rem .9rem;
     font: 500 .875rem/1.2 var(--font-cond);
     color: var(--soft);
@@ -1008,13 +1005,7 @@ a:hover { text-decoration: underline; }
 .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
 
 /* ---------- top bar ---------- */
-.ed-topbar {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--ed-bg) 88%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid var(--ed-line);
-}
+.ed-topbar { background: var(--ed-bg); }
 .ed-topbar-in { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .ed-brand { display: flex; align-items: baseline; gap: 10px; min-height: 24px; color: var(--ed-ink); font-size: 14px; white-space: nowrap; }
 .ed-brand b { font-weight: 700; letter-spacing: -.01em; }
@@ -1301,15 +1292,12 @@ html[data-design="blueprint"] .spa-tabs {
 html[data-design="blueprint"] .tab-rail-label::after { content: "Çizim · rev 01"; }
 html[data-design="blueprint"] .tab-rail-meta::after  { content: "ölçek 1:1"; }
 html[data-design="blueprint"] .spa-tabs button {
-    padding: .42rem 1rem; border: 1px dashed var(--soft); border-radius: 0;
-    background: var(--paper);
+    padding: .42rem 1rem; border: 0; border-radius: 0;
+    background: transparent;
 }
-html[data-design="blueprint"] .spa-tabs button:hover { border-style: solid; border-color: var(--accent); }
+html[data-design="blueprint"] .spa-tabs button:hover { color: var(--accent); }
 html[data-design="blueprint"] .spa-tabs button[aria-selected="true"] {
     background: var(--accent); color: var(--accent-ink);
-    border: 1px solid var(--accent);
-    box-shadow: 3px 3px 0 var(--line);
-    transform: translate(-1px, -1px);
 }
 html[data-design="blueprint"] .tab-icon { opacity: .85; }
 html[data-design="blueprint"] button[aria-selected="true"] .tab-icon { opacity: 1; }
@@ -1328,12 +1316,12 @@ html[data-design="editorial"] .tab-rail-label::after { content: "bölümler"; }
 html[data-design="editorial"] .tab-rail-meta::after  { content: "sayfa 01"; }
 html[data-design="editorial"] .spa-tabs button {
     padding: .3rem .15rem; margin: 0 .7rem;
-    border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+    border: 0; border-radius: 0;
     font-size: .74rem;
 }
 html[data-design="editorial"] .spa-tabs button:hover { color: var(--ed-accent); }
 html[data-design="editorial"] .spa-tabs button[aria-selected="true"] {
-    color: var(--ed-accent); border-bottom-color: var(--ed-accent); font-weight: 700;
+    color: var(--ed-accent); font-weight: 700;
 }
 html[data-design="editorial"] .tab-icon { opacity: .65; }
 html[data-design="editorial"] button[aria-selected="true"] .tab-icon { opacity: 1; }
@@ -1344,6 +1332,9 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
 
 @media (max-width: 720px) {
     .tab-rail-label, .tab-rail-meta { display: none; }
+    /* A 2px drawing frame around a phone only reads as another line under the
+       tabs. The grid paper and section rules keep the blueprint identity. */
+    html[data-design="blueprint"] .frame { border: 0; }
     /* Three equal segments that always fit: no sideways scrolling and no
        clipped labels. The icon sits above a short caption. */
     .spa-tabs {
@@ -1365,6 +1356,10 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
     }
     html[data-design] .spa-tabs button .tab-num,
     html[data-design] .spa-tabs button .tab-caret { display: none; }
+    html[data-design="editorial"] .spa-tabs button[aria-selected="true"] {
+        background: color-mix(in srgb, var(--ed-accent) 9%, transparent);
+        border-radius: 6px;
+    }
     html[data-design] .tab-icon { width: 1.45em; height: 1.45em; }
     html[data-design] .tab-icon-editorial { width: auto; }
     .tab-name {

@@ -109,7 +109,7 @@ flowchart LR
 
 ## ✨ Features
 
-- **Three designs, one content layer** — one tabbed `index.html` renders a terminal session (status bar, boot logs, manifesto, quote), an engineering sheet (coordinate frame `1–8` × `A–F`, registration marks, scale bar, sticky toolbar, title block) and a reading-focused editorial layout (epigraph, stats, stack chips, contact cards). All three read the same `content/*.json`.
+- **Three designs, one content layer** — one tabbed `index.html` renders a terminal session (status bar, boot logs, manifesto, quote), an engineering sheet (coordinate frame `1–8` × `A–F`, registration marks, scale bar, toolbar, title block) and a reading-focused editorial layout (epigraph, stats, stack chips, contact cards). All three read the same `content/*.json`.
 - **TR / EN toggle** — instant, no reload, no router. `data-lang` on `<html>`, strings resolved from `content/*.json`.
 - **Light / dark theme** — `data-theme` on `<html>`, persisted, `color-scheme` kept in sync so form controls and scrollbars follow.
 - **Font picker, remembered per design** — 26 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
@@ -144,7 +144,7 @@ flowchart LR
 | Page | Design | Default font | Robots | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | [`index.html#terminal`](./index.html#terminal) | Terminal | JetBrains Mono | `index, follow` | Status bar, boot logs, manifesto, quote, contact channels; icon-led controls |
-| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Coordinate strips, regmarks, scale bar, sticky toolbar, print sheet |
+| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Coordinate strips, regmarks, scale bar, toolbar, print sheet |
 | [`index.html#editorial`](./index.html#editorial) | Editorial | IBM Plex Sans | `index, follow` | Reading layout, epigraph, stats, stack chips, contact cards |
 | [`404.html`](./404.html) | Retro CRT | JetBrains Mono | `noindex, follow` | Always dark, loads only `i18n.js` (no font picker) |
 
@@ -223,7 +223,7 @@ mahirfatih.github.io/
 ├── css/
 │   ├── base.css               # reset · theme mechanism · typography · focus rings · 50 @font-face
 │   ├── terminal.css           # design 1 (+ landscape and print media queries)
-│   ├── blueprint.css          # design 2 (coordinate frame, scale bar, sticky toolbar, print)
+│   ├── blueprint.css          # design 2 (coordinate frame, scale bar, toolbar, print)
 │   ├── editorial.css          # design 3: reading layout, formula block, contact cards
 │   └── 404.css                # the always-dark retro window
 ├── js/
@@ -243,7 +243,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-111 tracked files: ~4 593 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+111 tracked files: ~4 588 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -370,7 +370,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
 | Integration | every change | real content through `i18n.js` + all three panels; one formula text, three markups |
-| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets, an equal-width tab rail that scrolls with the page instead of sticking over the design headers, a per-element clipping audit and six committed visual baselines |
+| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit and six committed visual baselines |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 
 Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.

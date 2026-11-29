@@ -109,7 +109,7 @@ flowchart LR
 
 ## ✨ Özellikler
 
-- **Üç tasarım, tek içerik katmanı** — tek bir sekmeli `index.html` terminal oturumunu (durum çubuğu, açılış logları, manifesto, alıntı), teknik resim sayfasını (koordinat çerçevesi `1–8` × `A–F`, registrasyon işaretleri, ölçek çubuğu, yapışkan araç çubuğu, antet bloğu) ve okuma odaklı editoryal düzeni (epigraf, istatistikler, yığın etiketleri, iletişim kartları) çizer. Üçü de aynı `content/*.json` dosyalarını okur.
+- **Üç tasarım, tek içerik katmanı** — tek bir sekmeli `index.html` terminal oturumunu (durum çubuğu, açılış logları, manifesto, alıntı), teknik resim sayfasını (koordinat çerçevesi `1–8` × `A–F`, registrasyon işaretleri, ölçek çubuğu, araç çubuğu, antet bloğu) ve okuma odaklı editoryal düzeni (epigraf, istatistikler, yığın etiketleri, iletişim kartları) çizer. Üçü de aynı `content/*.json` dosyalarını okur.
 - **TR / EN geçişi** — anında, yeniden yükleme yok, yönlendirici yok. `<html>` üzerinde `data-lang`; metinler `content/*.json` içinden gelir.
 - **Açık / koyu tema** — `<html>` üzerinde `data-theme`, kalıcı; `color-scheme` senkron olduğu için form denetimleri ve kaydırma çubukları da temaya uyar.
 - **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 26 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
@@ -144,7 +144,7 @@ flowchart LR
 | Sayfa | Tasarım | Varsayılan font | Robots | Notlar |
 | :--- | :--- | :--- | :--- | :--- |
 | [`index.html#terminal`](./index.html#terminal) | Terminal | JetBrains Mono | `index, follow` | Durum çubuğu, açılış logları, manifesto, alıntı, iletişim kanalları; ikonlu denetimler |
-| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Koordinat şeritleri, regmark'lar, ölçek çubuğu, yapışkan araç çubuğu, baskı sayfası |
+| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Koordinat şeritleri, regmark'lar, ölçek çubuğu, araç çubuğu, baskı sayfası |
 | [`index.html#editorial`](./index.html#editorial) | Editorial | IBM Plex Sans | `index, follow` | Okuma düzeni, epigraf, istatistikler, yığın etiketleri, iletişim kartları |
 | [`404.html`](./404.html) | Retro CRT | JetBrains Mono | `noindex, follow` | Her zaman koyu, yalnızca `i18n.js` yükler (font seçici yok) |
 
@@ -223,7 +223,7 @@ mahirfatih.github.io/
 ├── css/
 │   ├── base.css               # reset · tema mekanizması · tipografi · odak halkaları · 50 @font-face
 │   ├── terminal.css           # tasarım 1 (+ yatay ekran ve baskı media sorguları)
-│   ├── blueprint.css          # tasarım 2 (koordinat çerçevesi, ölçek çubuğu, yapışkan çubuk, baskı)
+│   ├── blueprint.css          # tasarım 2 (koordinat çerçevesi, ölçek çubuğu, çubuk, baskı)
 │   ├── editorial.css          # tasarım 3: okuma düzeni, formül bloğu, iletişim kartları
 │   └── 404.css                # her zaman koyu retro pencere
 ├── js/
@@ -243,7 +243,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-111 izlenen dosya: ≈4 593 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+111 izlenen dosya: ≈4 588 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -370,7 +370,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
 | Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
 | Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + üç panel; tek formül metni, üç markup |
-| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri, tasarım başlıklarını örtmeyen (sayfayla kayan) eşit genişlikli sekme çubuğu, öğe bazlı kırpılma denetimi ve altı görsel referans |
+| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri, sayfayla kayan eşit genişlikli sekme çubuğu, üst çubukların altında çizgi veya sticky katman olmaması, öğe bazlı kırpılma denetimi ve altı görsel referans |
 | Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
 
 Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/README.md](./test/README.md)**.

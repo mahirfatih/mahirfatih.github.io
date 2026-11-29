@@ -419,10 +419,10 @@ export async function run(t, context) {
             await page.close();
         }
 
-        /* ===== the rail is part of the page, not pinned over the designs ===== */
-        /* Each design already ships its own sticky header; a second sticky layer
-           at top:0 hid that header and clipped the line under it (v2.1.0 bug). */
-        const STICKY_HEADER = { blueprint: '.bar', editorial: '.ed-topbar' };
+        /* ===== nothing is pinned and the top chrome has no rules ===== */
+        /* The rail, the blueprint toolbar and the editorial topbar all scroll
+           with the page. The only lines left up there are the content's own. */
+        const TOP_CHROME = { blueprint: '.bar', editorial: '.ed-topbar' };
         for (const view of VIEWS) {
             if (view.id === '404') continue;
             const page = await browser.newPage();
@@ -437,9 +437,40 @@ export async function run(t, context) {
 
                 /* relative, not static: the rail is the containing block for its
                    absolute rail labels. Either way it scrolls with the page. */
-                t.equal(await page.evaluate(function () {
-                    return getComputedStyle(document.querySelector('.spa-tabs')).position;
-                }), 'relative', at + ': the tab rail scrolls with the page, it does not stick over the design');
+                const chrome = await page.evaluate(function (input) {
+                    const rail = document.querySelector('.spa-tabs');
+                    const panel = document.getElementById('panel-' + input.id);
+                    const header = input.header ? panel.querySelector(input.header) : null;
+                    const coords = panel.querySelector('.coords-x');
+                    const tabs = [].slice.call(rail.querySelectorAll('[role="tab"]'));
+                    const selected = rail.querySelector('[role="tab"][aria-selected="true"]');
+                    const border = function (el, side) {
+                        return parseFloat(getComputedStyle(el)['border' + side + 'Width']) || 0;
+                    };
+                    return {
+                        railPosition: getComputedStyle(rail).position,
+                        railRule: border(rail, 'Bottom'),
+                        headerPosition: header ? getComputedStyle(header).position : null,
+                        headerRule: header ? border(header, 'Bottom') : 0,
+                        coordsRule: coords ? border(coords, 'Bottom') : 0,
+                        tabRules: tabs.reduce(function (sum, tab) {
+                            return sum + border(tab, 'Top') + border(tab, 'Bottom');
+                        }, 0),
+                        selectedShadow: selected ? getComputedStyle(selected).boxShadow : 'none'
+                    };
+                }, { id: view.id, header: TOP_CHROME[view.id] || null });
+
+                t.equal(chrome.railPosition, 'relative', at + ': the tab rail is in normal flow');
+                t.equal(chrome.railRule, 0, at + ': the tab rail has no bottom rule');
+                if (TOP_CHROME[view.id]) {
+                    t.equal(chrome.headerPosition, 'static', at + ': the design toolbar is not sticky');
+                    t.equal(chrome.headerRule, 0, at + ': the design toolbar has no bottom rule');
+                }
+                if (view.id === 'blueprint') t.equal(chrome.coordsRule, 0, at + ': the coordinate strip has no bottom rule');
+                if (view.id !== 'terminal') {
+                    t.equal(chrome.tabRules, 0, at + ': the tabs have no top or bottom rules');
+                    t.equal(chrome.selectedShadow, 'none', at + ': the selected tab has no offset shadow');
+                }
 
                 await page.evaluate(function () {
                     document.documentElement.style.scrollBehavior = 'auto';
@@ -454,20 +485,21 @@ export async function run(t, context) {
                     const hit = document.elementFromPoint(window.innerWidth / 2, 24);
                     return {
                         railBottom: Math.round(rail.getBoundingClientRect().bottom),
+                        headerBottom: header ? Math.round(header.getBoundingClientRect().bottom) : null,
                         inRail: hit ? rail.contains(hit) : false,
-                        headerTop: header ? Math.round(header.getBoundingClientRect().top) : null,
                         inHeader: hit && header ? header.contains(hit) : false,
                         inPanel: hit ? panel.contains(hit) : false
                     };
-                }, { id: view.id, header: STICKY_HEADER[view.id] || null });
+                }, { id: view.id, header: TOP_CHROME[view.id] || null });
 
                 t.ok(top.railBottom <= 0,
                     at + ': the rail has scrolled out of the way (bottom ' + top.railBottom + 'px)');
-                t.ok(!top.inRail, at + ': the rail never covers the top edge of the content');
+                t.ok(!top.inRail, at + ': the rail never covers the content');
                 t.ok(top.inPanel, at + ': the active design owns the top edge');
-                if (STICKY_HEADER[view.id]) {
-                    t.equal(top.headerTop, 0, at + ': the design header sticks at the top');
-                    t.ok(top.inHeader, at + ': the design header is not covered by another layer');
+                if (TOP_CHROME[view.id]) {
+                    t.ok(top.headerBottom <= 0, at + ': the design toolbar scrolls away (bottom ' +
+                        top.headerBottom + 'px)');
+                    t.ok(!top.inHeader, at + ': the design toolbar never covers the content');
                 }
             }
             await page.close();
