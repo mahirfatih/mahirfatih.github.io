@@ -236,7 +236,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-104 tracked files: ~4 574 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+105 tracked files: ~4 580 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -343,7 +343,7 @@ Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfa
 
 ## ✅ Quality checks
 
-- **Responsive:** all three pages verified at 320, 360, 375, 390, 393, 412, 414, 430, 768, 1024 and 1280 px — `scrollWidth` equals the viewport at every width and no element crosses it.
+- **Responsive:** all three designs and `404.html` verified at 50 viewports — phone portrait and landscape, tablet, desktop up to 4K, and both sides of every CSS breakpoint. No horizontal overflow at any size; mobile touch targets are at least 24×24 and the tab rail stays reachable — see **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
 - **Console:** no errors or warnings on any page.
 - **Network:** zero third-party requests; fonts, images and content all come from this origin.
 - **Links:** `robots.txt`, `sitemap.xml`, `og-image` and every font path return HTTP 200 in production.
@@ -360,7 +360,7 @@ Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfa
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
 | Integration | every change | real content through `i18n.js` + both designs; one formula text, two markups |
-| E2E | before release | real Chrome journeys, console/network clean, 11 viewport widths |
+| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets and tab reachability |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 
 Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.
@@ -373,6 +373,7 @@ Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 26 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
 - **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
+- **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — the device/breakpoint viewport matrix and the rules it guards.
 
 ---
 

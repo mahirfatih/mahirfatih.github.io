@@ -111,7 +111,11 @@ html {
     gap: 4px 12px;
     margin-top: 4px;
 }
-.cmds a { color: var(--accent-color); text-decoration: none; border-bottom: 1px solid transparent; }
+.cmds a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; min-height: 24px;
+    color: var(--accent-color); text-decoration: none; border-bottom: 1px solid transparent;
+}
 .cmds a:hover { border-bottom-color: currentColor; }
 
 /* ---------- CRT scanline (ince, isteğe bağlı) ---------- */

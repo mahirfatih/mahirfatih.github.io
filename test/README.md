@@ -25,10 +25,11 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | [`unit.sh`](./unit.sh) | Shipped render functions and toggles on synthetic input. |
 | [`ui.sh`](./ui.sh) | Automated UI: the markup contract read from the HTML. |
 | [`integration.sh`](./integration.sh) | i18n + design scripts + real content, wired together in-process. |
-| [`e2e.sh`](./e2e.sh) | End to end in real Chrome: journeys, console, network, responsive widths. |
+| [`e2e.sh`](./e2e.sh) | End to end in real Chrome: journeys, console, network, the full responsive viewport matrix. |
 | [`regression.sh`](./regression.sh) | The whole suite with `--strict` — release-style pass. |
 | [`lib/`](./lib/) | `harness` (assertions), `site` (file shape), `dom` (browser stub + vm), `server`, `browser` (Playwright resolver). |
 | [`lib/suites/`](./lib/suites/) | One module per scope; each exports `id`, `title`, `scope`, `run(t, context)`. |
+| [`RESPONSIVE.md`](./RESPONSIVE.md) | The device/breakpoint viewport matrix, what is asserted at each size and the deliberate exceptions. |
 
 ## Scopes
 
@@ -39,7 +40,7 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | `unit` | every change | Token substitution, HTML escaping, formula placement, cache behaviour, 26-font cycling, per-design storage, theme toggles, failure notices — against the shipped source with made-up input. |
 | `ui` | every change | One `h1`, no skipped headings, named buttons and links, unique ids, the ids the scripts write into, metadata, no inline handlers, no third-party scripts. |
 | `integration` | every change | Real JSON loaded through the real `i18n.js`; `terminal.js` and `blueprint.js` render; language/theme/font switches repaint and persist; **both designs show the same formula text from `content/formula.json`**. |
-| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, eleven viewport widths without horizontal overflow. |
+| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **50 viewports × 4 views** without overflow, plus mobile touch targets and tab-rail reachability. |
 | `regression` | before release | The formula is not duplicated back into `blueprint.json` or `terminal.js`, documentation numbers are true, sitemap/robots/CNAME agree, unused content keys are reported, no debug leftovers. |
 
 ## Run

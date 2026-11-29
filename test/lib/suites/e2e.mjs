@@ -16,7 +16,51 @@ export const id = 'e2e';
 export const title = 'real browser journeys, console and network clean';
 export const scope = 'end to end';
 
-const WIDTHS = [320, 360, 375, 390, 393, 412, 414, 430, 768, 1024, 1280];
+/* Device viewports and CSS breakpoint edges — documented in test/RESPONSIVE.md.
+   Height matters in landscape, where the short-viewport rules kick in. */
+const MOBILE_PORTRAIT = [
+    ['320x568 · small iPhone / Android', 320, 568],
+    ['360x640 · Android', 360, 640],
+    ['360x800 · Android tall', 360, 800],
+    ['375x667 · iPhone SE / 8', 375, 667],
+    ['390x844 · iPhone 12–14', 390, 844],
+    ['393x852 · iPhone 15', 393, 852],
+    ['412x915 · Pixel', 412, 915],
+    ['414x896 · iPhone XR / 11', 414, 896],
+    ['430x932 · iPhone Pro Max', 430, 932]
+];
+const MOBILE_LANDSCAPE = [
+    ['568x320 · small phone landscape', 568, 320],
+    ['667x375 · iPhone 8 landscape', 667, 375],
+    ['844x390 · iPhone 12 landscape', 844, 390],
+    ['852x393 · iPhone 15 landscape', 852, 393],
+    ['896x414 · iPhone XR landscape', 896, 414],
+    ['932x430 · Pro Max landscape', 932, 430]
+];
+const TABLETS = [
+    ['600x960 · small tablet', 600, 960],
+    ['768x1024 · iPad portrait', 768, 1024],
+    ['820x1180 · iPad Air', 820, 1180],
+    ['1024x768 · iPad landscape', 1024, 768],
+    ['1180x820 · iPad Air landscape', 1180, 820],
+    ['1366x1024 · iPad Pro portrait', 1366, 1024]
+];
+const DESKTOPS = [
+    ['1280x720 · HD', 1280, 720],
+    ['1366x768 · laptop', 1366, 768],
+    ['1440x900 · MacBook', 1440, 900],
+    ['1536x864 · laptop', 1536, 864],
+    ['1600x900 · HD+', 1600, 900],
+    ['1920x1080 · Full HD', 1920, 1080],
+    ['2560x1440 · QHD', 2560, 1440],
+    ['3440x1440 · ultrawide', 3440, 1440],
+    ['3840x2160 · 4K', 3840, 2160]
+];
+const BREAKPOINTS = [280, 399, 400, 401, 419, 420, 421, 479, 480, 481, 599, 600, 601,
+    619, 620, 621, 759, 760, 761, 819, 820, 821, 899, 900, 901].map(function (w) {
+    return [w + 'x900 · breakpoint edge', w, 900];
+});
+const VIEWPORTS = [].concat(MOBILE_PORTRAIT, MOBILE_LANDSCAPE, TABLETS, DESKTOPS, BREAKPOINTS);
 
 function watch(page) {
     const report = { console: [], errors: [], failed: [], external: [], bad: [] };
@@ -258,17 +302,88 @@ export async function run(t, context) {
             await page.close();
         }
 
-        /* ================= responsive: no horizontal overflow ================= */
-        for (const hash of ['', '#blueprint', '#editorial']) {
+        /* ===== responsive: every design at every device and breakpoint edge ===== */
+        const VIEWS = [
+            { id: 'terminal', url: '' },
+            { id: 'blueprint', url: '#blueprint' },
+            { id: 'editorial', url: '#editorial' },
+            { id: '404', url: '404.html' }
+        ];
+        for (const view of VIEWS) {
             const page = await browser.newPage();
-            for (const width of WIDTHS) {
-                await page.setViewportSize({ width: width, height: 900 });
-                await page.goto(server.base + '/' + hash, { waitUntil: 'load' });
-                if (!hash) await waitForManifesto(page, 'terminal');
-                const overflow = await page.evaluate(function () {
-                    return document.documentElement.scrollWidth - window.innerWidth;
+            for (const vp of VIEWPORTS) {
+                await page.setViewportSize({ width: vp[1], height: vp[2] });
+                await page.goto(server.base + '/' + view.url, { waitUntil: 'load' });
+                if (view.id !== '404') await waitForManifesto(page, view.id);
+                const geom = await page.evaluate(function (name) {
+                    var panel = document.getElementById('panel-' + name) || document.querySelector('main');
+                    return {
+                        overflow: document.documentElement.scrollWidth - window.innerWidth,
+                        height: panel ? Math.round(panel.getBoundingClientRect().height) : 0
+                    };
+                }, view.id);
+                const at = view.id + ' @ ' + vp[0];
+                t.ok(geom.overflow <= 1, at + ': no horizontal overflow (over by ' + geom.overflow + 'px)');
+                t.ok(geom.height > 60, at + ': the content panel is rendered (' + geom.height + 'px)');
+            }
+            await page.close();
+        }
+
+        /* ===== mobile interaction: touch targets and the scrolling tab rail ===== */
+        for (const view of VIEWS) {
+            const page = await browser.newPage();
+            for (const width of [320, 390]) {
+                await page.setViewportSize({ width: width, height: 844 });
+                await page.goto(server.base + '/' + view.url, { waitUntil: 'load' });
+                if (view.id !== '404') await waitForManifesto(page, view.id);
+
+                const small = await page.evaluate(function () {
+                    var out = [];
+                    var nodes = document.querySelectorAll('button, a, [role="tab"]');
+                    for (var i = 0; i < nodes.length; i++) {
+                        var el = nodes[i];
+                        var r = el.getBoundingClientRect();
+                        if (r.width === 0 || r.height === 0) continue;
+                        /* WCAG 2.5.8 exempts links inside a sentence; a skip link is
+                           measured when focused, not while it is visually hidden. */
+                        if (el.tagName === 'A' && (el.closest('p') || el.classList.contains('skip-link'))) continue;
+                        if (r.width < 23.5 || r.height < 23.5) {
+                            out.push((el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24) +
+                                ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
+                        }
+                    }
+                    return out;
                 });
-                t.ok(overflow <= 1, (hash || 'terminal') + ' at ' + width + 'px: no horizontal overflow (over by ' + overflow + 'px)');
+                t.deepEqual(small, [], view.id + ' at ' + width + 'px: every standalone control is at least 24x24');
+
+                if (view.id !== '404') {
+                    const rail = await page.evaluate(function () {
+                        var el = document.querySelector('.spa-tabs');
+                        var tabs = [].slice.call(el.querySelectorAll('[role="tab"]'));
+                        return {
+                            overflowX: getComputedStyle(el).overflowX,
+                            allReachable: tabs.every(function (tab) {
+                                return tab.offsetLeft + tab.offsetWidth <= el.scrollWidth + 1;
+                            })
+                        };
+                    });
+                    t.ok(rail.overflowX === 'auto' || rail.overflowX === 'scroll',
+                        view.id + ' at ' + width + 'px: a cramped tab rail is horizontally scrollable');
+                    t.ok(rail.allReachable, view.id + ' at ' + width + 'px: all three tabs can be scrolled into reach');
+
+                    let selectedVisible = false;
+                    try {
+                        await page.waitForFunction(function () {
+                            var el = document.querySelector('.spa-tabs');
+                            var active = el.querySelector('[aria-selected="true"]');
+                            var r = el.getBoundingClientRect();
+                            var a = active.getBoundingClientRect();
+                            return a.left >= r.left - 1 && a.right <= r.right + 1;
+                        }, null, { timeout: 3000 });
+                        selectedVisible = true;
+                    } catch (error) { /* assertion below reports the timeout */ }
+                    t.ok(selectedVisible, view.id + ' at ' + width + 'px: the active tab scrolls fully into view');
+                }
             }
             await page.close();
         }

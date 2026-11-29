@@ -236,7 +236,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-104 izlenen dosya: ≈4 574 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+105 izlenen dosya: ≈4 580 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -343,7 +343,7 @@ Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.git
 
 ## ✅ Kalite kontrolleri
 
-- **Duyarlı:** üç sayfa da 320, 360, 375, 390, 393, 412, 414, 430, 768, 1024 ve 1280 px'de doğrulandı — her genişlikte `scrollWidth` görünür alana eşit, görünür alanı aşan öğe yok.
+- **Duyarlı:** üç tasarım ve `404.html`, 50 çözünürlükte doğrulandı — dikey/yatay telefon, tablet, 4K'ya kadar masaüstü ve her CSS kırılma noktasının iki yanı. Hiçbir boyutta yatay taşma yok; mobil dokunma hedefleri en az 24×24 ve sekme çubuğu erişilebilir — bkz. **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
 - **Konsol:** hiçbir sayfada hata veya uyarı yok.
 - **Ağ:** üçüncü taraf istek sıfır; fontlar, görseller ve içerik hep bu kökenden.
 - **Bağlantılar:** üretimde `robots.txt`, `sitemap.xml`, `og-image` ve tüm font yolları HTTP 200 döner.
@@ -360,7 +360,7 @@ Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.git
 | Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
 | Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
 | Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + iki tasarım; tek formül metni, iki markup |
-| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 11 ekran genişliği |
+| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri ve sekme erişimi |
 | Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
 
 Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/README.md](./test/README.md)**.
@@ -373,6 +373,7 @@ Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/R
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — font sicili: 26 satır, lisans + telif + kaynak bağlantısı, artı SIL OFL 1.1 ve MIT/Bitstream Vera tam metinleri.
 - **[`test/README.md`](./test/README.md)** — yedi test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
+- **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — cihaz/kırılma noktası çözünürlük matrisi ve koruduğu kurallar.
 
 ---
 
