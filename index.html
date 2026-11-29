@@ -1351,14 +1351,34 @@ html[data-design="editorial"] button[aria-selected="true"] .tab-num { opacity: 1
 
 @media (max-width: 720px) {
     .tab-rail-label, .tab-rail-meta { display: none; }
-    html[data-design="editorial"] .spa-tabs button { margin: 0 .3rem; }
+    /* Three equal segments that always fit: no sideways scrolling and no
+       clipped labels. The icon sits above a short caption. */
     .spa-tabs {
-        flex-wrap: nowrap; justify-content: flex-start;
-        overflow-x: auto; scrollbar-width: none;
-        -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .35rem;
+        padding: .55rem .6rem;
+        overflow: visible;
     }
-    .spa-tabs::-webkit-scrollbar { display: none; }
-    .spa-tabs button { flex: 0 0 auto; }
+    html[data-design] .spa-tabs button {
+        flex-direction: column;
+        justify-content: center;
+        gap: .16rem;
+        width: 100%;
+        min-height: 48px;
+        padding: .42rem .2rem;
+        margin: 0;
+        letter-spacing: .02em;
+    }
+    html[data-design] .spa-tabs button .tab-num,
+    html[data-design] .spa-tabs button .tab-caret { display: none; }
+    html[data-design] .tab-icon { width: 1.45em; height: 1.45em; }
+    html[data-design] .tab-icon-editorial { width: auto; }
+    .tab-name {
+        font-size: .62rem;
+        letter-spacing: .04em;
+        white-space: nowrap;
+    }
 }
 
 /* ---- first-paint guards: hide the inactive panels before JS boots ---- */

@@ -18,7 +18,7 @@ That is **50 viewports × 4 views = 200 geometry checks**, plus the mobile inter
 
 1. **Geometry, at every viewport:** `document.documentElement.scrollWidth - window.innerWidth <= 1` and the active panel is taller than 60px. No horizontal page overflow, no empty view.
 2. **Touch targets, at 320px and 390px:** every visible standalone button or link is at least 24×24 CSS px (WCAG 2.2 SC 2.5.8). This caught editorial's `.ed-brand` (23.8px), its footer licence link (14px) and the 404 command links (22px); all three now have `min-height: 24px`; the 404 command links also have `min-width: 24px` so the short `[X]` label is tappable.
-3. **Tab rail, at 320px and 390px:** when the three tabs do not fit, `.spa-tabs` is horizontally scrollable, all three tabs lie inside its scrollable range, and the selected tab scrolls fully into view. The rail is deliberately scrollable on narrow screens — tabs sitting outside the visible strip are reachable by swiping or the arrow keys, not lost.
+3. **Tab rail, at 320px and 390px:** the three tabs share the width equally (`grid` with `repeat(3, minmax(0, 1fr))`), the rail never scrolls sideways (`overflow-x` stays `visible`, `scrollWidth` equals `clientWidth`), every tab sits fully inside the rail, and the three widths differ by at most 2px. Labels stack under their icons instead of being clipped; the active tab is always fully visible.
 
 ### Deliberate exceptions
 

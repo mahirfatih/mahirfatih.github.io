@@ -360,16 +360,32 @@ export async function run(t, context) {
                     const rail = await page.evaluate(function () {
                         var el = document.querySelector('.spa-tabs');
                         var tabs = [].slice.call(el.querySelectorAll('[role="tab"]'));
+                        var box = el.getBoundingClientRect();
+                        var widths = tabs.map(function (tab) {
+                            return Math.round(tab.getBoundingClientRect().width);
+                        });
+                        var heights = tabs.map(function (tab) {
+                            return Math.round(tab.getBoundingClientRect().height);
+                        });
                         return {
                             overflowX: getComputedStyle(el).overflowX,
-                            allReachable: tabs.every(function (tab) {
-                                return tab.offsetLeft + tab.offsetWidth <= el.scrollWidth + 1;
-                            })
+                            fits: el.scrollWidth <= el.clientWidth + 1,
+                            allInside: tabs.every(function (tab) {
+                                var r = tab.getBoundingClientRect();
+                                return r.left >= box.left - 1 && r.right <= box.right + 1;
+                            }),
+                            widths: widths,
+                            heights: heights,
+                            equal: Math.max.apply(null, widths) - Math.min.apply(null, widths) <= 2,
+                            equalHeight: Math.max.apply(null, heights) - Math.min.apply(null, heights) <= 2
                         };
                     });
-                    t.ok(rail.overflowX === 'auto' || rail.overflowX === 'scroll',
-                        view.id + ' at ' + width + 'px: a cramped tab rail is horizontally scrollable');
-                    t.ok(rail.allReachable, view.id + ' at ' + width + 'px: all three tabs can be scrolled into reach');
+                    t.ok(rail.overflowX !== 'auto' && rail.overflowX !== 'scroll',
+                        view.id + ' at ' + width + 'px: the tab rail never scrolls sideways');
+                    t.ok(rail.fits, view.id + ' at ' + width + 'px: the rail fits its three tabs without overflow');
+                    t.ok(rail.allInside, view.id + ' at ' + width + 'px: all three tabs sit fully inside the rail');
+                    t.ok(rail.equal, view.id + ' at ' + width + 'px: the three tabs are equal width (' + rail.widths.join(' / ') + ')');
+                    t.ok(rail.equalHeight, view.id + ' at ' + width + 'px: the three tabs are equal height (' + rail.heights.join(' / ') + ')');
 
                     let selectedVisible = false;
                     try {
@@ -382,7 +398,7 @@ export async function run(t, context) {
                         }, null, { timeout: 3000 });
                         selectedVisible = true;
                     } catch (error) { /* assertion below reports the timeout */ }
-                    t.ok(selectedVisible, view.id + ' at ' + width + 'px: the active tab scrolls fully into view');
+                    t.ok(selectedVisible, view.id + ' at ' + width + 'px: the active tab is fully visible');
                 }
             }
             await page.close();

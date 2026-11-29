@@ -115,7 +115,7 @@ flowchart LR
 - **Font picker, remembered per design** — 26 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
 - **Zero build step** — no bundler, no transpiler, no `node_modules`. Content is fetched at runtime; `git push` is the deploy.
 - **Self-hosted fonts only** — 50 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
-- **Responsive 280 px → 4K** — 50 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, a scrollable tab rail with the active tab scrolled into view.
+- **Responsive 280 px → 4K** — 50 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, and three equal-width tabs that never scroll sideways.
 - **Honest SEO** — only the home page is `index, follow`; the `blueprint.html` / `editorial.html` stubs and `404.html` are `noindex, follow`, with canonicals pointing at `#blueprint` and `#editorial`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
 - **Accessibility basics** — skip link that follows the active panel, `aria-pressed` on toggles, arrow-key tab navigation, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
 
@@ -243,7 +243,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-105 tracked files: ~4 580 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+105 tracked files: ~4 600 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -353,7 +353,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 
 ## ✅ Quality checks
 
-- **Responsive:** all three designs and `404.html` verified at 50 viewports — phone portrait and landscape, tablet, desktop up to 4K, and both sides of every CSS breakpoint. No horizontal overflow at any size; mobile touch targets are at least 24×24 and the tab rail stays reachable — see **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
+- **Responsive:** all three designs and `404.html` verified at 50 viewports — phone portrait and landscape, tablet, desktop up to 4K, and both sides of every CSS breakpoint. No horizontal overflow at any size; mobile touch targets are at least 24×24 and the three tabs always share the width equally without sideways scrolling — see **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
 - **Console:** no errors or warnings on any page.
 - **Network:** zero third-party requests; fonts, images and content all come from this origin.
 - **Links:** `robots.txt`, `sitemap.xml`, `og-image` and every font path return HTTP 200 in production.
@@ -370,7 +370,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
 | Integration | every change | real content through `i18n.js` + all three panels; one formula text, three markups |
-| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets and tab reachability |
+| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets and an equal-width, non-scrolling tab rail |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 
 Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.
