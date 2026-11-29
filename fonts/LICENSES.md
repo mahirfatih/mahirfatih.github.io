@@ -12,7 +12,7 @@ stack declared in `css/base.css`.
 **Every face ships the Turkish additions of Latin Extended-A** — `Ç Ğ İ Ö Ş Ü`
 and their lowercase forms, plus `ı`. A face that only covers the Latin subset
 is not allowed in this directory: it would fall back per glyph and mix two
-typefaces inside one word. The `e2e` scope renders the eleven letters and fails
+typefaces inside one word. The `e2e` scope renders the twelve letters and fails
 when one of them resolves to the system font.
 
 ## Summary

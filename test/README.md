@@ -41,7 +41,7 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | `unit` | every change | Token substitution, HTML escaping, formula placement, cache behaviour, 27-font cycling, per-design storage, theme toggles, failure notices — against the shipped source with made-up input. |
 | `ui` | every change | One `h1`, no skipped headings, named buttons and links, unique ids, the ids the scripts write into, metadata, no inline handlers, no third-party scripts. |
 | `integration` | every change | Real JSON loaded through the real `i18n.js`; `terminal.js`, `blueprint.js` and `editorial.js` render their panels; language/theme/font switches repaint and persist; **all three designs show the same formula text from `content/formula.json`**. |
-| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **50 viewports × 4 views** without overflow, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit, every picker family rendering the Turkish Latin Extended letters natively, and a visual diff against six committed screenshots (limit 2%). |
+| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **55 viewports × 4 views** without overflow, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit, every picker family rendering the Turkish Latin Extended letters natively, and a visual diff against six committed screenshots (limit 2%). |
 | `regression` | before release | The formula is not duplicated back into `blueprint.json` or `terminal.js`, documentation numbers are true, sitemap/robots/CNAME agree, unused content keys are reported, no debug leftovers. |
 
 ## Run
@@ -63,7 +63,7 @@ Exit code is `1` when any check fails, or when `--strict` is set and a scope was
 
 - **No copied logic.** `dom.mjs` parses the actual HTML and runs the actual `js/*.js` through `node:vm`; `fetch()` is backed by files in `content/`. A comment or a renamed function does not silently break a test.
 - **Strict languages.** `sanity` and `integration` resolve each key in `tr` and `en` separately. The real `i18n.js` falls back to the other language, which would hide a missing translation.
-- **Real engine.** `e2e` uses the machine's Chrome through Playwright's `channel: 'chrome'`. There is no downloaded browser; the 50-viewport device matrix runs only in this scope.
+- **Real engine.** `e2e` uses the machine's Chrome through Playwright's `channel: 'chrome'`. There is no downloaded browser; the 55-viewport device matrix runs only in this scope.
 - **Fast by default.** The six non-browser scopes finish in well under a second. The browser scope is the last one and is isolated behind its own wrapper.
 
 ## Adding a test

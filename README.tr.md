@@ -115,7 +115,7 @@ flowchart LR
 - **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 27 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
 - **Sıfır build adımı** — paketleyici, transpilatör, `node_modules` yok. İçerik çalışma anında çekilir; deploy = `git push`.
 - **Yalnızca self-hosted font** — 51 `woff2` (1.6 MB kütüphane), Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. Google Fonts yok, CDN yok, izleme yok.
-- **280 px → 4K duyarlı** — telefon (dikey/yatay), tablet, masaüstü ve her kırılma noktasının iki yanında 50 çözünürlük doğrulandı: yatay taşma yok, mobilde 24×24 dokunma hedefleri ve yana kaymayan, eşit genişlikli üç sekme.
+- **280 px → 4K duyarlı** — telefon (dikey/yatay), tablet, masaüstü ve her kırılma noktasının iki yanında 55 çözünürlük doğrulandı: yatay taşma yok, mobilde 24×24 dokunma hedefleri ve yana kaymayan, eşit genişlikli üç sekme.
 - **Dürüst SEO** — yalnızca ana sayfa `index, follow`; `blueprint.html` / `editorial.html` stub'ları ve `404.html` `noindex, follow`, canonical bağlantıları `#blueprint` ve `#editorial`'i gösterir. `sitemap.xml` ve `robots.txt` yalnızca kök URL'yi gösterir; `og-image`, açıklama ve `theme-color` meta yerinde.
 - **Erişilebilirlik temelleri** — aktif panele uyan içeriğe geç bağlantısı, anahtarlarda `aria-pressed`, ok tuşlarıyla sekme gezinmesi, görünür `:focus-visible` çerçeveleri, `prefers-reduced-motion` desteği, ekran okuyucular için `.sr-only` başlıklar.
 
@@ -239,12 +239,12 @@ mahirfatih.github.io/
 ├── test/                      # bağımlılıksız runner + yedi kapsam (bkz. test/README.md)
 │   ├── run.mjs                # tek runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # her kapsam için bir sarmalayıcı; regression.sh hepsini çalıştırır
-│   ├── RESPONSIVE.md          # 50 çözünürlüklü matris ve koruduğu kurallar
+│   ├── RESPONSIVE.md          # 55 çözünürlüklü matris ve koruduğu kurallar
 │   └── lib/                   # harness, site/dom/server/browser yardımcıları + suites/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-112 izlenen dosya: ≈4 603 satır HTML/CSS/JS, 264 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+112 izlenen dosya: ≈4 597 satır HTML/CSS/JS, 264 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -347,6 +347,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | İki tasarım, ortak JSON içerik, 26 self-hosted font |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Çalışma anında yıl/ay token'ları, manifesto revizyonu, blueprint'te Plex Sans varsayılanı |
 | [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `c70f77d` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
+| [`main` (yayınlanmadı)](https://github.com/mahirfatih/mahirfatih.github.io/commits/main) | `HEAD` | Sticky katman ve üst çubuk altındaki çizgiler kaldırıldı, sekme etiketleri sabitlendi, altı görsel referans, Tiny5 piksel fontu ve Latin Extended çizim kapısı |
 
 ---
 
@@ -354,7 +355,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 
 ## ✅ Kalite kontrolleri
 
-- **Duyarlı:** üç tasarım ve `404.html`, 50 çözünürlükte doğrulandı — dikey/yatay telefon, tablet, 4K'ya kadar masaüstü ve her CSS kırılma noktasının iki yanı. Hiçbir boyutta yatay taşma yok; mobil dokunma hedefleri en az 24×24 ve üç sekme yana kaymadan genişliği eşit paylaşır — bkz. **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
+- **Duyarlı:** üç tasarım ve `404.html`, 55 çözünürlükte doğrulandı — dikey/yatay telefon, tablet, 4K'ya kadar masaüstü ve her CSS kırılma noktasının iki yanı. Hiçbir boyutta yatay taşma yok; mobil dokunma hedefleri en az 24×24 ve üç sekme yana kaymadan genişliği eşit paylaşır — bkz. **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
 - **Konsol:** hiçbir sayfada hata veya uyarı yok.
 - **Ağ:** üçüncü taraf istek sıfır; fontlar, görseller ve içerik hep bu kökenden.
 - **Bağlantılar:** üretimde `robots.txt`, `sitemap.xml`, `og-image` ve tüm font yolları HTTP 200 döner.
@@ -371,7 +372,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
 | Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
 | Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + üç panel; tek formül metni, üç markup |
-| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri, sayfayla kayan eşit genişlikli sekme çubuğu, üst çubukların altında çizgi veya sticky katman olmaması, öğe bazlı kırpılma denetimi ve altı görsel referans |
+| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 55 çözünürlük × 4 görünüm, mobil dokunma hedefleri, sayfayla kayan eşit genişlikli sekme çubuğu, üst çubukların altında çizgi veya sticky katman olmaması, öğe bazlı kırpılma denetimi ve altı görsel referans |
 | Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
 
 Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/README.md](./test/README.md)**.

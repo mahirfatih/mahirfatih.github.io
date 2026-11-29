@@ -74,7 +74,7 @@ a:hover { color: var(--accent); }
 .regmarks span:nth-child(3) { bottom: 5px; left: 5px; }
 .regmarks span:nth-child(4) { bottom: 5px; right: 5px; }
 
-/* üst koordinat şeridi (akışta; yapışkan toolbar altında kalmaz) */
+/* üst koordinat şeridi (akışta; araç çubuğunun altında kalmaz) */
 .coords-x {
     display: flex; justify-content: space-between; align-items: center;
     padding: .22rem .9rem;
@@ -98,9 +98,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- toolbar ---------- */
 .bar {
-    position: sticky; top: 0; z-index: 30;
     display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
     padding: .5rem .9rem;
     font: 500 .875rem/1.2 var(--font-cond);
     color: var(--soft);

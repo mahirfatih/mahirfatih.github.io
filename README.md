@@ -115,7 +115,7 @@ flowchart LR
 - **Font picker, remembered per design** — 27 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
 - **Zero build step** — no bundler, no transpiler, no `node_modules`. Content is fetched at runtime; `git push` is the deploy.
 - **Self-hosted fonts only** — 51 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
-- **Responsive 280 px → 4K** — 50 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, and three equal-width tabs that never scroll sideways.
+- **Responsive 280 px → 4K** — 55 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, and three equal-width tabs that never scroll sideways.
 - **Honest SEO** — only the home page is `index, follow`; the `blueprint.html` / `editorial.html` stubs and `404.html` are `noindex, follow`, with canonicals pointing at `#blueprint` and `#editorial`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
 - **Accessibility basics** — skip link that follows the active panel, `aria-pressed` on toggles, arrow-key tab navigation, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
 
@@ -239,12 +239,12 @@ mahirfatih.github.io/
 ├── test/                      # zero-dependency runner + seven scopes (see test/README.md)
 │   ├── run.mjs                # single runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # one wrapper per scope; regression.sh runs everything
-│   ├── RESPONSIVE.md          # 50-viewport matrix and the rules it guards
+│   ├── RESPONSIVE.md          # 55-viewport matrix and the rules it guards
 │   └── lib/                   # harness, site/dom/server/browser helpers + suites/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-112 tracked files: ~4 603 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+112 tracked files: ~4 597 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -347,6 +347,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | Two designs, shared JSON content, 26 self-hosted fonts |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Runtime year/month tokens, manifesto revision, Plex Sans default on blueprint |
 | [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `c70f77d` | Tabbed SPA with a third editorial design, icon-led terminal controls and a 50-viewport responsive matrix |
+| [`main` (unreleased)](https://github.com/mahirfatih/mahirfatih.github.io/commits/main) | `HEAD` | No sticky chrome or rules under the top bars, anchored rail labels, six visual baselines, Tiny5 pixel font and a Latin Extended render gate |
 
 ---
 
@@ -354,7 +355,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 
 ## ✅ Quality checks
 
-- **Responsive:** all three designs and `404.html` verified at 50 viewports — phone portrait and landscape, tablet, desktop up to 4K, and both sides of every CSS breakpoint. No horizontal overflow at any size; mobile touch targets are at least 24×24 and the three tabs always share the width equally without sideways scrolling — see **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
+- **Responsive:** all three designs and `404.html` verified at 55 viewports — phone portrait and landscape, tablet, desktop up to 4K, and both sides of every CSS breakpoint. No horizontal overflow at any size; mobile touch targets are at least 24×24 and the three tabs always share the width equally without sideways scrolling — see **[test/RESPONSIVE.md](./test/RESPONSIVE.md)**.
 - **Console:** no errors or warnings on any page.
 - **Network:** zero third-party requests; fonts, images and content all come from this origin.
 - **Links:** `robots.txt`, `sitemap.xml`, `og-image` and every font path return HTTP 200 in production.
@@ -371,7 +372,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
 | Integration | every change | real content through `i18n.js` + all three panels; one formula text, three markups |
-| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit and six committed visual baselines |
+| E2E | before release | real Chrome journeys, console/network clean, 55 viewports × 4 views, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit and six committed visual baselines |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 
 Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.

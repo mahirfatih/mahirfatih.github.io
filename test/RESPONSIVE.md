@@ -12,7 +12,7 @@ The site is a single page with three designs (terminal, blueprint, editorial) pl
 | Desktop | 1280×720, 1366×768, 1440×900, 1536×864, 1600×900, 1920×1080, 2560×1440, 3440×1440, 3840×2160 | HD laptop through ultrawide and 4K |
 | Breakpoint edges | 280, 399/400/401, 419/420/421, 479/480/481, 599/600/601, 619/620/621, 759/760/761, 819/820/821, 899/900/901 px (all ×900) | Just below, at and just above every `@media` threshold (400, 420, 480, 600, 620, 760, 820, 900) so an off-by-one rule cannot slip through |
 
-That is **50 viewports × 4 views = 200 geometry checks**, plus the mobile interaction checks below. Height is part of the matrix: a 390×844 phone and an 844×390 rotated phone hit different CSS.
+That is **55 viewports × 4 views = 220 geometry checks**, plus the mobile interaction checks below. Height is part of the matrix: a 390×844 phone and an 844×390 rotated phone hit different CSS.
 
 ## What is asserted
 

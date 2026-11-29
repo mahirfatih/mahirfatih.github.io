@@ -1215,9 +1215,9 @@ html { scrollbar-color: var(--ed-accent) var(--ed-bg); }
 /* ===== SPA shell — the tab bar takes on the active design's own language ===== */
 html body { display: block; justify-content: normal; align-items: normal; }
 
-/* The rail is part of the page, not an overlay: each design already ships its
-   own sticky header (editorial .ed-topbar, blueprint .bar). A second sticky
-   layer at top:0 hid those headers and clipped the line under them. */
+/* The rail scrolls with the page, like each design's top bar — nothing here is
+   pinned. A sticky layer at top:0 covered the content and clipped the line
+   under the bars. `relative` only anchors the rail's own absolute labels. */
 .spa-tabs {
     position: relative;
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35rem;
