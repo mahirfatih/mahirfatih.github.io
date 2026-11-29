@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/website-mahirfatih.com-0969da)](https://mahirfatih.com)
 [![Release](https://img.shields.io/github/v/release/mahirfatih/mahirfatih.github.io?label=release&color=0969da)](https://github.com/mahirfatih/mahirfatih.github.io/releases)
-[![Fonts](https://img.shields.io/badge/fonts-26%20families%20%C2%B7%2050%20woff2-3ddc84)](./fonts/LICENSES.md)
+[![Fonts](https://img.shields.io/badge/fonts-27%20families%20%C2%B7%2051%20woff2-3ddc84)](./fonts/LICENSES.md)
 [![Font license](https://img.shields.io/badge/font%20license-OFL--1.1%20%7C%20MIT-yellow)](./fonts/LICENSES.md)
 [![Build](https://img.shields.io/badge/build-none%20%E2%80%94%20no%20step-lightgrey)](#local-development)
 
@@ -30,7 +30,7 @@ Three designs share one content layer inside a **single tabbed page**: **termina
 | 02 | [✨ Features](#features) | What you get with zero build tooling |
 | 03 | [🛠 Tech stack](#tech-stack) | Why each layer was chosen |
 | 04 | [🎨 Designs](#designs) | The three pages and their roles |
-| 05 | [🔤 Fonts](#fonts) | The 26 families, licences and loading rules |
+| 05 | [🔤 Fonts](#fonts) | The 27 families, licences and loading rules |
 | 06 | [📂 Project structure](#project-structure) | Where every file lives |
 | 07 | [🚀 Local development](#local-development) | Run it on your machine |
 | 08 | [⚙️ How it works](#how-it-works) | Runtime content, storage keys, responsibility split |
@@ -80,7 +80,7 @@ flowchart LR
     end
 
     I["i18n.js<br/>lang · theme · fetch · paint"]
-    F["fonts.js<br/>26 families · per-design choice"]
+    F["fonts.js<br/>27 families · per-design choice"]
     SPA["index.html<br/>tabbed SPA · three panels"]
     TR["#terminal panel"]
     BP["#blueprint panel"]
@@ -112,9 +112,9 @@ flowchart LR
 - **Three designs, one content layer** — one tabbed `index.html` renders a terminal session (status bar, boot logs, manifesto, quote), an engineering sheet (coordinate frame `1–8` × `A–F`, registration marks, scale bar, toolbar, title block) and a reading-focused editorial layout (epigraph, stats, stack chips, contact cards). All three read the same `content/*.json`.
 - **TR / EN toggle** — instant, no reload, no router. `data-lang` on `<html>`, strings resolved from `content/*.json`.
 - **Light / dark theme** — `data-theme` on `<html>`, persisted, `color-scheme` kept in sync so form controls and scrollbars follow.
-- **Font picker, remembered per design** — 26 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
+- **Font picker, remembered per design** — 27 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
 - **Zero build step** — no bundler, no transpiler, no `node_modules`. Content is fetched at runtime; `git push` is the deploy.
-- **Self-hosted fonts only** — 50 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
+- **Self-hosted fonts only** — 51 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
 - **Responsive 280 px → 4K** — 50 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, and three equal-width tabs that never scroll sideways.
 - **Honest SEO** — only the home page is `index, follow`; the `blueprint.html` / `editorial.html` stubs and `404.html` are `noindex, follow`, with canonicals pointing at `#blueprint` and `#editorial`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
 - **Accessibility basics** — skip link that follows the active panel, `aria-pressed` on toggles, arrow-key tab navigation, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
@@ -156,7 +156,7 @@ Every panel carries `data-design` on `<html>` so styling, storage keys and behav
 
 ## 🔤 Fonts
 
-26 families — **24 monospace + 2 sans** — in 50 self-hosted `woff2` files under [`fonts/`](./fonts/). Each was taken from its upstream project, re-encoded to `woff2` and subset to Latin + Latin Extended; that subsetting and conversion are the only modifications. Full license texts and copyright lines live in **[`fonts/LICENSES.md`](./fonts/LICENSES.md)**.
+27 families — **24 monospace, 1 pixel + 2 sans** — in 51 self-hosted `woff2` files under [`fonts/`](./fonts/). Each was taken from its upstream project, re-encoded to `woff2` and subset to Latin + Latin Extended; that subsetting and conversion are the only modifications. Full license texts and copyright lines live in **[`fonts/LICENSES.md`](./fonts/LICENSES.md)**.
 
 | # | Font | Kind | Weights | License | Upstream |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -171,21 +171,22 @@ Every panel carries `data-design` on `<html>` so styling, storage keys and behav
 | 9 | Maple Mono | mono | 400 · 700 | OFL-1.1 | [subframe7536/maple-font](https://github.com/subframe7536/maple-font) |
 | 10 | Geist Mono | mono | 400 · 700 | OFL-1.1 | [vercel/geist-font](https://github.com/vercel/geist-font) |
 | 11 | Departure Mono | mono | 400 | MIT | [rektdeckard/departure-mono](https://github.com/rektdeckard/departure-mono) |
-| 12 | Monaspace (Argon) | mono | 400 · 700 | OFL-1.1 | [githubnext/monaspace](https://github.com/githubnext/monaspace) |
-| 13 | Commit Mono | mono | 400 · 700 | MIT | [eigilnikolajsen/commit-mono](https://github.com/eigilnikolajsen/commit-mono) |
-| 14 | Source Code Pro | mono | 400 · 700 | OFL-1.1 | [adobe-fonts/source-code-pro](https://github.com/adobe-fonts/source-code-pro) |
-| 15 | Martian Mono | mono | 400 · 700 | OFL-1.1 | [google/fonts · martianmono](https://github.com/google/fonts/tree/main/ofl/martianmono) |
-| 16 | Space Mono | mono | 400 · 700 | OFL-1.1 | [google/fonts · spacemono](https://github.com/google/fonts/tree/main/ofl/spacemono) |
-| 17 | Atkinson Hyperlegible Mono | mono | 400 · 700 | OFL-1.1 | [googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) |
-| 18 | Intel One Mono | mono | 400 · 700 | OFL-1.1 | [intel/intel-one-mono](https://github.com/intel/intel-one-mono) |
-| 19 | Overpass Mono | mono | 400 · 700 | OFL-1.1 | [RedHatBrand/Overpass](https://github.com/RedHatBrand/Overpass) |
-| 20 | Fragment Mono | mono | 400 | OFL-1.1 | [weiweihuanghuang/fragment-mono](https://github.com/weiweihuanghuang/fragment-mono) |
-| 21 | Azeret Mono | mono | 400 · 700 | OFL-1.1 | [displaay/Azeret](https://github.com/displaay/Azeret) |
-| 22 | Recursive (Mono) | mono | 400 · 700 | OFL-1.1 | [ArrowType/recursive](https://github.com/ArrowType/recursive) |
-| 23 | Spline Sans Mono | mono | 400 · 700 | OFL-1.1 | [SorkinType/SplineSansMono](https://github.com/SorkinType/SplineSansMono) |
-| 24 | Noto Sans Mono | mono | 400 · 700 | OFL-1.1 | [notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic) |
-| 25 | IBM Plex Sans | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
-| 26 | IBM Plex Sans Condensed | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
+| 12 | Tiny5 | pixel | 400 | OFL-1.1 | [google/fonts · tiny5](https://github.com/google/fonts/tree/main/ofl/tiny5) |
+| 13 | Monaspace (Argon) | mono | 400 · 700 | OFL-1.1 | [githubnext/monaspace](https://github.com/githubnext/monaspace) |
+| 14 | Commit Mono | mono | 400 · 700 | MIT | [eigilnikolajsen/commit-mono](https://github.com/eigilnikolajsen/commit-mono) |
+| 15 | Source Code Pro | mono | 400 · 700 | OFL-1.1 | [adobe-fonts/source-code-pro](https://github.com/adobe-fonts/source-code-pro) |
+| 16 | Martian Mono | mono | 400 · 700 | OFL-1.1 | [google/fonts · martianmono](https://github.com/google/fonts/tree/main/ofl/martianmono) |
+| 17 | Space Mono | mono | 400 · 700 | OFL-1.1 | [google/fonts · spacemono](https://github.com/google/fonts/tree/main/ofl/spacemono) |
+| 18 | Atkinson Hyperlegible Mono | mono | 400 · 700 | OFL-1.1 | [googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) |
+| 19 | Intel One Mono | mono | 400 · 700 | OFL-1.1 | [intel/intel-one-mono](https://github.com/intel/intel-one-mono) |
+| 20 | Overpass Mono | mono | 400 · 700 | OFL-1.1 | [RedHatBrand/Overpass](https://github.com/RedHatBrand/Overpass) |
+| 21 | Fragment Mono | mono | 400 | OFL-1.1 | [weiweihuanghuang/fragment-mono](https://github.com/weiweihuanghuang/fragment-mono) |
+| 22 | Azeret Mono | mono | 400 · 700 | OFL-1.1 | [displaay/Azeret](https://github.com/displaay/Azeret) |
+| 23 | Recursive (Mono) | mono | 400 · 700 | OFL-1.1 | [ArrowType/recursive](https://github.com/ArrowType/recursive) |
+| 24 | Spline Sans Mono | mono | 400 · 700 | OFL-1.1 | [SorkinType/SplineSansMono](https://github.com/SorkinType/SplineSansMono) |
+| 25 | Noto Sans Mono | mono | 400 · 700 | OFL-1.1 | [notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic) |
+| 26 | IBM Plex Sans | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
+| 27 | IBM Plex Sans Condensed | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
 
 <a id="font-notes"></a>
 
@@ -221,18 +222,18 @@ mahirfatih.github.io/
 │   ├── contact.json           # 6 direct channels + publications link
 │   └── ui.json                # control/aria labels shared by all three designs
 ├── css/
-│   ├── base.css               # reset · theme mechanism · typography · focus rings · 50 @font-face
+│   ├── base.css               # reset · theme mechanism · typography · focus rings · 51 @font-face
 │   ├── terminal.css           # design 1 (+ landscape and print media queries)
 │   ├── blueprint.css          # design 2 (coordinate frame, scale bar, toolbar, print)
 │   ├── editorial.css          # design 3: reading layout, formula block, contact cards
 │   └── 404.css                # the always-dark retro window
 ├── js/
 │   ├── i18n.js                # language · theme · content loading · text painting (design-agnostic)
-│   ├── fonts.js               # 26-family picker, preference stored per design
+│   ├── fonts.js               # 27-family picker, preference stored per design
 │   ├── terminal.js            # design 1: boot logs, manifesto + formula block rendering
 │   ├── blueprint.js           # design 2: dimension year only (the rest comes from JSON)
 │   └── editorial.js           # design 3: manifesto + formula + epigraph, stack and contact cards
-├── fonts/                     # 50 self-hosted woff2 files (1.6 MB)
+├── fonts/                     # 51 self-hosted woff2 files (1.6 MB)
 │   └── LICENSES.md            # per-font license, copyright and upstream link + OFL-1.1 / MIT full text
 ├── images/                    # favicon.png · favicon.svg · og-image.png
 ├── test/                      # zero-dependency runner + seven scopes (see test/README.md)
@@ -243,7 +244,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-111 tracked files: ~4 588 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+112 tracked files: ~4 599 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -308,9 +309,9 @@ All namespaced, all `localStorage`:
 | :--- | :--- | :--- |
 | `lang` | `tr` · `en` | `i18n.js` |
 | `theme` | `light` · `dark` | `i18n.js` |
-| `font:terminal` | any of the 26 family ids | `fonts.js` |
-| `font:blueprint` | any of the 26 family ids | `fonts.js` |
-| `font:editorial` | any of the 26 family ids | `fonts.js` |
+| `font:terminal` | any of the 27 family ids | `fonts.js` |
+| `font:blueprint` | any of the 27 family ids | `fonts.js` |
+| `font:editorial` | any of the 27 family ids | `fonts.js` |
 | `activeTab` | `terminal` · `blueprint` · `editorial` | inline SPA switcher in `index.html` |
 
 `fonts.js` builds its key from `document.documentElement`'s `data-design` attribute, which is why the three panels remember different fonts. `activeTab` restores the last design on a fresh visit. The 404 page shares the terminal's styling but loads no font picker.
@@ -381,7 +382,7 @@ Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/
 
 ## 📚 Documentation
 
-- **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 26 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
+- **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 27 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
 - **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — the device/breakpoint viewport matrix and the rules it guards.
 

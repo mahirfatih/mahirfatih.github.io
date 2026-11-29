@@ -24,6 +24,7 @@ stack declared in `css/base.css`.
 | Maple Mono | `maple-regular.woff2` · `maple-bold.woff2` | [OFL-1.1](https://github.com/subframe7536/maple-font) | Copyright (c) 2022, subframe7536 (https://github.com/subframe7536), with Reserved Font Name Maple Mono. |
 | Geist Mono | `geist-regular.woff2` · `geist-bold.woff2` | [OFL-1.1](https://github.com/vercel/geist-font) | Copyright (c) 2023 Vercel, in collaboration with basement.studio |
 | Departure Mono | `departure-regular.woff2` | [MIT](https://github.com/rektdeckard/departure-mono) | Copyright (c) 2024 Helena Zhang & Tobias Fried |
+| Tiny5 | `tiny5-regular.woff2` | [OFL-1.1](https://github.com/google/fonts/tree/main/ofl/tiny5) | Copyright 2022-2024 The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5) |
 | Monaspace (Argon) | `monaspace-regular.woff2` · `monaspace-bold.woff2` | [OFL-1.1](https://github.com/githubnext/monaspace) | Copyright (c) 2023, GitHub https://github.com/githubnext/monaspace with Reserved Font Name "Monaspace", including subfamilies: "Argon", "Neon", "Xenon", "Radon", and "Krypton" |
 | Commit Mono | `commit-regular.woff2` · `commit-bold.woff2` | [MIT](https://github.com/eigilnikolajsen/commit-mono) | Copyright (c) 2023 Eigil Nikolajsen |
 | Source Code Pro | `sourcecode-regular.woff2` · `sourcecode-bold.woff2` | [OFL-1.1](https://github.com/adobe-fonts/source-code-pro) | Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. |

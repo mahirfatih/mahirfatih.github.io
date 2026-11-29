@@ -215,7 +215,7 @@ export async function run(t, context) {
             await page.locator('#panel-terminal [id$="-font-btn"]').click();
             const fontAfter = await page.getAttribute('html', 'data-font');
             t.ok(fontBefore !== fontAfter, 'terminal: the font button changes the family');
-            t.ok(fonts.indexOf(fontAfter) !== -1, 'terminal: the chosen family is one of the 26');
+            t.ok(fonts.indexOf(fontAfter) !== -1, 'terminal: the chosen family is one of the 27');
             t.equal(await page.evaluate(function () { return localStorage.getItem('font:terminal'); }), fontAfter,
                 'terminal: the font is stored under the design key');
 

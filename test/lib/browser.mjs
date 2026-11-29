@@ -73,7 +73,7 @@ export async function launch() {
 export function fontIds() {
     const source = readFileSync(join(import.meta.dirname, '..', '..', 'js', 'fonts.js'), 'utf8');
     const ids = [];
-    const pattern = /\{ id: '([a-z]+)'/g;
+    const pattern = /\{ id: '([a-z0-9]+)'/g;
     let match;
     while ((match = pattern.exec(source)) !== null) ids.push(match[1]);
     return ids;

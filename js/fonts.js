@@ -1,6 +1,6 @@
 /* ==========================================================================
    fonts.js — ortak yazı tipi alt sistemi
-   26 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
+   27 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
    Varsayılan tasarıma göre farklıdır (data-font) ve tema başına saklanır.
    ========================================================================== */
 (function () {
@@ -32,6 +32,7 @@
         { id: 'maple',      label: 'Maple Mono',      stack: '"Maple Mono", ' + MONO },
         { id: 'geist',      label: 'Geist Mono',      stack: '"Geist Mono", ' + MONO },
         { id: 'departure',  label: 'Departure Mono',  stack: '"Departure Mono", ' + MONO },
+        { id: 'tiny5',      label: 'Tiny5',           stack: '"Tiny5", ' + MONO },
         { id: 'monaspace',  label: 'Monaspace',       stack: '"Monaspace Argon", ' + MONO },
         { id: 'commit',     label: 'Commit Mono',     stack: '"Commit Mono", ' + MONO },
         { id: 'sourcecode', label: 'Source Code',     stack: '"Source Code Pro", ' + MONO },

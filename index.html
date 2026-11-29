@@ -107,6 +107,9 @@ html[data-theme="dark"] { color-scheme: dark; }
    used to fire a 404 on every visit; the browser now synthesizes bold from
    the one real file instead of requesting one that does not exist. */
 @font-face { font-family:"Departure Mono"; src:url("/fonts/departure-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+/* Tiny5 is the 5x5 pixel face the tab-wordmark language points at; one weight,
+   full Turkish coverage, bold synthesized from the real file. */
+@font-face { font-family:"Tiny5"; src:url("/fonts/tiny5-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
 @font-face { font-family:"Monaspace Argon"; src:url("/fonts/monaspace-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
 @font-face { font-family:"Monaspace Argon"; src:url("/fonts/monaspace-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
 @font-face { font-family:"Commit Mono"; src:url("/fonts/commit-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
@@ -160,6 +163,7 @@ html[data-font="inconsolata"]{ --font:"Inconsolata", ui-monospace, SFMono-Regula
 html[data-font="maple"]      { --font:"Maple Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 html[data-font="geist"]      { --font:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 html[data-font="departure"]  { --font:"Departure Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="tiny5"]      { --font:"Tiny5", ui-monospace, SFMono-Regular, Menlo, monospace; }
 html[data-font="monaspace"]  { --font:"Monaspace Argon", ui-monospace, SFMono-Regular, Menlo, monospace; }
 html[data-font="commit"]     { --font:"Commit Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 html[data-font="sourcecode"] { --font:"Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -1472,6 +1476,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                 <a href="https://github.com/subframe7536/maple-font" target="_blank" rel="noopener noreferrer">Maple Mono</a> ·
                 <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener noreferrer">Geist Mono</a> ·
                 <a href="https://github.com/rektdeckard/departure-mono" target="_blank" rel="noopener noreferrer">Departure Mono</a> ·
+                <a href="https://github.com/google/fonts/tree/main/ofl/tiny5" target="_blank" rel="noopener noreferrer">Tiny5</a> ·
                 <a href="https://github.com/githubnext/monaspace" target="_blank" rel="noopener noreferrer">Monaspace</a> ·
                 <a href="https://github.com/eigilnikolajsen/commit-mono" target="_blank" rel="noopener noreferrer">Commit Mono</a> ·
                 <a href="https://github.com/adobe-fonts/source-code-pro" target="_blank" rel="noopener noreferrer">Source Code Pro</a> ·
@@ -1959,6 +1964,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         { id: 'maple',      label: 'Maple Mono',      stack: '"Maple Mono", ' + MONO },
         { id: 'geist',      label: 'Geist Mono',      stack: '"Geist Mono", ' + MONO },
         { id: 'departure',  label: 'Departure Mono',  stack: '"Departure Mono", ' + MONO },
+        { id: 'tiny5',      label: 'Tiny5',           stack: '"Tiny5", ' + MONO },
         { id: 'monaspace',  label: 'Monaspace',       stack: '"Monaspace Argon", ' + MONO },
         { id: 'commit',     label: 'Commit Mono',     stack: '"Commit Mono", ' + MONO },
         { id: 'sourcecode', label: 'Source Code',     stack: '"Source Code Pro", ' + MONO },
