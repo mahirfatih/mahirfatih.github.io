@@ -15,7 +15,8 @@
     "switchLabel": "Terminal tasarımına geç",
     "heroNote": "ÖLÇEK 1:1 · REV 2026-⁠11-⁠24",
     "scaleLabel": "Ölçek 1:1",
-    "notesLabel": "Genel Notlar"
+    "notesLabel": "Genel Notlar",
+    "epigraphLabel": "KAFKA'YA NAZİRE · 01"
   },
   "en": {
     "sheetLine": "BLUEPRINT 01 · REV 2026-⁠11-⁠24 · 1:1",
@@ -33,6 +34,7 @@
     "switchLabel": "Switch to the terminal design",
     "heroNote": "SCALE 1:1 · REV 2026-⁠11-⁠24",
     "scaleLabel": "Scale 1:1",
-    "notesLabel": "General Notes"
+    "notesLabel": "General Notes",
+    "epigraphLabel": "AFTER KAFKA · 01"
   }
 }
