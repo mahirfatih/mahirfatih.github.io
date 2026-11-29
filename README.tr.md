@@ -156,7 +156,7 @@ Her panel `<html>` üzerinde `data-design` taşır; böylece stil, depolama anah
 
 ## 🔤 Fontlar
 
-27 aile — **24 monospace, 1 pixel + 2 sans** — [`fonts/`](./fonts/) altında 51 adet self-hosted `woff2` dosyası. Her biri üst projesinden alındı, `woff2`'ye çevrildi ve Latin + Latin Extended'a alt kümelendi; alt kümeleme ve format dönüşümü tek yapılan değişikliktir. Tam lisans metinleri ve telif satırları **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** içinde.
+27 aile — **24 monospace, 1 pixel + 2 sans** — [`fonts/`](./fonts/) altında 51 adet self-hosted `woff2` dosyası. Her biri üst projesinden alındı, `woff2`'ye çevrildi ve Latin + Latin Extended'a alt kümelendi; alt kümeleme ve format dönüşümü tek yapılan değişikliktir. Her aile Latin Extended-A'nın Türkçe harflerini (`ğ ş İ ı ç ö ü`) içerir; yayın kapısı bunları çizip bir glif sistem fontuna düştüğünde başarısız olur. Tam lisans metinleri ve telif satırları **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** içinde.
 
 | # | Font | Tür | Ağırlıklar | Lisans | Kaynak |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -244,7 +244,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-112 izlenen dosya: ≈4 599 satır HTML/CSS/JS, 264 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+112 izlenen dosya: ≈4 603 satır HTML/CSS/JS, 264 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 

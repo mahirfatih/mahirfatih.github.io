@@ -156,7 +156,7 @@ Every panel carries `data-design` on `<html>` so styling, storage keys and behav
 
 ## 🔤 Fonts
 
-27 families — **24 monospace, 1 pixel + 2 sans** — in 51 self-hosted `woff2` files under [`fonts/`](./fonts/). Each was taken from its upstream project, re-encoded to `woff2` and subset to Latin + Latin Extended; that subsetting and conversion are the only modifications. Full license texts and copyright lines live in **[`fonts/LICENSES.md`](./fonts/LICENSES.md)**.
+27 families — **24 monospace, 1 pixel + 2 sans** — in 51 self-hosted `woff2` files under [`fonts/`](./fonts/). Each was taken from its upstream project, re-encoded to `woff2` and subset to Latin + Latin Extended; that subsetting and conversion are the only modifications. Every face covers the Turkish letters of Latin Extended-A (`ğ ş İ ı ç ö ü`); the release gate renders them and fails if a glyph falls back to the system font. Full license texts and copyright lines live in **[`fonts/LICENSES.md`](./fonts/LICENSES.md)**.
 
 | # | Font | Kind | Weights | License | Upstream |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -244,7 +244,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-112 tracked files: ~4 599 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+112 tracked files: ~4 603 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 

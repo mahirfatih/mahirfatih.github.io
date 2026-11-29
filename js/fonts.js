@@ -90,8 +90,10 @@
         // one weight is enough to prove the face is usable: the page only ever
         // renders a single line of UI text per face.
         var promise = Promise.all([
-            document.fonts.load('400 16px ' + quoted, 'Aa1'),
-            document.fonts.load('700 16px ' + quoted, 'Aa1')
+            /* ask for a Turkish letter as well, so the Latin Extended face
+               downloads on selection instead of swapping in mid-sentence */
+            document.fonts.load('400 16px ' + quoted, 'Aa1ğşİı'),
+            document.fonts.load('700 16px ' + quoted, 'Aa1ğşİı')
         ]).catch(function () { /* never reject: a missing face is not fatal */ });
         loadCache[id] = promise;
         return promise;

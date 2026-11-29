@@ -233,6 +233,56 @@ export async function run(t, context) {
             await page.close();
         }
 
+        /* ===== every shipped face covers the Turkish Latin Extended letters ===== */
+        /* A face that only ships the Latin subset silently falls back per glyph,
+           which mixes two typefaces inside one word. The canvas signature of a
+           character is compared with the same character drawn by a missing
+           family: identical pixels mean the browser used the fallback. */
+        {
+            const page = await browser.newPage();
+            const report = watch(page);
+            await page.goto(server.base + '/', { waitUntil: 'load' });
+            await waitForManifesto(page, 'terminal');
+
+            const TURKISH = 'ğĞşŞİıçÇöÖüÜ';
+            const coverage = await page.evaluate(async function (text) {
+                const families = window.Fonts.list.map(function (font) {
+                    return font.stack.split('"')[1];
+                });
+                const canvas = document.createElement('canvas');
+                canvas.width = 96; canvas.height = 96;
+                const context = canvas.getContext('2d', { willReadFrequently: true });
+                const signature = function (stack, character) {
+                    context.clearRect(0, 0, 96, 96);
+                    context.font = '48px ' + stack;
+                    context.fillStyle = '#000';
+                    context.fillText(character, 8, 68);
+                    return context.getImageData(0, 0, 96, 96).data.join(',');
+                };
+                const result = [];
+                for (const family of families) {
+                    /* Ask for the letters themselves: requesting only 'Aa' loads
+                       the Latin subset and leaves Latin Extended to the fallback. */
+                    try { await document.fonts.load('16px "' + family + '"', text); } catch (error) { /* reported below */ }
+                    const missing = [];
+                    for (const character of text) {
+                        if (signature('"' + family + '", monospace', character) ===
+                            signature('"__absent__", monospace', character)) missing.push(character);
+                    }
+                    result.push({ family: family, missing: missing });
+                }
+                return result;
+            }, TURKISH);
+
+            t.equal(coverage.length, fonts.length, 'fonts: every picker family is measured');
+            for (const row of coverage) {
+                t.deepEqual(row.missing, [],
+                    'fonts: ' + row.family + ' renders ğ ş İ ı ç ö ü natively');
+            }
+            clean(t, report, 'font coverage');
+            await page.close();
+        }
+
         /* ================= tab navigation and deep links ================= */
         {
             const page = await browser.newPage();
