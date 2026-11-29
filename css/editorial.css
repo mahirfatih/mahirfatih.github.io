@@ -242,3 +242,19 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
 
 /* the midline ellipsis is the math mark for "and so on" — let it sit high beside the numbers */
 #editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1; vertical-align: -2px; }
+
+/* ---- magazine scrollbar ---- */
+html { scrollbar-color: var(--ed-accent) var(--ed-bg); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--ed-bg); }
+::-webkit-scrollbar-thumb { background: var(--ed-line); border: 2px solid var(--ed-bg); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ed-accent); }
+
+/* ---- drop cap on the principle paragraph ---- */
+.prose > p.lead + p::first-letter {
+    float: left;
+    margin: .06em .13em 0 0;
+    font: 700 3.5em/.78 Georgia, "Times New Roman", serif;
+    color: var(--ed-accent);
+}
+@media (max-width: 600px) { .prose > p.lead + p::first-letter { font-size: 2.9em; } }

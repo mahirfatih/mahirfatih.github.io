@@ -401,3 +401,10 @@ h2 .sub {
     position: absolute; left: 0; top: -6px;
     font: 700 34px/1 Georgia, serif; color: var(--accent); opacity: .65;
 }
+
+/* ---- drafting-table scrollbar ---- */
+html { scrollbar-color: var(--accent) var(--paper); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--paper); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
