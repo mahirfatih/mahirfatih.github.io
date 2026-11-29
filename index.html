@@ -13,7 +13,6 @@
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/images/favicon.png" sizes="512x512" type="image/png">
     <link rel="apple-touch-icon" href="/images/favicon.png">
-
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mahir Fatih">
     <meta property="og:title" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect">
@@ -25,85 +24,1093 @@
     <meta property="og:image:alt" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:locale:alternate" content="en_US">
-
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect">
     <meta name="twitter:description" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect. Dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ ve yerel LLM çözümleri.">
     <meta name="twitter:image" content="https://mahirfatih.com/images/og-image.png">
-
-    <!-- early boot: apply stored theme/lang/font before first paint (no FOUC) -->
     <script>
-    try {
-        var d = document.documentElement;
-        var t = localStorage.getItem('theme');
-        d.dataset.theme = (t === 'light' || t === 'dark') ? t
-            : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        var l = localStorage.getItem('lang');
-        if (l === 'en' || l === 'tr') { d.dataset.lang = l; d.lang = l; }
-        var f = localStorage.getItem('font');
-        if (f) d.dataset.font = f;
-    } catch (e) { /* private mode: defaults stay */ }
-    </script>
-
-    <!-- the default face is self-hosted: no third-party request on first paint -->
+try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    d.dataset.theme = (t === 'light' || t === 'dark') ? t
+        : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var l = localStorage.getItem('lang');
+    if (l === 'en' || l === 'tr') { d.dataset.lang = l; d.lang = l; }
+} catch (e) {}
+</script>
     <link rel="preload" href="/fonts/jetbrains-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jetbrains-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/plexsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/plexsans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/plexcond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>/* ==========================================================================
+   base.css — ortak zemin
+   reset · renk/tema mekanizması · tipografi · odak · @font-face
+   Hiçbir tasarım bileşeni (kart, buton, tablo) burada yok.
+   ========================================================================== */
 
-    <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/terminal.css">
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://mahirfatih.com/#person",
-          "name": "Mahir Fatih",
-          "url": "https://mahirfatih.com/",
-          "jobTitle": "Yazılım Mimarı",
-          "description": "1998'den beri kod yazıyor; dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ ve yerel LLM çözümleri üzerine çalışıyor.",
-          "knowsAbout": ["Distributed Systems", "Databases", "Blockchain", "Artificial Intelligence", "Local LLM", "Systems Architecture"],
-          "alumniOf": [
-            { "@type": "CollegeOrUniversity", "name": "Anadolu Üniversitesi" },
-            { "@type": "CollegeOrUniversity", "name": "Marmara Üniversitesi" }
-          ],
-          "sameAs": [
-            "https://github.com/mahirfatih",
-            "https://linkedin.com/in/mahirfatih",
-            "https://x.com/mahirfatihunal",
-            "https://www.youtube.com/@mahirfatihunal",
-            "https://scholar.google.com/citations?user=o7zAj_cAAAAJ"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://mahirfatih.com/#website",
-          "url": "https://mahirfatih.com/",
-          "name": "Mahir Fatih",
-          "inLanguage": ["tr", "en"],
-          "publisher": { "@id": "https://mahirfatih.com/#person" }
-        }
-      ]
+/* ---------- native controls follow the active theme ---------- */
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* ==========================================================================
+   Fonts — every face used by either design lives here.
+   24 monospace families (terminal cycler) + IBM Plex Sans / Condensed (blueprint).
+   ========================================================================== */
+
+@font-face { font-family:"JetBrains Mono"; src:url("/fonts/jetbrains-latin.woff2") format("woff2"); font-weight:400 700; font-style:normal; font-display:swap; unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family:"JetBrains Mono"; src:url("/fonts/jetbrains-latin-ext.woff2") format("woff2"); font-weight:400 700; font-style:normal; font-display:swap; unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }
+
+@font-face { font-family:"Cousine"; src:url("/fonts/cousine-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cousine"; src:url("/fonts/cousine-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cascadia Code"; src:url("/fonts/cascadia-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cascadia Code"; src:url("/fonts/cascadia-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Fira Code"; src:url("/fonts/firacode-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Fira Code"; src:url("/fonts/firacode-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Hack"; src:url("/fonts/hack-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Hack"; src:url("/fonts/hack-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Victor Mono"; src:url("/fonts/victor-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Victor Mono"; src:url("/fonts/victor-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"IBM Plex Mono"; src:url("/fonts/plex-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"IBM Plex Mono"; src:url("/fonts/plex-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Inconsolata"; src:url("/fonts/inconsolata-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Inconsolata"; src:url("/fonts/inconsolata-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Maple Mono"; src:url("/fonts/maple-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Maple Mono"; src:url("/fonts/maple-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Geist Mono"; src:url("/fonts/geist-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Geist Mono"; src:url("/fonts/geist-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+/* Departure Mono ships a single weight only. Declaring the missing bold face
+   used to fire a 404 on every visit; the browser now synthesizes bold from
+   the one real file instead of requesting one that does not exist. */
+@font-face { font-family:"Departure Mono"; src:url("/fonts/departure-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Monaspace Argon"; src:url("/fonts/monaspace-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Monaspace Argon"; src:url("/fonts/monaspace-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Commit Mono"; src:url("/fonts/commit-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Commit Mono"; src:url("/fonts/commit-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Source Code Pro"; src:url("/fonts/sourcecode-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Source Code Pro"; src:url("/fonts/sourcecode-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Martian Mono"; src:url("/fonts/martian-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Martian Mono"; src:url("/fonts/martian-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Space Mono"; src:url("/fonts/space-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Space Mono"; src:url("/fonts/space-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Atkinson Hyperlegible Mono"; src:url("/fonts/atkinson-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Atkinson Hyperlegible Mono"; src:url("/fonts/atkinson-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Intel One Mono"; src:url("/fonts/intelone-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Intel One Mono"; src:url("/fonts/intelone-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Overpass Mono"; src:url("/fonts/overpass-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Overpass Mono"; src:url("/fonts/overpass-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Azeret Mono"; src:url("/fonts/azeret-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Azeret Mono"; src:url("/fonts/azeret-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Recursive Mono"; src:url("/fonts/recursive-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Recursive Mono"; src:url("/fonts/recursive-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Spline Sans Mono"; src:url("/fonts/spline-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Spline Sans Mono"; src:url("/fonts/spline-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Noto Sans Mono"; src:url("/fonts/notomono-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Noto Sans Mono"; src:url("/fonts/notomono-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+/* Fragment Mono ships a single weight only (no bold upstream); the browser
+   synthesizes bold from the one real file rather than requesting a 404. */
+@font-face { font-family:"Fragment Mono"; src:url("/fonts/fragment-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+
+/* IBM Plex Sans — variable (400 → 600), self-hosted, no third-party request */
+@font-face { font-family:"IBM Plex Sans"; src:url("/fonts/plexsans-latin.woff2") format("woff2"); font-weight:400 600; font-style:normal; font-display:swap; unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family:"IBM Plex Sans"; src:url("/fonts/plexsans-latin-ext.woff2") format("woff2"); font-weight:400 600; font-style:normal; font-display:swap; unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }
+@font-face { font-family:"IBM Plex Sans Condensed"; src:url("/fonts/plexcond-latin.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family:"IBM Plex Sans Condensed"; src:url("/fonts/plexcond-latin-ext.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }
+
+/* ==========================================================================
+   Type — one variable drives every face on both designs.
+   The blueprint design keeps its own condensed label face; only body text follows.
+   ========================================================================== */
+:root, html {
+    --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+    --vh: 100vh;
+}
+html[data-font="cousine"]   { --font:"Cousine", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="cascadia"]   { --font:"Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="firacode"]   { --font:"Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="hack"]       { --font:"Hack", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="victor"]     { --font:"Victor Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="plex"]       { --font:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="inconsolata"]{ --font:"Inconsolata", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="maple"]      { --font:"Maple Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="geist"]      { --font:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="departure"]  { --font:"Departure Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="monaspace"]  { --font:"Monaspace Argon", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="commit"]     { --font:"Commit Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="sourcecode"] { --font:"Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="martian"]    { --font:"Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="space"]      { --font:"Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="atkinson"]   { --font:"Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="intelone"]   { --font:"Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="overpass"]   { --font:"Overpass Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="fragment"]   { --font:"Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="azeret"]     { --font:"Azeret Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="recursive"]  { --font:"Recursive Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="spline"]     { --font:"Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="notomono"]   { --font:"Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+html[data-font="plexsans"]   { --font:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html[data-font="plexcond"]   { --font:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; }
+
+/* ---------- design switcher ----------
+   One component on every design. It inherits the surrounding text colour and
+   borrows the design's accent for the current page, so it needs no palette. */
+.design-switch { display: inline-flex; align-items: center; gap: 1px; font-family: var(--font); font-size: 12px; line-height: 1; }
+.design-switch a { color: inherit; opacity: .6; text-decoration: none; padding: .45em .6em; border-radius: 4px; white-space: nowrap; }
+.design-switch a:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+.design-switch a[aria-current="page"] { opacity: 1; font-weight: 700; color: var(--accent-ink, #fff); background: var(--accent-color, #0969da); }
+
+/* ---------- language ----------
+   The document ships in Turkish; the other language is hidden.
+   Switching flips one attribute on <html>, nothing else.               */
+html[data-lang="tr"] [lang="en"],
+html[data-lang="en"] [lang="tr"] { display: none; }
+html { text-size-adjust: 100%; }
+
+/* ---------- a11y ---------- */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-color, #0969da);
+    outline-offset: 2px;
+}
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] summary:focus-visible,
+html[data-theme="dark"] [tabindex]:focus-visible { outline-color: var(--accent-color, #58a6ff); }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+    position: absolute; left: clamp(8px, 2vw, 16px); top: -60px; z-index: 20;
+    background: var(--accent-color, #0969da); color: var(--accent-ink, #fff);
+    padding: 10px 14px; border-radius: 4px; font-size: 13px;
+    text-decoration: none; transition: top .15s ease;
+}
+.skip-link:focus { top: clamp(8px, 2vw, 16px); }
+
+/* ---------- JavaScript off ---------- */
+.noscript-note {
+    background:#fff8c5; border:1px solid #d4a72c; color:#7d4e00;
+    padding:clamp(8px,1.6vw,12px) clamp(10px,1.8vw,14px);
+    border-radius:4px; font-size:clamp(11px,1.4vw,13px); line-height:1.6;
+    margin-bottom:clamp(12px,2vw,16px); overflow-wrap:anywhere;
+}
+html[data-theme="dark"] .noscript-note { background:#3a2d00; border-color:#9e6a03; color:#e3b341; }
+.noscript-note a { color: inherit; }
+
+/* ---------- content that could not be loaded ---------- */
+.content-error {
+    font-size: clamp(12px, 1.6vw, 15px); line-height: 1.7;
+    border: 1px dashed var(--border-color, #d0d7de);
+    padding: clamp(14px, 3vw, 22px); border-radius: 4px;
+    color: var(--dim-text, #57606a);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- misc ---------- */
+img, svg { max-width: 100%; }
+::selection { background: var(--accent-color, #0969da); color: var(--accent-ink, #fff); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
-    </script>
+}
+</style>
+    <style class="tab-styles" data-tab="terminal" media="all">/* ==========================================================================
+   terminal.css — Tasarım 1 (terminal kabuğu)
+   Bu dosyayı değiştirmek base.css'i etkilemez; tersi de geçerli.
+   ========================================================================== */
 
-    <script defer src="/js/i18n.js"></script>
-    <script defer src="/js/fonts.js"></script>
-    <script defer src="/js/terminal.js"></script>
+/* ---------- palette (light is the default) ---------- */
+html {
+    --bg-color: #f4f5f7;
+    --text-color: #1f2328;
+    --container-bg: #ffffff;
+    --border-color: #d0d7de;
+    --accent-color: #0969da;
+    --accent-ink: #ffffff;
+    --dim-text: #57606a;
+    --code-bg: #f6f8fa;
+}
+html[data-theme="dark"] {
+    --bg-color: #0d1117;
+    --text-color: #c9d1d9;
+    --container-bg: #161b22;
+    --border-color: #30363d;
+    --accent-color: #58a6ff;
+    --accent-ink: #0d1117;
+    --dim-text: #8b949e;
+    --code-bg: #1f242c;
+}
+
+/* ---------- page ---------- */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font);
+    margin: 0;
+    padding: clamp(16px, 4.5vw, 24px);
+    display: flex;
+    justify-content: center;
+    min-height: var(--vh);
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+.terminal-container {
+    width: 100%; max-width: min(900px, 100%);
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    padding: clamp(18px, 2.4vw, 32px);
+    box-sizing: border-box;
+    margin: auto;
+}
+
+/* ---------- header ---------- */
+.site-header { display: block; }
+.terminal-header {
+    display: flex; flex-direction: column;
+    gap: clamp(8px, 1.2vw, 10px);
+    margin-bottom: clamp(14px, 2.5vw, 20px);
+    font-size: clamp(11.5px, 1.5vw, 14px);
+}
+.header-controls {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: flex-end; margin-left: auto;
+    padding-bottom: clamp(8px, 1.4vw, 12px);
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+}
+.command { color: var(--accent-color); font-weight: bold; }
+.theme-toggle, .lang-toggle, .font-toggle, .design-toggle {
+    background: var(--code-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: clamp(7px, .8vw, 9px) clamp(10px, 1.4vw, 14px);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: clamp(11px, 1.3vw, 13px);
+    white-space: nowrap;
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.theme-toggle:hover, .lang-toggle:hover, .font-toggle:hover, .design-toggle:hover {
+    border-color: var(--accent-color);
+}
+.lang-toggle.active { color: var(--accent-color); font-weight: bold; }
+.design-toggle {
+    border-style: dashed;
+    color: var(--accent-color);
+}
+.design-toggle:hover { background: var(--accent-color); color: var(--accent-ink, #fff); }
+
+/* ---------- logs / version ---------- */
+.system-logs {
+    font-size: clamp(11px, 1.4vw, 13px);
+    color: var(--dim-text);
+    margin-bottom: clamp(14px, 2.5vw, 20px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.manifesto-version { font-size: clamp(11px, 1.4vw, 13px); color: var(--dim-text); overflow-wrap: anywhere; }
+
+/* ---------- status bar ---------- */
+.status-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: clamp(6px, 1.5vw, 16px); flex-wrap: nowrap;
+    background: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: clamp(8px, 1.2vw, 9px) clamp(10px, 1.6vw, 14px);
+    margin-bottom: clamp(12px, 2vw, 16px);
+    font-size: clamp(10.5px, 1.2vw, 11px);
+    line-height: 1.6;
+    color: var(--dim-text);
+    overflow-wrap: anywhere;
+}
+.status-bar b { color: var(--accent-color); font-weight: 700; font-size: clamp(11px, 1.4vw, 12.5px); }
+.status-sep { margin: 0 clamp(4px, 1vw, 8px); opacity: .45; }
+.status-right { flex: 0 0 auto; white-space: nowrap; margin-left: auto; }
+.status-left  { flex: 1 1 auto; min-width: 0; }
+.prompt-line { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- manifesto ---------- */
+.manifesto-content {
+    font-size: clamp(13px, 1.65vw, 15px);
+    max-width: none;
+    line-height: 1.8;
+    margin-bottom: clamp(16px, 3vw, 24px);
+}
+.manifesto-content p { margin: 0 0 1.8em; }
+.manifesto-content p:last-child { margin-bottom: 0; }
+.manifesto-content a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    padding: 5px 1px;
+}
+.manifesto-content a:hover { text-decoration-thickness: 2px; }
+.manifesto-content p {
+    overflow-wrap: break-word;
+    text-align: left;
+    text-indent: 1.5em;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+/* Justified edges read well on wide screens; on narrow ones justify stretches
+   the few word-spaces too far, so mobile stays left-aligned. */
+@media (min-width: 900px) { .manifesto-content p { text-align: justify; } }
+
+/* ---------- font credits ---------- */
+.font-credits {
+    font-size: clamp(11px, 1.2vw, 12px);
+    color: var(--dim-text);
+    line-height: 1.7;
+    margin-bottom: clamp(14px, 2.5vw, 20px);
+    overflow-wrap: anywhere;
+}
+.font-credits a { color: var(--accent-color); text-decoration: none; padding: 6px 1px; }
+.font-credits a:hover { text-decoration: underline; }
+
+/* ---------- footer ---------- */
+.terminal-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: clamp(12px, 2vw, 16px);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: clamp(11px, 1.4vw, 13px);
+    flex-wrap: wrap; gap: 10px;
+}
+.channels { display: flex; flex-wrap: wrap; gap: 6px 0; min-width: 0; }
+.channels a {
+    color: var(--accent-color); text-decoration: none;
+    margin-left: 7px; display: inline-block;
+    padding: 11px 6px;
+}
+.channels a:first-child { margin-left: 0; }
+.channels a:hover { text-decoration: underline; }
+.terminal-footer > div { min-width: 0; }
+.terminal-footer > div:first-child { overflow-wrap: anywhere; }
+
+/* ---------- epigraph ---------- */
+.quote {
+    margin: clamp(16px, 3vw, 26px) 0 0;
+    padding: clamp(10px, 2vw, 14px) clamp(12px, 2.4vw, 18px);
+    border-left: 3px solid var(--accent-color);
+    background: var(--code-bg);
+    border-radius: 0 4px 4px 0;
+    font-size: clamp(11px, 1.35vw, 13px);
+    line-height: 1.7;
+    color: var(--dim-text);
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 600px) {
+    .terminal-footer { flex-direction: column; align-items: flex-start; }
+    .channels { margin-top: 5px; flex-wrap: nowrap; justify-content: space-between; width: 100%; }
+    .channels a { margin-left: 0; margin-right: 0; padding: 9px 4px; font-size: clamp(10.5px, 2.8vw, 12px); }
+    .terminal-header { flex-direction: column; align-items: flex-start; }
+    .status-right { white-space: normal; margin-left: 0; align-self: flex-start; }
+    .status-bar { flex-direction: column; align-items: stretch; }
+    .header-controls { width: 100%; justify-content: flex-start; }
+    .theme-toggle, .lang-toggle, .font-toggle, .design-toggle { padding: 11px 14px; font-size: 12px; min-height: 44px; }
+    .manifesto-content p { text-align: left; text-indent: 1em; }
+    .manifesto-content a { padding: 7px 1px; }
+    .font-credits a { padding: 8px 1px; }
+    .terminal-container {
+        border-radius: 0;
+        margin: 0 calc(-1 * clamp(16px, 4.5vw, 24px));
+        width: calc(100% + 2 * clamp(16px, 4.5vw, 24px));
+        max-width: none;
+        border-left: 0; border-right: 0;
+    }
+}
+/* Very narrow phones (≤400px): the channel links cannot fit one row — wrap. */
+@media (max-width: 400px) {
+    .channels { flex-wrap: wrap; justify-content: flex-start; gap: 0 4px; width: auto; }
+    .channels a { margin-left: 0; margin-right: 0; padding: 10px 5px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+    body { align-items: flex-start; }
+    .manifesto-content { line-height: 1.8; }
+    .system-logs { line-height: 1.4; }
+}
+
+/* core principle formula block */
+.formula-block { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 24px 20px; margin: 24px 0; text-align: center; }
+.formula-tag { display: block; font-size: 11px; color: #f0883e; letter-spacing: 1.5px; margin-bottom: 10px; }
+.formula { font-size: clamp(15px, 3.2vw, 22px); color: #58a6ff; letter-spacing: 1.5px; font-weight: 700; font-style: italic; font-family: inherit; overflow-wrap: break-word; }
+.formula-sub { font-size: 13px; color: #8b949e; margin-top: 10px; font-style: italic; }
+.formula-legend { margin-top: 16px; display: grid; gap: 4px; font-size: 12px; color: #8b949e; line-height: 1.7; }
+.tag-open { display: none; }
+.formula-block:has(details[open]) .tag-closed { display: none; }
+.formula-block:has(details[open]) .tag-open { display: block; }
+.formula-details { margin-top: 20px; border-top: 1px solid #30363d; padding-top: 14px; }
+.formula-details summary { cursor: pointer; font-size: 12px; color: #58a6ff; letter-spacing: 1px; user-select: none; }
+.formula-details summary:hover { color: #7ec8ff; }
+.formula-detail-body { padding-top: 16px; }
+.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #6e7681; margin: 0 0 8px; text-transform: none; }
+.formula-block .formula-explain { font-size: 12.5px; color: #a9b4c0; line-height: 1.85; margin: 26px 0 0; text-align: justify; border-top: 1px solid #30363d; padding-top: 16px; font-style: italic; }
+
+.formula-step-gap { margin-top: 18px; }
+.formula-meta { font-size: clamp(13px, 2.6vw, 17px); }
+</style>
+    <style class="tab-styles" data-tab="blueprint" media="not all">/* ==========================================================================
+   blueprint.css — Tasarım 2 (blueprint)
+   base.css'teki --font ve --font-cond değişkenlerini kullanır.
+   Kendi paleti buradadır; terminal paletine dokunmaz.
+   ========================================================================== */
+
+/* ---------- palette ---------- */
+html {
+    --paper: #e8edf0;
+    --ink: #13222d;
+    --line: #2c5a7a;
+    --soft: #55697d;
+    --accent: #1c4fd6;
+    --accent-ink: #ffffff;
+    --grid: rgba(44, 90, 122, .085);
+    /* base.css uses --accent-color for focus rings and the skip link —
+       point it at this design's accent so they match. */
+    --accent-color: #1c4fd6;
+    --border-color: #2c5a7a;
+}
+html[data-theme="dark"] {
+    --paper: #0f2a44;
+    --ink: #e6f0f7;
+    --line: #7fb0d6;
+    --soft: #9db7ca;
+    --accent: #ffd24a;
+    --accent-ink: #0f2a44;
+    --grid: rgba(127, 176, 214, .10);
+    --accent-color: #ffd24a;
+    --border-color: #7fb0d6;
+}
+
+/* ---------- page ---------- */
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+    padding:
+        env(safe-area-inset-top, 0)
+        env(safe-area-inset-right, 0)
+        env(safe-area-inset-bottom, 0)
+        env(safe-area-inset-left, 0);
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+
+/* ---------- sheet + frame ---------- */
+.sheet {
+    max-width: 68rem;
+    margin: clamp(.75rem, 3vw, 2.5rem) auto;
+    padding: 0 clamp(.75rem, 3vw, 2.5rem);
+}
+.frame {
+    position: relative;
+    border: 2px solid var(--line);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+    overflow: visible;
+}
+
+/* ---------- registrasyon işaretleri + kenar koordinatları ---------- */
+.regmarks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.regmarks span {
+    position: absolute; width: 13px; height: 13px; opacity: .45;
+    background:
+        linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+        linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.regmarks span:nth-child(1) { top: 5px; left: 5px; }
+.regmarks span:nth-child(2) { top: 5px; right: 5px; }
+.regmarks span:nth-child(3) { bottom: 5px; left: 5px; }
+.regmarks span:nth-child(4) { bottom: 5px; right: 5px; }
+
+/* üst koordinat şeridi (akışta; yapışkan toolbar altında kalmaz) */
+.coords-x {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .22rem .9rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    font: 500 .6rem/1 var(--font-cond);
+    color: var(--soft);
+    opacity: .65;
+    letter-spacing: .1em;
+}
+/* sol koordinat harfleri (mutlak; içerik alanına yayılır) */
+.coords-y {
+    position: absolute; top: 3.2rem; bottom: 1rem; left: 4px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    pointer-events: none; z-index: 1;
+    font: 500 .6rem/1 var(--font-cond);
+    color: var(--soft);
+    opacity: .5;
+    letter-spacing: .1em;
+}
+
+/* ---------- toolbar ---------- */
+.bar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding: .5rem .9rem;
+    font: 500 .875rem/1.2 var(--font-cond);
+    color: var(--soft);
+    background: var(--paper);
+}
+.bar .who { font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+.bar .meta { white-space: nowrap; }
+.bar .controls { display: flex; gap: .4rem; margin-left: auto; flex-wrap: wrap; }
+.bar button, .bar .switch {
+    font: 500 .875rem/1 var(--font-cond);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--line);
+    padding: .5rem .75rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    border-radius: 2px;
+}
+.bar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.bar .switch { border-style: dashed; color: var(--accent); border-color: var(--accent); }
+.bar .switch:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- hero + title block ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 17rem;
+    border-bottom: 1px solid var(--line);
+}
+.hero-main {
+    padding: clamp(1.6rem, 5vw, 3.2rem) clamp(1rem, 3vw, 2rem);
+    display: flex; flex-direction: column; justify-content: center;
+    gap: .5rem; min-width: 0;
+}
+.hero h1 {
+    margin: 0;
+    padding: 0;
+    font: 600 clamp(2.2rem, 6.6vw, 4.6rem)/1.02 var(--font);
+    letter-spacing: -.035em;
+    overflow-wrap: break-word;
+}
+.hero-note {
+    margin: 0;
+    font: 500 clamp(.66rem, 1.25vw, .78rem)/1 var(--font-cond);
+    letter-spacing: .16em;
+    color: var(--soft);
+    opacity: .8;
+}
+.tagline {
+    margin: 0;
+    font: 500 clamp(.92rem, 1.9vw, 1.15rem)/1.4 var(--font);
+    color: var(--accent);
+    letter-spacing: -.005em;
+    overflow-wrap: break-word;
+}
+.tb { margin: 0; border-left: 1px solid var(--line); display: grid; grid-template-rows: repeat(2, 1fr); }
+.tb > div {
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center;
+    min-width: 0;
+}
+.tb > div:last-child { border-bottom: 0; }
+.tb dt { font: 500 .82rem/1 var(--font-cond); color: var(--soft); margin-bottom: .35rem; letter-spacing: .02em; }
+.tb dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- dimension line ---------- */
+.dim {
+    padding: 1.6rem clamp(1rem, 3vw, 2rem) 1.2rem;
+    border-bottom: 1px solid var(--line);
+}
+.dim svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dim .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.dim .ac {
+    stroke: var(--accent); stroke-width: 3; fill: none;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: sheet-draw 1.6s .2s ease-out forwards;
+}
+.dim text { fill: var(--ink); font: 500 14px var(--font-cond); }
+.dim .m { fill: var(--soft); }
+@keyframes sheet-draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- ölçek çubuğu ---------- */
+.scalebar {
+    display: flex; align-items: flex-end; gap: .6rem;
+    margin-top: .9rem;
+    font: 500 .7rem/1 var(--font-cond);
+    color: var(--soft);
+    letter-spacing: .04em;
+}
+.scalebar .sb-label { white-space: nowrap; }
+.scalebar .sb-track {
+    display: flex; height: 7px; width: 8.25rem;
+    border: 1px solid var(--line);
+}
+.scalebar .sb-track i { flex: 1 1 0; }
+.scalebar .sb-track i:nth-child(odd) { background: var(--line); }
+.scalebar .sb-ticks { display: flex; width: 8.25rem; justify-content: space-between; }
+
+/* ---------- section headings ---------- */
+h2 {
+    margin: 0;
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font: 500 .95rem/1.3 var(--font-cond);
+    color: var(--soft);
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    letter-spacing: .04em;
+}
+h2 .idx { font-variant-numeric: tabular-nums; opacity: .7; }
+.h2-main { display: inline-flex; align-items: baseline; gap: .7rem; min-width: 0; flex-wrap: wrap; }
+h2 .sub {
+    color: var(--accent);
+    font-size: .78rem;
+    letter-spacing: .14em;
+}
+
+/* ---------- manifesto ---------- */
+.notes {
+    padding: 1.2rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--line);
+}
+.prose {
+    max-width: none;
+    margin: 0;
+}
+.prose p { margin: 0 0 1.15em; text-wrap: pretty; overflow-wrap: break-word; }
+.prose p:last-child { margin-bottom: 0; }
+.prose em { font-style: italic; }
+.prose a { color: var(--accent); text-decoration: underline; padding: 4px 1px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+@media (min-width: 900px) { .prose p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
+
+/* ---------- contact ---------- */
+.links { display: grid; grid-template-columns: repeat(3, 1fr); }
+.links a {
+    padding: 1.05rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 600;
+    min-height: 3.75rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+}
+.links a:nth-child(3n) { border-right: 0; }
+.links a:nth-last-child(-n+3) { border-bottom: 0; }
+.links a span {
+    font: 500 .8rem/1.2 var(--font-cond);
+    color: var(--soft);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+.links a:hover { background: var(--accent); color: var(--accent-ink); }
+.links a:hover span { color: inherit; }
+
+/* ---------- footer ---------- */
+.sheet-footer {
+    padding: .8rem 1rem;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    font: 500 .8rem/1.45 var(--font-cond);
+    color: var(--soft);
+}
+.sheet-footer a { color: var(--accent); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .tb {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+    .tb > div:nth-child(odd) { border-right: 1px solid var(--line); }
+    .tb > div { border-bottom: 0; }
+    .links { grid-template-columns: 1fr 1fr; }
+    .links a:nth-child(3n) { border-right: 1px solid var(--line); }
+    .links a:nth-child(2n) { border-right: 0; }
+    .links a:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+    .links a:nth-last-child(-n+2) { border-bottom: 0; }
+}
+@media (max-width: 480px) {
+    .bar .meta { display: none; }
+}
+@media (max-width: 420px) {
+    .links { grid-template-columns: 1fr; }
+    .links a { border-right: 0; min-height: 3rem; }
+    .links a:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+    .links a:last-child { border-bottom: 0; }
+    .sheet { padding: 0; margin: clamp(.5rem, 3vw, 1rem) auto; }
+    .frame { border-left: 0; border-right: 0; }
+    .bar { padding: .5rem .6rem; gap: .5rem; }
+    .bar .controls { width: 100%; margin-left: 0; }
+    .bar button, .bar .switch { flex: 1 1 auto; min-height: 44px; }
+    .tb { grid-template-columns: 1fr; }
+    .tb > div:nth-child(odd) { border-right: 0; }
+    .tb > div { border-bottom: 1px solid var(--line); }
+    .tb > div:last-child { border-bottom: 0; }
+    .notes { padding: 1rem .7rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+    .hero-main { padding-top: clamp(1rem, 3vw, 1.6rem); padding-bottom: clamp(1rem, 3vw, 1.6rem); }
+}
+
+/* dimension çizgisi: dar ekranda üst etiketleri gizle (yıllar kalır) */
+@media (max-width: 620px) {
+    .dim .m { display: none; }
+}
+
+/* ==========================================================================
+   Print — blueprint sheet (theme- and control-independent, black & white)
+   ========================================================================== */
+@media print {
+    html, html[data-theme="dark"] {
+        --paper: #ffffff;
+        --ink: #000000;
+        --line: #000000;
+        --soft: #444444;
+        --accent: #000000;
+        --accent-ink: #ffffff;
+        --grid: rgba(0, 0, 0, .14);
+    }
+    body { background: #fff; color: #000; }
+    .skip-link,
+    .bar .controls,
+    .coords-x,
+    .coords-y,
+    .regmarks { display: none !important; }
+    .bar { position: static; }
+    .sheet { max-width: none; margin: 0; padding: 0; }
+    .frame { border-color: #000; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+    .prose a { text-decoration: underline; }
+    .links a span { color: #444; }
+    .links a:hover, .prose a:hover { background: none; color: #000; }
+    h1, h2, .headline { break-after: avoid; }
+    .links a, .tb > div { break-inside: avoid; }
+    .dim .ac { animation: none; stroke-dashoffset: 0; }
+}
+
+/* core principle formula block */
+.formula-block { background: #0f2a44; color: #e8edf0; border: 1px solid #1e4a6e; border-radius: 4px; padding: 20px; margin: 20px 0; text-align: center; }
+.formula-tag { display: block; font-size: 11px; color: #f0883e; letter-spacing: 1.5px; margin-bottom: 8px; }
+.formula { font-size: clamp(15px, 3.2vw, 22px); color: #7ec8ff; letter-spacing: 1.5px; font-weight: 700; font-style: italic; font-family: inherit; overflow-wrap: break-word; }
+.formula-sub { font-size: 13px; color: #9ab; margin-top: 8px; font-style: italic; }
+
+.formula-note { margin-top: 12px; font-size: 12px; color: #9ab; font-style: italic; }
+
+.formula-legend { margin-top: 14px; display: grid; gap: 4px; font-size: 12px; color: #9ab; line-height: 1.7; }
+
+/* formula accordion */
+.formula-tag { display: block; font-size: 11px; color: #f0883e; letter-spacing: 1.5px; margin-bottom: 10px; }
+.tag-open { display: none; }
+.formula-block:has(details[open]) .tag-closed { display: none; }
+.formula-block:has(details[open]) .tag-open { display: block; }
+.formula-details { margin-top: 20px; border-top: 1px solid #1e4a6e; padding-top: 14px; }
+.formula-details summary { cursor: pointer; font-size: 12px; color: #7ec8ff; letter-spacing: 1px; user-select: none; }
+.formula-details summary:hover { color: #a9d4ff; }
+.formula-detail-body { padding-top: 16px; }
+.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #6e8aa8; margin: 0 0 8px; text-transform: none; }
+.formula-block .formula-explain { font-size: 12.5px; color: #9ab; line-height: 1.85; margin: 26px 0 0; text-align: justify; border-top: 1px solid #1e4a6e; padding-top: 16px; font-style: italic; }
+
+.formula-step-gap { margin-top: 18px; }
+.formula-meta { font-size: clamp(13px, 2.6vw, 17px); }
+</style>
+    <style class="tab-styles" data-tab="editorial" media="not all">/* ==========================================================================
+   editorial.css — Tasarım 3: okuma odaklı editoryal sayfa
+   Yalnızca bu sayfada yüklenir. Renk/tipografi tokenları --ed- önekli;
+   gövde yazı tipi base.css'teki --font'u izler (varsayılan: IBM Plex Sans).
+   ========================================================================== */
+
+:root {
+    --ed-bg: #f6f7f9;
+    --ed-panel: #ffffff;
+    --ed-ink: #141920;
+    --ed-ink2: #525d6b;
+    --ed-ink3: #8b95a3;
+    --ed-line: #dfe4ea;
+    --ed-soft: #f0f3f7;
+    --ed-accent: #0b5fce;
+    --ed-accent-soft: #e9f1fd;
+    --ed-code: #f7f9fb;
+    --ed-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 20px 48px -28px rgba(16, 24, 40, .4);
+    --ed-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --accent-color: #0b5fce;
+    --accent-ink: #ffffff;
+}
+
+html[data-theme="dark"] {
+    --ed-bg: #0b0f14;
+    --ed-panel: #111821;
+    --ed-ink: #e9eef5;
+    --ed-ink2: #a3b0bd;
+    --ed-ink3: #6f7d8b;
+    --ed-line: #202a35;
+    --ed-soft: #151d27;
+    --ed-accent: #62aaff;
+    --ed-accent-soft: #10243a;
+    --ed-code: #0d151e;
+    --ed-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .8);
+    --accent-color: #62aaff;
+    --accent-ink: #0b1b2b;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--ed-bg);
+    color: var(--ed-ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--ed-accent); color: #fff; }
+
+a { color: var(--ed-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
+
+/* ---------- top bar ---------- */
+.ed-topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--ed-bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--ed-line);
+}
+.ed-topbar-in { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.ed-brand { display: flex; align-items: baseline; gap: 10px; color: var(--ed-ink); font-size: 14px; white-space: nowrap; }
+.ed-brand b { font-weight: 700; letter-spacing: -.01em; }
+.ed-brand .ver { font: 500 11px var(--ed-mono); color: var(--ed-ink3); }
+.ed-nav { display: flex; gap: 2px; margin-left: auto; }
+.ed-nav a { font-size: 12.5px; color: var(--ed-ink2); padding: 7px 11px; border-radius: 7px; }
+.ed-nav a:hover { background: var(--ed-soft); color: var(--ed-ink); text-decoration: none; }
+.ed-controls { display: flex; align-items: center; gap: 7px; }
+
+.seg { display: flex; border: 1px solid var(--ed-line); border-radius: 8px; overflow: hidden; background: var(--ed-panel); }
+.seg button { font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 7px 10px; border: 0; background: transparent; color: var(--ed-ink3); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ed-accent); color: #fff; }
+
+.ed-btn {
+    font: inherit; font-size: 12px; color: var(--ed-ink2);
+    background: var(--ed-panel); border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 7px 10px; cursor: pointer; white-space: nowrap;
+}
+.ed-btn:hover { color: var(--ed-ink); border-color: var(--ed-accent); }
+
+/* ---------- hero ---------- */
+.ed-hero { padding: clamp(56px, 9vw, 104px) 0 40px; }
+.eyebrow {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin: 0 0 26px; font: 500 11.5px var(--ed-mono);
+    letter-spacing: .06em; color: var(--ed-ink3); text-transform: uppercase;
+}
+.eyebrow .cmd { color: var(--ed-accent); }
+.eyebrow .sep { opacity: .45; }
+
+.ed-hero h1 {
+    font-size: clamp(46px, 8vw, 86px); line-height: 1;
+    letter-spacing: -.055em; margin: 0; font-weight: 750;
+}
+.identity { margin: 16px 0 0; font-size: clamp(17px, 2.4vw, 23px); font-weight: 600; letter-spacing: -.02em; color: var(--ed-ink); }
+
+.stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    margin: 44px 0 0; padding: 0; list-style: none;
+    background: var(--ed-line); border: 1px solid var(--ed-line);
+    border-radius: 12px; overflow: hidden;
+}
+.stats li { background: var(--ed-panel); padding: 18px 20px; }
+.stats .num { display: block; font: 700 clamp(22px, 3vw, 30px)/1.1 var(--ed-mono); letter-spacing: -.04em; }
+.stats .num em { font-style: normal; color: var(--ed-accent); }
+.stats .lbl { display: block; margin-top: 8px; font-size: 12px; color: var(--ed-ink3); }
+
+/* ---------- section shell ---------- */
+section { padding: 56px 0 8px; }
+.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.sec-head h2 { margin: 0; font: 700 12px var(--ed-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ed-ink); }
+.sec-head .mark { width: 7px; height: 7px; border-radius: 50%; background: var(--ed-accent); flex: none; }
+.sec-head .rule { height: 1px; flex: 1; background: var(--ed-line); }
+.sec-head .note { font: 500 11px var(--ed-mono); color: var(--ed-ink3); white-space: nowrap; }
+
+/* ---------- prose ---------- */
+.prose > p { margin: 0 0 1.5em; font-size: 17px; line-height: 1.78; color: var(--ed-ink); text-align: justify; hyphens: auto; }
+.prose .lead { font-size: 18px; line-height: 1.72; color: var(--ed-ink); }
+.prose strong { font-weight: 700; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- the one shared formula ---------- */
+.principle {
+    margin: 34px 0 38px; padding: 26px 28px;
+    background: var(--ed-panel); border: 1px solid var(--ed-line);
+    border-left: 3px solid var(--ed-accent); border-radius: 10px;
+    box-shadow: var(--ed-shadow);
+}
+.principle .tag { margin: 0 0 18px; font: 700 10.5px var(--ed-mono); letter-spacing: .14em; color: var(--ed-accent); text-transform: uppercase; }
+.principle .tag-open { display: none; }
+.principle:has(details[open]) .tag-closed { display: none; }
+.principle:has(details[open]) .tag-open { display: inline; }
+.principle .eq { margin: 0; font: 600 clamp(17px, 2.6vw, 23px)/1.6 var(--ed-mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.principle .op { color: var(--ed-accent); }
+.principle .sub { margin: 10px 0 0; font-size: 13px; color: var(--ed-ink3); }
+.principle details { margin-top: 22px; border-top: 1px solid var(--ed-line); padding-top: 16px; }
+.principle summary { cursor: pointer; font: 600 11.5px var(--ed-mono); letter-spacing: .08em; color: var(--ed-accent); list-style: none; }
+.principle summary::-webkit-details-marker { display: none; }
+.principle summary::after { content: " +"; font-weight: 700; }
+.principle details[open] summary::after { content: " −"; }
+.principle .body { padding-top: 20px; }
+.principle .step { margin: 0 0 14px; font: 600 10px var(--ed-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ed-ink3); }
+.principle .eq-meta { font-size: clamp(14px, 2.2vw, 18px); color: var(--ed-ink2); }
+.principle .legend { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; font: 12px/1.7 var(--ed-mono); color: var(--ed-ink3); }
+.principle .explain { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--ed-line); font-size: 13.5px; line-height: 1.8; color: var(--ed-ink2); font-style: italic; text-align: justify; }
+
+/* ---------- epigraph ---------- */
+.epigraph { margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid var(--ed-line); font-style: italic; font-size: 17px; line-height: 1.7; color: var(--ed-ink2); }
+.epigraph p { margin: 0; }
+.epigraph .src { display: block; margin-top: 14px; font: 600 10.5px var(--ed-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink3); }
+
+/* ---------- stack ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 8px 13px; background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 999px; font: 500 12px var(--ed-mono); color: var(--ed-ink2); }
+
+/* ---------- contact ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { display: block; padding: 18px; background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 10px; color: var(--ed-ink); }
+.card:hover { border-color: var(--ed-accent); text-decoration: none; box-shadow: var(--ed-shadow); }
+.card .top { display: flex; justify-content: space-between; align-items: center; }
+.card .name { font-weight: 700; font-size: 14px; }
+.card .arrow { color: var(--ed-ink3); }
+.card .handle { display: block; margin-top: 8px; font: 12px var(--ed-mono); color: var(--ed-ink2); overflow-wrap: anywhere; }
+.card .sub { display: block; margin-top: 10px; font-size: 11.5px; color: var(--ed-ink3); }
+
+/* ---------- footer ---------- */
+.ed-footer {
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+    margin-top: 64px; padding: 28px 0 72px; border-top: 1px solid var(--ed-line);
+    font: 11.5px var(--ed-mono); color: var(--ed-ink3);
+}
+.ed-footer .cmd { color: var(--ed-accent); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 820px) {
+    .ed-nav { display: none; }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    .prose > p { text-align: left; hyphens: manual; }
+    .wrap { padding: 0 18px; }
+}
+@media (max-width: 600px) {
+    .ed-controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    .ed-brand .ver { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .principle { padding: 20px; }
+    .ed-footer { padding-bottom: 96px; }
+}
+@media (max-width: 420px) {
+    .sec-head .note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Person","@id":"https://mahirfatih.com/#person","name":"Mahir Fatih","url":"https://mahirfatih.com/","jobTitle":"Yazılım Mimarı","description":"1998'den beri kod yazıyor; dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ ve yerel LLM çözümleri üzerine çalışıyor.","knowsAbout":["Distributed Systems","Databases","Blockchain","Artificial Intelligence","Local LLM","Systems Architecture"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Anadolu Üniversitesi"},{"@type":"CollegeOrUniversity","name":"Marmara Üniversitesi"}],"sameAs":["https://github.com/mahirfatih","https://linkedin.com/in/mahirfatih","https://x.com/mahirfatihunal","https://www.youtube.com/@mahirfatihunal","https://scholar.google.com/citations?user=o7zAj_cAAAAJ"]},
+    {"@type":"WebSite","@id":"https://mahirfatih.com/#website","url":"https://mahirfatih.com/","name":"Mahir Fatih","inLanguage":["tr","en"],"publisher":{"@id":"https://mahirfatih.com/#person"}}
+  ]
+}
+</script>
+<style>
+/* ===== SPA shell — always active ===== */
+/* terminal.css sets body{display:flex}; that squeezes the tab bar into a
+   narrow vertical column. Restore normal block flow for the SPA shell. */
+html body { display: block; justify-content: normal; align-items: normal; }
+
+.spa-tabs {
+    position: sticky; top: 0; z-index: 9999;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem;
+    padding: .6rem 1rem; margin-bottom: 1rem;
+    border-bottom: 1px solid;
+    font: 600 .82rem/1.2 var(--font, ui-monospace, monospace);
+    letter-spacing: .03em;
+}
+.spa-tabs button {
+    cursor: pointer; padding: .45rem 1rem;
+    border: 1px solid; border-radius: 4px;
+    background: transparent; color: inherit; font: inherit;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.spa-tabs button[aria-selected="true"] { color: var(--tab-ink, #fff); border-color: transparent; }
+.spa-tabs button:focus-visible { outline: 2px solid var(--tab-accent, currentColor); outline-offset: 2px; }
+
+/* per-design palette: variables are redefined in each design's dark block */
+html[data-design="terminal"]  .spa-tabs { --tab-bg: var(--bg-color); --tab-line: var(--border-color); --tab-accent: var(--accent-color); --tab-ink: var(--accent-ink); }
+html[data-design="blueprint"] .spa-tabs { --tab-bg: var(--paper); --tab-line: var(--line); --tab-accent: var(--accent); --tab-ink: var(--accent-ink); }
+html[data-design="editorial"] .spa-tabs { --tab-bg: var(--ed-bg); --tab-line: var(--ed-line); --tab-accent: var(--ed-accent); --tab-ink: #fff; }
+.spa-tabs { background: var(--tab-bg); border-bottom-color: var(--tab-line); }
+.spa-tabs button { border-color: var(--tab-line); }
+.spa-tabs button:hover { border-color: var(--tab-accent); color: var(--tab-accent); }
+.spa-tabs button[aria-selected="true"] { background: var(--tab-accent); color: var(--tab-ink); border-color: var(--tab-accent); }
+</style>
 </head>
-<body data-sections="ui,profile,manifesto,contact,terminal,formula">
-    <a class="skip-link" href="#main" data-i18n="ui.skipLink">İçeriğe geç</a>
+<body data-sections="ui,profile,manifesto,contact,terminal,formula,blueprint,editorial">
+<nav class="spa-tabs" role="tablist" aria-label="Design tabs">
+    <button type="button" role="tab" data-spa-tab="terminal" aria-selected="true" aria-controls="panel-terminal" id="spa-tab-terminal">terminal</button>
+    <button type="button" role="tab" data-spa-tab="blueprint" aria-selected="false" aria-controls="panel-blueprint" id="spa-tab-blueprint">blueprint</button>
+    <button type="button" role="tab" data-spa-tab="editorial" aria-selected="false" aria-controls="panel-editorial" id="spa-tab-editorial">editorial</button>
+</nav>
+<div role="tabpanel" id="panel-terminal" aria-labelledby="spa-tab-terminal">
+    <a class="skip-link" href="#terminal-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 
     <div class="terminal-container">
         <header class="site-header">
             <h1 class="sr-only">Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect</h1>
 
             <div class="status-bar" title="Mahir Fatih — kişisel sürüm sistemi">
-                <div class="status-left" id="status-left">
+                <div class="status-left" id="terminal-status-left">
                     <b data-i18n="profile.version">v…</b><span class="status-sep">·</span><span data-i18n-html="terminal.statusLeft"></span>
                 </div>
-                <div class="status-right" id="status-right" data-i18n="terminal.statusRight"></div>
+                <div class="status-right" id="terminal-status-right" data-i18n="terminal.statusRight"></div>
             </div>
 
             <div class="terminal-header">
@@ -112,20 +1119,16 @@
                             data-i18n-aria="ui.langTr" aria-pressed="true">TR</button>
                     <button type="button" class="lang-toggle" data-lang-btn="en"
                             data-i18n-aria="ui.langEn" aria-pressed="false">EN</button>
-                    <button type="button" class="theme-toggle" id="theme-btn"
+                    <button type="button" class="theme-toggle" id="terminal-theme-btn"
                             data-i18n-aria="ui.themeAria" aria-pressed="false">[ Light / Dark ]</button>
-                    <button type="button" class="font-toggle" id="font-btn"
+                    <button type="button" class="font-toggle" id="terminal-font-btn"
                             aria-label="Yazı tipini değiştir [ JetBrains ]">[ JetBrains ]</button>
-                    <nav class="design-switch" aria-label="Design">
-                        <a href="/" aria-current="page">terminal</a>
-                        <a href="/blueprint.html">blueprint</a>
-                        <a href="/editorial.html">editorial</a>
-                    </nav>
+                    
                 </div>
                 <div class="prompt-line">
                     <span class="command">mahirfatih@architect:~#</span>
                     <span data-i18n="terminal.prompt">./run-manifesto.sh</span>
-                    <span class="manifesto-version" id="manifesto-version" data-i18n="terminal.manifestoVersion"></span>
+                    <span class="manifesto-version" id="terminal-manifesto-version" data-i18n="terminal.manifestoVersion"></span>
                 </div>
             </div>
         </header>
@@ -142,10 +1145,10 @@
             </div>
         </noscript>
 
-        <main id="main">
-            <div class="system-logs" id="system-logs" role="log" data-i18n-aria="terminal.logLabel"></div>
+        <main id="terminal-main">
+            <div class="system-logs" id="terminal-system-logs" role="log" data-i18n-aria="terminal.logLabel"></div>
 
-            <div class="manifesto-content" id="manifesto"></div>
+            <div class="manifesto-content" id="terminal-manifesto"></div>
 
             <div class="font-credits">
                 <span class="command">&gt; credits</span> fonts:
@@ -190,9 +1193,936 @@
                 </div>
             </div>
 
-            <blockquote class="quote" id="quote-text" role="note"
+            <blockquote class="quote" id="terminal-quote-text" role="note"
                         data-i18n="terminal.quote" data-i18n-aria="terminal.quoteLabel"></blockquote>
         </footer>
     </div>
+</div>
+<div role="tabpanel" id="panel-blueprint" aria-labelledby="spa-tab-blueprint" hidden>
+    <a class="skip-link" href="#blueprint-main" data-i18n="ui.skipLink">İçeriğe geç</a>
+
+    <div class="sheet">
+        <div class="frame">
+            <div class="regmarks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="coords-y" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+            <div class="coords-x" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+
+            <div class="bar">
+                <span class="who" data-i18n="profile.name">Mahir Fatih</span>
+                <span class="meta" data-i18n="blueprint.sheetLine">BLUEPRINT 01 · REV 2026-⁠11-⁠24 · 1:1</span>
+                <div class="controls" role="group" data-i18n-aria="blueprint.controls" aria-label="Kontroller">
+                    <button type="button" data-lang-btn="tr" aria-pressed="true">TR</button>
+                    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+                    <button type="button" id="blueprint-theme-btn" aria-pressed="false"
+                            data-i18n="blueprint.theme">Açık / Koyu</button>
+                    <button type="button" id="blueprint-font-btn"
+                            aria-label="Yazı tipini değiştir [ Plex Sans ]">[ Plex Sans ]</button>
+                    
+                </div>
+            </div>
+
+            <noscript>
+                <div class="noscript-note">
+                    <strong>Bu sayfa JavaScript ile render ediliyor.</strong> İçeriğin tamamı için JavaScript'i açın.<br>
+                    <strong>This page renders with JavaScript.</strong> Enable JavaScript to read the manifesto.<br>
+                    <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+                    <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+                    <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a> ·
+                    <a href="mailto:irtibat@mahirfatih.com">Email</a> ·
+                    <a href="/">Terminal</a>
+                </div>
+            </noscript>
+
+            <main id="blueprint-main">
+
+                <!-- ---------- title block ---------- -->
+                <section class="hero">
+                    <div class="hero-main">
+                        <p class="hero-note" aria-hidden="true" data-i18n="blueprint.heroNote">ÖLÇEK 1:1 · REV 2026-⁠11-⁠24</p>
+                        <h1><span data-i18n="profile.name">Mahir Fatih</span></h1>
+                        <p class="tagline" data-i18n="profile.identity">Active Builder, Full-Spectrum Coder &amp; Architect</p>
+                    </div>
+                    <dl class="tb">
+                        <div>
+                            <dt data-i18n="blueprint.codeLabel">Kod yazıyor</dt>
+                            <dd data-i18n="blueprint.sinceCode">1998’den beri</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="blueprint.languagesLabel">Dil</dt>
+                            <dd>TR · EN</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- ---------- dimension line ---------- -->
+                <section class="dim" aria-label="1995 — 1998 — bugün">
+                    <svg viewBox="0 0 900 96" role="img">
+                        <title data-i18n="blueprint.axisTitle">1995’te iş hayatı, 1998’de kod, bugüne kadar</title>
+                        <path class="ln" d="M20 40H880M20 28V52M880 28V52M20 40l9-5v10zM880 40l-9-5v10z"/>
+                        <path class="ln" d="M165 30V50"/>
+                        <path class="ac" pathLength="1" d="M20 40H880"/>
+                        <circle cx="20" cy="40" r="5" fill="var(--accent)"/>
+                        <circle cx="165" cy="40" r="5" fill="var(--accent)"/>
+                        <circle cx="880" cy="40" r="5" fill="var(--accent)"/>
+                        <text x="20" y="74">1995</text>
+                        <text x="165" y="74" text-anchor="middle">1998</text>
+                        <text x="880" y="74" text-anchor="end"><tspan id="blueprint-dimension-end-year">2026</tspan></text>
+                        <text class="m" x="92" y="22" text-anchor="middle"><tspan data-i18n="blueprint.axisWork">iş hayatı</tspan></text>
+                        <text class="m" x="522" y="22" text-anchor="middle"><tspan data-i18n="blueprint.axisWorkCode">iş hayatı + kod</tspan></text>
+                    </svg>
+                    <div class="scalebar" aria-hidden="true">
+                        <span class="sb-label" data-i18n="blueprint.scaleLabel">Ölçek 1:1</span>
+                        <span class="sb-track"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                        <span class="sb-ticks"><span>0</span><span>1</span><span>2</span><span>3</span></span>
+                    </div>
+                </section>
+
+                <!-- ---------- manifesto ---------- -->
+                <h2>
+                    <span class="h2-main">
+                        <span data-i18n="blueprint.manifestoHeading">Manifesto</span>
+                        <span class="sub" data-i18n="blueprint.notesLabel">Genel Notlar</span>
+                    </span>
+                    <span class="idx">01</span>
+                </h2>
+                <div class="notes">
+                    <div class="prose">
+                        <p data-i18n-html="manifesto.0"></p>
+                        <p data-i18n-html="manifesto.1"></p>
+                        <div class="formula-block">
+                            <div class="formula-tag">
+                                <span class="tag-closed" data-i18n="formula.tagClosed"></span>
+                                <span class="tag-open" data-i18n="formula.tagOpen"></span>
+                            </div>
+                            <div class="formula" data-i18n="formula.simple">f(x) = f(x − y) + y</div>
+                            <div class="formula-sub" data-i18n="formula.sub"></div>
+                            <details class="formula-details">
+                                <summary data-i18n="formula.summary"></summary>
+                                <div class="formula-detail-body">
+                                    <p class="formula-step" data-i18n="formula.step"></p>
+                                    <div class="formula formula-meta" data-i18n="formula.extended">f(x) ≈ α·f(x−y) + β·y − T·ΔS + σ·ε(x)</div>
+                                    <div class="formula-legend">
+                                        <span data-i18n="formula.legend.entropy"></span>
+                                        <span data-i18n="formula.legend.chance"></span>
+                                    </div>
+                                    <p class="formula-explain" data-i18n="formula.explain"></p>
+                                </div>
+                            </details>
+                        </div>
+                        <p data-i18n-html="manifesto.2"></p>
+                        <p data-i18n-html="manifesto.3"></p>
+                        <p data-i18n-html="manifesto.4"></p>
+                    </div>
+                </div>
+
+                <!-- ---------- contact ---------- -->
+                <h2>
+                    <span data-i18n="blueprint.contactHeading">İletişim</span>
+                    <span class="idx">02</span>
+                </h2>
+                <nav class="links" data-i18n-aria="contact.ariaLabel" aria-label="İletişim kanalları">
+                    <a href="mailto:irtibat@mahirfatih.com">Email <span>irtibat@mahirfatih.com</span></a>
+                    <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn <span>/in/mahirfatih</span></a>
+                    <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">GitHub <span>mahirfatih</span></a>
+                    <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar <span data-i18n="contact.scholarLabel">yayınlar</span></a>
+                    <a href="https://x.com/mahirfatihunal" target="_blank" rel="noopener noreferrer">X <span>@mahirfatihunal</span></a>
+                    <a href="https://www.youtube.com/@mahirfatihunal" target="_blank" rel="noopener noreferrer">YouTube <span>@mahirfatihunal</span></a>
+                </nav>
+
+            </main>
+
+            <footer class="sheet-footer">
+                <span>mahirfatih.com · <span data-i18n="blueprint.sheetLine">BLUEPRINT 01 · REV 2026-⁠11-⁠24 · 1:1</span></span>
+            </footer>
+
+        </div>
+    </div>
+</div>
+<div role="tabpanel" id="panel-editorial" aria-labelledby="spa-tab-editorial" hidden>
+    <a class="skip-link" href="#editorial-main" data-i18n="ui.skipLink">İçeriğe geç</a>
+
+    <header class="ed-topbar">
+        <div class="wrap ed-topbar-in">
+            <a class="ed-brand" href="/">
+                <b data-i18n="profile.name">Mahir Fatih</b>
+                <span class="ver" data-i18n="profile.version">v…</span>
+            </a>
+            <nav class="ed-nav" aria-label="Sections">
+                <a href="#editorial-manifesto" data-i18n="editorial.navManifesto">manifesto</a>
+                <a href="#editorial-stack" data-i18n="editorial.navStack">stack</a>
+                <a href="#editorial-contact" data-i18n="editorial.navContact">contact</a>
+            </nav>
+            <div class="ed-controls">
+                <div class="seg" role="group" aria-label="Language">
+                    <button type="button" data-lang-btn="tr" aria-pressed="true">TR</button>
+                    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="ed-btn" id="editorial-font-btn"
+                        aria-label="Yazı tipini değiştir [ Plex Sans ]">[ Plex Sans ]</button>
+                <button type="button" class="ed-btn" id="editorial-theme-btn" aria-pressed="false"
+                        data-i18n-aria="ui.themeAria">[ Light / Dark ]</button>
+                
+            </div>
+        </div>
+    </header>
+
+    <main id="editorial-main" class="wrap">
+        <section class="ed-hero" aria-labelledby="editorial-ed-title">
+            <p class="eyebrow"><span class="cmd">whoami</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
+            <h1 id="editorial-ed-title" data-i18n="profile.name">Mahir Fatih</h1>
+            <p class="identity" data-i18n="profile.identity">Active Builder, Full-Spectrum Coder &amp; Architect</p>
+            <ul class="stats">
+                <li><span class="num" id="editorial-stat-work">…</span><span class="lbl" data-i18n="editorial.statsWork">yıllık saha</span></li>
+                <li><span class="num" id="editorial-stat-code">…</span><span class="lbl" data-i18n="editorial.statsCode">ilk satır kod</span></li>
+                <li><span class="num" id="editorial-stat-citations">…</span><span class="lbl" data-i18n="editorial.statsCitations">akademik atıf</span></li>
+            </ul>
+        </section>
+
+        <section id="editorial-manifesto" aria-labelledby="editorial-manifesto-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="editorial-manifesto-h" data-i18n="editorial.manifestoHeading">Manifesto</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="editorial.manifestoNote">v2026.11 · son rev 2026-11-24</span>
+            </div>
+            <div class="prose" id="editorial-manifesto-body"></div>
+        </section>
+
+        <blockquote class="epigraph">
+            <p id="editorial-epigraph-text"></p>
+            <span class="src" data-i18n="editorial.epigraphSource">epigraf · manifesto v2026.11</span>
+        </blockquote>
+
+        <section id="editorial-stack" aria-labelledby="editorial-stack-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="editorial-stack-h" data-i18n="editorial.stackHeading">Stack</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="editorial.stackNote">çalıştığım alanlar</span>
+            </div>
+            <ul class="chips" id="editorial-stack-list"></ul>
+        </section>
+
+        <section id="editorial-contact" aria-labelledby="editorial-contact-h">
+            <div class="sec-head">
+                <span class="mark" aria-hidden="true"></span>
+                <h2 id="editorial-contact-h" data-i18n="contact.heading">İletişim</h2>
+                <span class="rule" aria-hidden="true"></span>
+                <span class="note" data-i18n="contact.channelsNote">Altı kanal, hepsi doğrudan</span>
+            </div>
+            <div class="contact-grid" id="editorial-contact-grid"></div>
+        </section>
+
+        <footer class="ed-footer">
+            <div><span class="cmd">mahirfatih@architect:~#</span> <span data-i18n="editorial.footer">hâlâ inşa ediyorum</span></div>
+            <div>© <span id="editorial-year">2026</span> · <a href="/fonts/LICENSES.md" data-i18n="editorial.footerFonts">fontlar &amp; lisanslar</a></div>
+        </footer>
+    </main>
+</div>
+<script>/* ==========================================================================
+   i18n.js — ortak çekirdek
+   Sorumlulukları: dil · tema · içerik dosyalarının yüklenmesi · metin basımı.
+   Bu dosya tasarım bilmez; terminal.js ve blueprint.js yalnızca kendi işini yapar.
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    var html = document.documentElement;
+
+    var store = {
+        get: function (key) {
+            try { return localStorage.getItem(key); } catch (err) { return null; }
+        },
+        set: function (key, value) {
+            try { localStorage.setItem(key, value); } catch (err) { /* private mode */ }
+        }
+    };
+
+    /* ---------------- language ---------------- */
+    var storedLang = store.get('lang');
+    var lang = (storedLang === 'tr' || storedLang === 'en')
+        ? storedLang
+        : (html.getAttribute('data-lang') === 'en' ? 'en' : 'tr');
+
+    /* ---------------- theme ---------------- */
+    var storedTheme = store.get('theme');
+    var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var theme = (storedTheme === 'dark' || storedTheme === 'light')
+        ? storedTheme
+        : (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(value) {
+        html.setAttribute('data-theme', value);
+        var buttons = document.querySelectorAll('[id$="-theme-btn"]');
+        for (var b = 0; b < buttons.length; b++) buttons[b].setAttribute('aria-pressed', String(value === 'dark'));
+    }
+
+    function setTheme(value, persist) {
+        theme = value === 'dark' ? 'dark' : 'light';
+        applyTheme(theme);
+        if (persist !== false) store.set('theme', theme);
+    }
+
+    function toggleTheme() {
+        setTheme(theme === 'dark' ? 'light' : 'dark');
+    }
+
+    /* ---------------- content ---------------- */
+    var sections = (document.body.getAttribute('data-sections') || '')
+        .split(',')
+        .map(function (name) { return name.trim(); })
+        .filter(Boolean);
+
+    var data = Object.create(null);
+    var failure = null;
+    var listeners = [];
+
+    function lookup(path) {
+        if (!path) return '';
+        var parts = path.split('.');
+        var root = data[parts[0]];
+        if (!root) return '';
+        var order = lang === 'tr' ? ['tr', 'en'] : ['en', 'tr'];
+        for (var i = 0; i < order.length; i++) {
+            var node = root[order[i]];
+            for (var j = 1; j < parts.length && node != null; j++) node = node[parts[j]];
+            if (node != null && typeof node !== 'object') return node;
+        }
+        return '';
+    }
+
+    function t(path, fallback) {
+        var value = lookup(path);
+        return value === '' ? (fallback == null ? '' : fallback) : value;
+    }
+
+    function paint() {
+        var i, node, key, value;
+
+        var textNodes = document.querySelectorAll('[data-i18n]');
+        for (i = 0; i < textNodes.length; i++) {
+            node = textNodes[i];
+            value = lookup(node.getAttribute('data-i18n'));
+            if (value !== '') node.textContent = value;
+        }
+
+        var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+        for (i = 0; i < htmlNodes.length; i++) {
+            node = htmlNodes[i];
+            value = lookup(node.getAttribute('data-i18n-html'));
+            if (value !== '') node.innerHTML = value;
+        }
+
+        var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+        for (i = 0; i < ariaNodes.length; i++) {
+            node = ariaNodes[i];
+            value = lookup(node.getAttribute('data-i18n-aria'));
+            if (value !== '') node.setAttribute('aria-label', value);
+        }
+
+        // language buttons reflect the active language
+        var langButtons = document.querySelectorAll('[data-lang-btn]');
+        for (i = 0; i < langButtons.length; i++) {
+            node = langButtons[i];
+            key = node.getAttribute('data-lang-btn');
+            node.setAttribute('aria-pressed', String(key === lang));
+            node.classList.toggle('active', key === lang);
+        }
+    }
+
+    function notify() {
+        for (var i = 0; i < listeners.length; i++) listeners[i](lang, data);
+    }
+
+    function onChange(handler) {
+        listeners.push(handler);
+        if (typeof handler === 'function') handler(lang, data);
+    }
+
+    function setLang(next) {
+        if (next !== 'tr' && next !== 'en' || next === lang) return;
+        lang = next;
+        html.setAttribute('data-lang', lang);
+        html.setAttribute('lang', lang);
+        store.set('lang', lang);
+        paint();
+        notify();
+    }
+
+    function loadSection(name) {
+        return fetch('/content/' + encodeURIComponent(name) + '.json', { cache: 'no-cache' })
+            .then(function (response) {
+                if (!response.ok) throw new Error(name + ' → HTTP ' + response.status);
+                return response.json();
+            })
+            .then(function (json) { data[name] = json; });
+    }
+
+    /* ---------------- wire the static controls ---------------- */
+    function bindControls() {
+        var langButtons = document.querySelectorAll('[data-lang-btn]');
+        for (var i = 0; i < langButtons.length; i++) {
+            (function (button) {
+                button.addEventListener('click', function () {
+                    setLang(button.getAttribute('data-lang-btn'));
+                });
+            })(langButtons[i]);
+        }
+
+        var themeButtons = document.querySelectorAll('[id$="-theme-btn"]');
+        for (var t = 0; t < themeButtons.length; t++) {
+            (function (button) { button.addEventListener('click', toggleTheme); })(themeButtons[t]);
+        }
+    }
+
+    /* ---------------- failure notice ---------------- */
+    function showFailure(err) {
+        failure = err;
+        var main = document.querySelector('[id$="-main"]');
+        if (!main) return;
+        var note = document.createElement('div');
+        note.className = 'content-error';
+        note.setAttribute('role', 'alert');
+        note.textContent = 'İçerik yüklenemedi (' + err.message + '). '
+            + 'Sayfayı yenileyin ya da bağlantıınızı kontrol edin. '
+            + 'Content could not be loaded. Please refresh.';
+        main.insertBefore(note, main.firstChild);
+    }
+
+    /* ---------------- boot ---------------- */
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang);
+    applyTheme(theme);
+    bindControls();
+
+    var ready = Promise.all(sections.map(loadSection))
+        .catch(function (err) { showFailure(err); })
+        .then(function () {
+            paint();
+            notify();
+        });
+
+    window.Site = {
+        ready: ready,
+        t: t,
+        data: data,
+        get lang() { return lang; },
+        setLang: setLang,
+        theme: function () { return theme; },
+        setTheme: setTheme,
+        toggleTheme: toggleTheme,
+        onChange: onChange,
+        failure: function () { return failure; }
+    };
+}());
+</script>
+<script>/* ==========================================================================
+   fonts.js — ortak yazı tipi alt sistemi
+   26 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
+   Varsayılan tasarıma göre farklıdır (data-font) ve tema başına saklanır.
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    var html = document.documentElement;
+
+    var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+    // id, LABEL and the CSS stack must stay in sync with css/base.css
+    var FONTS = [
+        { id: 'jetbrains',  label: 'JetBrains',      stack: '"JetBrains Mono", ' + MONO },
+        { id: 'cousine',    label: 'Cousine',         stack: '"Cousine", ' + MONO },
+        { id: 'cascadia',   label: 'Cascadia',        stack: '"Cascadia Code", ' + MONO },
+        { id: 'firacode',   label: 'Fira Code',       stack: '"Fira Code", ' + MONO },
+        { id: 'hack',       label: 'Hack',            stack: '"Hack", ' + MONO },
+        { id: 'victor',     label: 'Victor Mono',     stack: '"Victor Mono", ' + MONO },
+        { id: 'plex',       label: 'Plex Mono',       stack: '"IBM Plex Mono", ' + MONO },
+        { id: 'inconsolata',label: 'Inconsolata',     stack: '"Inconsolata", ' + MONO },
+        { id: 'maple',      label: 'Maple Mono',      stack: '"Maple Mono", ' + MONO },
+        { id: 'geist',      label: 'Geist Mono',      stack: '"Geist Mono", ' + MONO },
+        { id: 'departure',  label: 'Departure Mono',  stack: '"Departure Mono", ' + MONO },
+        { id: 'monaspace',  label: 'Monaspace',       stack: '"Monaspace Argon", ' + MONO },
+        { id: 'commit',     label: 'Commit Mono',     stack: '"Commit Mono", ' + MONO },
+        { id: 'sourcecode', label: 'Source Code',     stack: '"Source Code Pro", ' + MONO },
+        { id: 'martian',    label: 'Martian Mono',    stack: '"Martian Mono", ' + MONO },
+        { id: 'space',      label: 'Space Mono',      stack: '"Space Mono", ' + MONO },
+        { id: 'atkinson',   label: 'Atkinson',        stack: '"Atkinson Hyperlegible Mono", ' + MONO },
+        { id: 'intelone',   label: 'Intel One',       stack: '"Intel One Mono", ' + MONO },
+        { id: 'overpass',   label: 'Overpass',        stack: '"Overpass Mono", ' + MONO },
+        { id: 'fragment',   label: 'Fragment',        stack: '"Fragment Mono", ' + MONO },
+        { id: 'azeret',     label: 'Azeret',          stack: '"Azeret Mono", ' + MONO },
+        { id: 'recursive',  label: 'Recursive',       stack: '"Recursive Mono", ' + MONO },
+        { id: 'spline',     label: 'Spline',          stack: '"Spline Sans Mono", ' + MONO },
+        { id: 'notomono',   label: 'Noto Mono',       stack: '"Noto Sans Mono", ' + MONO },
+        { id: 'plexsans',   label: 'Plex Sans',       stack: '"IBM Plex Sans", system-ui, -apple-system, sans-serif' },
+        { id: 'plexcond',   label: 'Plex Sans Cond',  stack: '"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif' }
+    ];
+
+    var BY_ID = Object.create(null);
+    FONTS.forEach(function (font) { BY_ID[font.id] = font; });
+
+    var store = {
+        get: function (key) { try { return localStorage.getItem(key); } catch (err) { return null; } },
+        set: function (key, value) { try { localStorage.setItem(key, value); } catch (err) {} }
+    };
+
+    // The font choice is remembered per design (terminal vs blueprint), so each
+    // design keeps its own default until the visitor changes it on that page.
+    var design = html.getAttribute('data-design') || 'default';
+    function fontKey() { return 'font:' + (html.getAttribute('data-design') || design || 'terminal'); }
+    var LEGACY_KEY = 'font';
+
+    function storedFont() {
+        var value = store.get(fontKey());
+        if (value) return value;
+        // Only the terminal carries the old shared key; every other design
+        // opens on its own default and must not inherit the terminal's choice.
+        if (design !== 'terminal') return null;
+        // one-time carry-over from the old single shared key, if present
+        var legacy = store.get(LEGACY_KEY);
+        if (legacy) { store.set(fontKey(), legacy); return legacy; }
+        return null;
+    }
+
+    /* ---------------- loading ---------------- */
+    var loadCache = Object.create(null);
+
+    function ensureFontLoaded(id) {
+        if (loadCache[id]) return loadCache[id];
+        var font = BY_ID[id];
+        if (!font || !document.fonts) {
+            loadCache[id] = Promise.resolve();
+            return loadCache[id];
+        }
+        var quoted = '"' + font.stack.split('"')[1] + '"';
+        // one weight is enough to prove the face is usable: the page only ever
+        // renders a single line of UI text per face.
+        var promise = Promise.all([
+            document.fonts.load('400 16px ' + quoted, 'Aa1'),
+            document.fonts.load('700 16px ' + quoted, 'Aa1')
+        ]).catch(function () { /* never reject: a missing face is not fatal */ });
+        loadCache[id] = promise;
+        return promise;
+    }
+
+    function nextFontId(currentId) {
+        var index = -1;
+        for (var i = 0; i < FONTS.length; i++) {
+            if (FONTS[i].id === currentId) { index = i; break; }
+        }
+        return FONTS[(index + 1) % FONTS.length].id;
+    }
+
+    /* ---------------- state ---------------- */
+    var activeId = 'jetbrains';
+
+    function updateButton() {
+        var buttons = document.querySelectorAll('[id$="-font-btn"]');
+        if (!buttons.length) return;
+        var font = BY_ID[activeId] || FONTS[0];
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].textContent = '[ ' + font.label + ' ]';
+            buttons[i].setAttribute('aria-label', Site.t('ui.fontToggle') + ' [ ' + font.label + ' ]');
+        }
+    }
+
+    function applyFont(id, persist) {
+        if (!BY_ID[id]) return;
+        activeId = id;
+        html.setAttribute('data-font', id);
+        updateButton();
+        if (persist) store.set(fontKey(), id);
+        ensureFontLoaded(id);   // make sure the selected face is usable
+        // the NEXT face is never warmed eagerly: it downloads only on
+        // hover/focus of the button (see bind), never on idle.
+    }
+
+    function cycleFont() { applyFont(nextFontId(activeId), true); }
+
+    function bind() {
+        var buttons = document.querySelectorAll('[id$="-font-btn"]');
+        for (var bi = 0; bi < buttons.length; bi++) {
+            (function (button) {
+                button.addEventListener('click', cycleFont);
+                ['mouseenter', 'focus'].forEach(function (eventName) {
+                    button.addEventListener(eventName, function () {
+                        ensureFontLoaded(nextFontId(activeId));
+                    }, { passive: true });
+                });
+                if (document.activeElement === button) ensureFontLoaded(nextFontId(activeId));
+            })(buttons[bi]);
+        }
+        // the aria-label is composed with UI copy, so re-render it on language change
+        if (window.Site && typeof Site.onChange === 'function') {
+            Site.onChange(function () { updateButton(); });
+        }
+        applyFont(storedFont() || html.getAttribute('data-font') || 'jetbrains', false);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bind);
+    } else {
+        bind();
+    }
+
+    window.Fonts = {
+        list: FONTS,
+        get current() { return activeId; },
+        cycle: cycleFont,
+        apply: applyFont,
+        refresh: function () { applyFont(html.getAttribute('data-font') || 'jetbrains', false); }
+    };
+}());
+</script>
+<script>/* ==========================================================================
+   terminal.js — Tasarım 1'e özel işler
+   Günlük satırlarını, manifestoyu ve formül bloğunu basar.
+   Formülün metni content/formula.json'dan gelir; burada yalnızca markup var.
+   Dil, tema, yazı tipi ve içerik yükleme i18n.js / fonts.js'tedir.
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    function byId(id) { return document.getElementById(id); }
+
+    /* ---------------- render cache ----------------
+       Built once per language and month; a language switch or a month rollover
+       rebuilds, a plain re-render does not. */
+    var logsCache = Object.create(null);
+    var manifestoCache = Object.create(null);
+
+    function escapeHtml(value) {
+        return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // 'YYYY-MM' for the site's timezone, so every visitor sees the same month
+    // even if their local clock is still on the previous/next one.
+    function currentMonth() {
+        try {
+            var parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit'
+            }).formatToParts(new Date());
+            var year = '', month = '';
+            parts.forEach(function (part) {
+                if (part.type === 'year') year = part.value;
+                if (part.type === 'month') month = part.value;
+            });
+            if (year && month) return year + '-' + month;
+        } catch (e) { /* very old browser: use the local fallback below */ }
+        var now = new Date();
+        return String(now.getFullYear()) + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    }
+
+    function logTokens(language, month) {
+        var profileRoot = window.Site && Site.data.profile;
+        var profile = (profileRoot && (profileRoot[language] || profileRoot.tr)) || {};
+        var year = Number(month.slice(0, 4));
+        return {
+            NOW: month,
+            WORK_YEARS: String(year - (profile.workStart || 1995)),
+            CODE_YEARS: String(year - (profile.codeStart || 1998))
+        };
+    }
+
+    function logsHtml(language) {
+        var month = currentMonth();
+        var cacheKey = language + ':' + month;   // month includes the year: rollovers rebuild
+        if (logsCache[cacheKey] !== undefined) return logsCache[cacheKey];
+        var terminal = (window.Site && Site.data.terminal) || {};
+        var lines = terminal[language] && terminal[language].logs;
+        if (!Array.isArray(lines)) return '';   // not loaded yet: do NOT cache
+        var tokens = logTokens(language, month);
+        var html = lines.map(function (line) {
+            var filled = line.replace(/\{(NOW|WORK_YEARS|CODE_YEARS)\}/g, function (_, key) {
+                return tokens[key];
+            });
+            return '<div>' + escapeHtml(filled) + '</div>';
+        }).join('');
+        logsCache[cacheKey] = html;
+        return html;
+    }
+
+    function formulaHtml(language) {
+        var root = window.Site && Site.data.formula;
+        if (!root) return '';
+        var t = root[language] || root.tr || root.en;
+        if (!t || !t.simple) return '';
+
+        var legend = t.legend || {};
+        var rows = [legend.entropy, legend.chance].filter(Boolean).map(function (line) {
+            return '<span>' + escapeHtml(line) + '</span>';
+        }).join('');
+
+        return '<div class="formula-block">' +
+            '<div class="formula-tag">' +
+                '<span class="tag-closed">' + escapeHtml(t.tagClosed || '') + '</span>' +
+                '<span class="tag-open">' + escapeHtml(t.tagOpen || '') + '</span>' +
+            '</div>' +
+            '<div class="formula">' + escapeHtml(t.simple) + '</div>' +
+            '<div class="formula-sub">' + escapeHtml(t.sub || '') + '</div>' +
+            '<details class="formula-details">' +
+                '<summary>' + escapeHtml(t.summary || '') + '</summary>' +
+                '<div class="formula-detail-body">' +
+                    '<p class="formula-step">' + escapeHtml(t.step || '') + '</p>' +
+                    '<div class="formula formula-meta">' + escapeHtml(t.extended || '') + '</div>' +
+                    '<div class="formula-legend">' + rows + '</div>' +
+                    '<p class="formula-explain">' + escapeHtml(t.explain || '') + '</p>' +
+                '</div>' +
+            '</details>' +
+        '</div>';
+    }
+
+    function manifestoHtml(language) {
+        if (manifestoCache[language] !== undefined) return manifestoCache[language];
+        var manifesto = (window.Site && Site.data.manifesto) || {};
+        var paragraphs = manifesto[language];
+        if (!Array.isArray(paragraphs)) return '';   // not loaded yet: do NOT cache
+        var block = formulaHtml(language);
+        // paragraphs already carry their own inline markup (<em>, <strong>, <a>)
+        // Insert the core-principle formula block after the second paragraph.
+        var html = paragraphs.map(function (text, i) {
+            var p = '<p>' + text + '</p>';
+            if (i === 1) p += block;
+            return p;
+        }).join('');
+        manifestoCache[language] = html;
+        return html;
+    }
+
+    function render(language) {
+        var logs = byId('terminal-system-logs');
+        var body = byId('terminal-manifesto');
+        if (logs) logs.innerHTML = logsHtml(language);
+        if (body) body.innerHTML = manifestoHtml(language);
+    }
+
+    /* ---------------- viewport height ----------------
+       dvh alone misbehaves while mobile browser chrome slides in and out,
+       so the stable value is mirrored into --vh and only updated per frame. */
+    (function bindViewport() {
+        var lastHeight = -1;
+        var frameRequest = 0;
+
+        function apply() {
+            frameRequest = 0;
+            var height = window.innerHeight;
+            if (height === lastHeight) return;
+            lastHeight = height;
+            document.documentElement.style.setProperty('--vh', height + 'px');
+        }
+        function queue() {
+            if (!frameRequest) frameRequest = window.requestAnimationFrame(apply);
+        }
+
+        apply();
+        window.addEventListener('resize', queue, { passive: true });
+        window.addEventListener('orientationchange', queue, { passive: true });
+    }());
+
+    /* ---------------- boot ---------------- */
+    if (window.Site) {
+        Site.ready.then(function () { render(Site.lang); });
+        Site.onChange(render);
+    }
+}());
+</script>
+<script>/* ==========================================================================
+   blueprint.js — Tasarım 2'ye özel işler
+   Yalnızca ölçü çizgisinin son yılı burada türetilir; metnin tamamı
+   content/blueprint.json + content/profile.json'dan gelir.
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    function byId(id) { return document.getElementById(id); }
+
+    function render() {
+        var year = new Date().getFullYear();
+        var currentYear = byId('blueprint-dimension-end-year');
+        if (currentYear) currentYear.textContent = String(year);
+    }
+
+    if (window.Site) {
+        Site.ready.then(render);
+        Site.onChange(render);
+    }
+}());
+</script>
+<script>/* ==========================================================================
+   editorial.js — Tasarım 3'e özel işler
+   Manifesto paragraflarını, formül bloğunu, epigrafı, stack çiplerini ve
+   iletişim kartlarını basar. Metinler content/*.json'dan gelir; burada
+   yalnızca markup ve bağlantı/numara verisi vardır.
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    var CHANNELS = [
+        { id: 'github',   name: 'GitHub',      handle: '@mahirfatih',             href: 'https://github.com/mahirfatih' },
+        { id: 'linkedin', name: 'LinkedIn',    handle: 'in/mahirfatih',           href: 'https://linkedin.com/in/mahirfatih' },
+        { id: 'scholar',  name: 'Scholar',     handle: null,                      href: 'https://scholar.google.com/citations?user=o7zAj_cAAAAJ' },
+        { id: 'x',        name: 'Twitter / X', handle: '@mahirfatihunal',         href: 'https://x.com/mahirfatihunal' },
+        { id: 'youtube',  name: 'YouTube',     handle: '@mahirfatihunal',         href: 'https://www.youtube.com/@mahirfatihunal' },
+        { id: 'email',    name: 'Email',       handle: 'irtibat@mahirfatih.com',  href: 'mailto:irtibat@mahirfatih.com' }
+    ];
+
+    function esc(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function pick(root, lang) {
+        return root ? (root[lang] || root.tr || root.en || null) : null;
+    }
+
+    function byId(id) { return document.getElementById(id); }
+
+    function formulaHtml(t) {
+        if (!t || !t.simple) return '';
+        var legend = t.legend || {};
+        var rows = [legend.entropy, legend.chance].filter(Boolean).map(function (line) {
+            return '<li>' + esc(line) + '</li>';
+        }).join('');
+        function eq(text) {
+            // escape first, then mark the operators so the accent can colour them
+            return esc(text).replace(/([=≈+−])/g, '<span class="op">$1</span>');
+        }
+        return '<div class="principle">' +
+            '<p class="tag"><span class="tag-closed">' + esc(t.tagClosed) + '</span><span class="tag-open">' + esc(t.tagOpen) + '</span></p>' +
+            '<p class="eq">' + eq(t.simple) + '</p>' +
+            '<p class="sub">' + esc(t.sub) + '</p>' +
+            '<details><summary>' + esc(t.summary) + '</summary><div class="body">' +
+                '<p class="step">' + esc(t.step) + '</p>' +
+                '<p class="eq eq-meta">' + eq(t.extended) + '</p>' +
+                '<ul class="legend">' + rows + '</ul>' +
+                '<p class="explain">' + esc(t.explain) + '</p>' +
+            '</div></details>' +
+        '</div>';
+    }
+
+    function manifestoHtml(paragraphs, formula) {
+        if (!Array.isArray(paragraphs)) return '';
+        var block = formulaHtml(formula);
+        // paragraph text already carries its own inline markup (<em>, <strong>, <a>)
+        return paragraphs.map(function (text, i) {
+            var p = '<p' + (i === 0 ? ' class="lead"' : '') + '>' + text + '</p>';
+            if (i === 1) p += block;   // the core principle sits after the second paragraph
+            return p;
+        }).join('');
+    }
+
+    function contactHtml(editorial) {
+        var ch = (editorial && editorial.channels) || {};
+        return CHANNELS.map(function (c) {
+            var handle = c.id === 'scholar' ? (ch.scholarHandle || '') : (c.handle || '');
+            var sub = ch[c.id] || '';
+            var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
+            return '<a class="card" href="' + esc(c.href) + '"' + external + '>' +
+                '<span class="top"><span class="name">' + esc(c.name) + '</span><span class="arrow" aria-hidden="true">↗</span></span>' +
+                '<span class="handle">' + esc(handle) + '</span>' +
+                '<span class="sub">' + esc(sub) + '</span>' +
+            '</a>';
+        }).join('');
+    }
+
+    function render() {
+        var Site = window.Site;
+        if (!Site) return;
+        var lang = Site.lang;
+        var editorial = pick(Site.data.editorial, lang);
+        if (!editorial) return;   // content not loaded yet
+
+        var profile = pick(Site.data.profile, lang) || {};
+        var manifesto = Site.data.manifesto ? Site.data.manifesto[lang] : null;
+        var formula = pick(Site.data.formula, lang);
+        var quote = Site.data.terminal && Site.data.terminal[lang] ? Site.data.terminal[lang].quote : '';
+
+        var body = byId('editorial-manifesto-body');
+        if (body) body.innerHTML = manifestoHtml(manifesto, formula);
+
+        var quoteNode = byId('editorial-epigraph-text');
+        if (quoteNode) quoteNode.textContent = quote || '';
+
+        var stack = byId('editorial-stack-list');
+        if (stack) {
+            var items = Array.isArray(editorial.stack) ? editorial.stack : [];
+            stack.innerHTML = items.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+        }
+
+        var contact = byId('editorial-contact-grid');
+        if (contact) contact.innerHTML = contactHtml(editorial);
+
+        var work = byId('editorial-stat-work');
+        if (work && profile.workStart) work.textContent = (new Date().getFullYear() - profile.workStart) + '+';
+
+        var code = byId('editorial-stat-code');
+        if (code && profile.codeStart) code.textContent = (new Date().getFullYear() - profile.codeStart) + '+';
+
+        var citations = byId('editorial-stat-citations');
+        if (citations) citations.textContent = editorial.citations || '';
+
+        var year = byId('editorial-year');
+        if (year) year.textContent = String(new Date().getFullYear());
+    }
+
+    if (window.Site) {
+        Site.ready.then(render);
+        Site.onChange(render);
+    }
+}());
+</script>
+<script>(function () {
+    'use strict';
+    var html = document.documentElement;
+    var tabs = document.querySelectorAll('[data-spa-tab]');
+    var panels = document.querySelectorAll('[role="tabpanel"]');
+    var tabStyles = document.querySelectorAll('.tab-styles');
+
+    function switchTab(name) {
+        tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t.getAttribute('data-spa-tab') === name ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+            var pt = p.id.replace('panel-', '');
+            if (pt === name) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+        });
+        // <style hidden> does NOT disable CSS — use the media attribute instead.
+        tabStyles.forEach(function (s) {
+            s.media = s.getAttribute('data-tab') === name ? 'all' : 'not all';
+        });
+        html.setAttribute('data-design', name);
+        var defaultFont = name === 'terminal' ? 'jetbrains' : 'plexsans';
+        var stored = null;
+        try { stored = localStorage.getItem('font:' + name); } catch (e) {}
+        html.setAttribute('data-font', stored || defaultFont);
+        if (window.Fonts) window.Fonts.refresh();
+        try { localStorage.setItem('activeTab', name); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('spa:tabChange', { detail: { tab: name } }));
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { switchTab(this.getAttribute('data-spa-tab')); });
+    });
+    var tabArray = Array.prototype.slice.call(tabs);
+    document.querySelector('.spa-tabs').addEventListener('keydown', function (e) {
+        var ci = tabArray.indexOf(document.activeElement);
+        if (ci === -1) return;
+        var ni = -1;
+        if (e.key === 'ArrowRight') ni = Math.min(ci + 1, tabArray.length - 1);
+        if (e.key === 'ArrowLeft') ni = Math.max(ci - 1, 0);
+        if (ni !== -1 && ni !== ci) {
+            tabArray[ni].focus();
+            switchTab(tabArray[ni].getAttribute('data-spa-tab'));
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        var stored = null;
+        try { stored = localStorage.getItem('activeTab'); } catch (e) {}
+        if (stored && ['terminal', 'blueprint', 'editorial'].indexOf(stored) !== -1) switchTab(stored);
+    });
+}());</script>
 </body>
 </html>
