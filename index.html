@@ -1138,6 +1138,9 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* the monospace face renders ∞ at a small optical size — give it a serif mate */
+#editorial-stat-building { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
 </style>
     <script type="application/ld+json">
 {
@@ -1587,7 +1590,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             <ul class="stats">
                 <li><span class="num" id="editorial-stat-work">…</span><span class="lbl" data-i18n="editorial.statsWork">yıllık saha</span></li>
                 <li><span class="num" id="editorial-stat-code">…</span><span class="lbl" data-i18n="editorial.statsCode">ilk satır kod</span></li>
-                <li><span class="num" id="editorial-stat-citations">…</span><span class="lbl" data-i18n="editorial.statsCitations">akademik atıf</span></li>
+                <li><span class="num" id="editorial-stat-building">∞</span><span class="lbl" data-i18n="editorial.statsBuilding">hâlâ inşa ediyorum</span></li>
             </ul>
         </section>
 
@@ -2276,9 +2279,6 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
         var code = byId('editorial-stat-code');
         if (code && profile.codeStart) code.textContent = (new Date().getFullYear() - profile.codeStart) + '+';
-
-        var citations = byId('editorial-stat-citations');
-        if (citations) citations.textContent = editorial.citations || '';
 
         var year = byId('editorial-year');
         if (year) year.textContent = String(new Date().getFullYear());

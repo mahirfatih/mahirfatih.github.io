@@ -6,8 +6,6 @@
     "navContact": "contact",
     "statsWork": "yıllık saha",
     "statsCode": "ilk satır kod",
-    "statsCitations": "akademik atıf",
-    "citations": "40+",
     "manifestoHeading": "Manifesto",
     "manifestoNote": "v2026.11 · son rev 2026-11-24",
     "stackHeading": "Stack",
@@ -34,7 +32,8 @@
     "epigraphSource": "epigraf · manifesto v2026.11",
     "footer": "hâlâ inşa ediyorum",
     "footerFonts": "fontlar & lisanslar",
-    "designLabel": "Tasarım"
+    "designLabel": "Tasarım",
+    "statsBuilding": "hâlâ inşa ediyorum"
   },
   "en": {
     "eyebrow": "in the field since 1995 · writing code since 1998",
@@ -43,8 +42,6 @@
     "navContact": "contact",
     "statsWork": "years in the field",
     "statsCode": "first line of code",
-    "statsCitations": "academic citations",
-    "citations": "40+",
     "manifestoHeading": "Manifesto",
     "manifestoNote": "v2026.11 · last rev 2026-11-24",
     "stackHeading": "Stack",
@@ -71,6 +68,7 @@
     "epigraphSource": "epigraph · manifesto v2026.11",
     "footer": "still building",
     "footerFonts": "fonts & licenses",
-    "designLabel": "Design"
+    "designLabel": "Design",
+    "statsBuilding": "still building"
   }
 }

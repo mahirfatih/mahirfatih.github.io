@@ -239,3 +239,6 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* the monospace face renders ∞ at a small optical size — give it a serif mate */
+#editorial-stat-building { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }

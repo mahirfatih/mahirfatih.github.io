@@ -109,9 +109,6 @@
         var code = byId('stat-code');
         if (code && profile.codeStart) code.textContent = (new Date().getFullYear() - profile.codeStart) + '+';
 
-        var citations = byId('stat-citations');
-        if (citations) citations.textContent = editorial.citations || '';
-
         var year = byId('year');
         if (year) year.textContent = String(new Date().getFullYear());
     }
