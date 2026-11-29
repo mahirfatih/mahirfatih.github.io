@@ -435,9 +435,11 @@ export async function run(t, context) {
                 await waitForManifesto(page, view.id);
                 const at = view.id + ' at ' + width + 'px';
 
+                /* relative, not static: the rail is the containing block for its
+                   absolute rail labels. Either way it scrolls with the page. */
                 t.equal(await page.evaluate(function () {
                     return getComputedStyle(document.querySelector('.spa-tabs')).position;
-                }), 'static', at + ': the tab rail scrolls with the page, it does not stick over the design');
+                }), 'relative', at + ': the tab rail scrolls with the page, it does not stick over the design');
 
                 await page.evaluate(function () {
                     document.documentElement.style.scrollBehavior = 'auto';
