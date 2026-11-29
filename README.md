@@ -8,13 +8,13 @@
 
 | 🎯 Purpose | 🖥️ Designs | 🌐 Languages | 🧱 Build |
 | :---: | :---: | :---: | :---: |
-| Personal site of Mahir Fatih | Terminal · blueprint · retro 404 | TR / EN · light / dark | Static — `git push` deploys |
+| Personal site of Mahir Fatih | Terminal · blueprint · editorial · retro 404 | TR / EN · light / dark | Static — `git push` deploys |
 
-> **New here?** [See the three pages](#designs) · [Run it locally](#local-development) · [Browse the docs](#documentation)
+> **New here?** [See the three designs](#designs) · [Run it locally](#local-development) · [Browse the docs](#documentation)
 
 The personal site of **Mahir Fatih** — *Active Builder, Full-Spectrum Coder & Architect* — published from this repository through GitHub Pages at **[mahirfatih.com](https://mahirfatih.com)**.
 
-Two complete designs sit behind one shared content layer: a **terminal** home page and a **blueprint** sheet, plus an always-dark retro **404**. Plain HTML, CSS and JavaScript — **no build step, no framework, no third-party requests**. Every string lives in JSON, every font is self-hosted.
+Three designs share one content layer inside a **single tabbed page**: **terminal**, **blueprint** and **editorial**, plus an always-dark retro **404** on its own file. `blueprint.html` and `editorial.html` are redirect stubs into the page hashes. Plain HTML, CSS and JavaScript — **no build step, no framework, no third-party requests**. Every string lives in JSON, every font is self-hosted.
 
 > **Two things to know first:** assets are referenced with root-absolute paths, so the repository must be served from its root ([local development](#local-development)); and `lang`, `theme` and the per-design font choice live in `localStorage` ([storage keys](#storage-keys)) — no account, backend or telemetry.
 
@@ -60,12 +60,12 @@ Two complete designs sit behind one shared content layer: a **terminal** home pa
 | :--- | :--- |
 | **Live site** | [mahirfatih.com](https://mahirfatih.com) (custom domain via `CNAME`) |
 | **Repository** | `mahirfatih/mahirfatih.github.io` — the GitHub Pages source |
-| **Current release** | [v2.0.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) (tags: `v1.0.0`, `v2.0.0`) |
-| **Pages** | `index.html` (terminal) · `blueprint.html` (blueprint) · `404.html` (retro, always dark) |
+| **Current release** | [v2.0.1](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) (tags: `v1.0.0`, `v2.0.0`, `v2.0.1`) |
+| **Pages** | `index.html` (three tabbed designs) · `blueprint.html` / `editorial.html` (redirect stubs) · `404.html` (retro, always dark) |
 | **Languages** | Turkish + English, switched in place with a `TR / EN` toggle |
 | **Stack** | Static HTML5 · CSS3 (custom properties) · vanilla JS · runtime `fetch()` of JSON |
 | **Build** | **None** — what you push is what GitHub Pages serves |
-| **Weight** | ≈70–75 KB of HTML + CSS + JS + JSON per page (uncompressed), fonts loaded on demand |
+| **Weight** | ≈230 KB of HTML + CSS + JS + JSON for the SPA (uncompressed), fonts loaded on demand |
 
 ```mermaid
 flowchart LR
@@ -81,22 +81,27 @@ flowchart LR
 
     I["i18n.js<br/>lang · theme · fetch · paint"]
     F["fonts.js<br/>26 families · per-design choice"]
-    H["index.html<br/>terminal"]
-    BP["blueprint.html<br/>blueprint"]
+    SPA["index.html<br/>tabbed SPA · three panels"]
+    TR["#terminal panel"]
+    BP["#blueprint panel"]
+    ED["#editorial panel"]
+    STUB["blueprint.html · editorial.html<br/>redirect stubs"]
     N["404.html<br/>retro · always dark"]
-    LS[("localStorage<br/>lang · theme<br/>font:terminal · font:blueprint")]
+    LS[("localStorage<br/>lang · theme · activeTab<br/>font:terminal · font:blueprint · font:editorial")]
 
     Content --> I
-    I --> H
-    I --> BP
+    I --> SPA
     I --> N
-    F --> H
-    F --> BP
+    F --> SPA
+    SPA --> TR
+    SPA --> BP
+    SPA --> ED
+    STUB -.-> SPA
     LS -.-> I
     LS -.-> F
 ```
 
-`i18n.js` is design-agnostic: it loads the language, the theme and the JSON, then paints the text. `terminal.js` and `blueprint.js` only render what is specific to their own page.
+`i18n.js` is design-agnostic: it loads the language, the theme and the JSON, then paints the text. `terminal.js`, `blueprint.js` and `editorial.js` only render what is specific to their own panel; the tab switcher is inline in `index.html`.
 
 ---
 
@@ -104,15 +109,15 @@ flowchart LR
 
 ## ✨ Features
 
-- **Two designs, one content layer** — `index.html` renders a terminal session (status bar, boot logs, manifesto, quote); `blueprint.html` renders an engineering sheet (coordinate frame `1–8` × `A–F`, registration marks, scale bar, sticky toolbar, title block). Both read the same `content/*.json`.
+- **Three designs, one content layer** — one tabbed `index.html` renders a terminal session (status bar, boot logs, manifesto, quote), an engineering sheet (coordinate frame `1–8` × `A–F`, registration marks, scale bar, sticky toolbar, title block) and a reading-focused editorial layout (epigraph, stats, stack chips, contact cards). All three read the same `content/*.json`.
 - **TR / EN toggle** — instant, no reload, no router. `data-lang` on `<html>`, strings resolved from `content/*.json`.
 - **Light / dark theme** — `data-theme` on `<html>`, persisted, `color-scheme` kept in sync so form controls and scrollbars follow.
-- **Font picker, remembered per design** — 26 families behind a single button; the choice is stored per design (`font:terminal` / `font:blueprint`), so the terminal can stay on JetBrains Mono while the blueprint uses IBM Plex Sans.
+- **Font picker, remembered per design** — 26 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
 - **Zero build step** — no bundler, no transpiler, no `node_modules`. Content is fetched at runtime; `git push` is the deploy.
 - **Self-hosted fonts only** — 50 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
-- **Responsive 320 → 1280+ px** — verified against common phone widths (iPhone SE/12/14/Pro Max, Galaxy, Pixel); no horizontal overflow, controls wrap onto a second row on narrow screens.
-- **Honest SEO** — only the home page is `index, follow`; `blueprint.html` and `404.html` are `noindex, follow`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
-- **Accessibility basics** — skip link, `aria-pressed` on toggles, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
+- **Responsive 280 px → 4K** — 50 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, a scrollable tab rail with the active tab scrolled into view.
+- **Honest SEO** — only the home page is `index, follow`; the `blueprint.html` / `editorial.html` stubs and `404.html` are `noindex, follow`, with canonicals pointing at `#blueprint` and `#editorial`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
+- **Accessibility basics** — skip link that follows the active panel, `aria-pressed` on toggles, arrow-key tab navigation, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
 
 ---
 
@@ -122,10 +127,10 @@ flowchart LR
 
 | Layer | Choice | Why |
 | :--- | :--- | :--- |
-| Markup | HTML5, 3 pages | No templating: each page is readable on its own |
-| Styling | CSS3 custom properties + 4 stylesheets | `base.css` holds reset, theme mechanism and `@font-face`; each design owns one file |
-| Logic | Vanilla JS, 4 IIFE modules | No framework, no dependencies, `use strict` throughout |
-| Content | JSON fetched at runtime | One source for both languages and both designs |
+| Markup | HTML5, one tabbed SPA + 404 | No templating: three panels in one document, two redirect stubs |
+| Styling | CSS3 custom properties + 5 stylesheets | `base.css` holds reset, theme mechanism and `@font-face`; terminal, blueprint, editorial and 404 own one file each |
+| Logic | Vanilla JS, 5 IIFE modules | No framework, no dependencies, `use strict` throughout |
+| Content | JSON fetched at runtime | One source for both languages and all three designs |
 | Fonts | `woff2`, self-hosted | Zero third-party requests; full license trail in `fonts/LICENSES.md` |
 | Hosting | GitHub Pages + `CNAME` | Free, versioned, deploys on push to `main` |
 | Build | **Nothing** | The repository *is* the artifact |
@@ -138,11 +143,12 @@ flowchart LR
 
 | Page | Design | Default font | Robots | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| [`index.html`](./index.html) | Terminal | JetBrains Mono | `index, follow` | Status bar, boot logs, manifesto, quote, contact channels |
-| [`blueprint.html`](./blueprint.html) | Blueprint | IBM Plex Sans | `noindex, follow` | Coordinate strips, regmarks, scale bar, sticky toolbar, print sheet |
+| [`index.html#terminal`](./index.html#terminal) | Terminal | JetBrains Mono | `index, follow` | Status bar, boot logs, manifesto, quote, contact channels; icon-led controls |
+| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Coordinate strips, regmarks, scale bar, sticky toolbar, print sheet |
+| [`index.html#editorial`](./index.html#editorial) | Editorial | IBM Plex Sans | `index, follow` | Reading layout, epigraph, stats, stack chips, contact cards |
 | [`404.html`](./404.html) | Retro CRT | JetBrains Mono | `noindex, follow` | Always dark, loads only `i18n.js` (no font picker) |
 
-Every page carries `data-design` so styling, storage keys and behaviour stay isolated. Switching between the two designs is a plain link — `Blueprint →` in the terminal header, back to the terminal from the sheet.
+Every panel carries `data-design` on `<html>` so styling, storage keys and behaviour stay isolated. Switching designs uses the tab bar (`>_`, set square, `Aa` icons) and a URL hash; browser back/forward and deep links work. `blueprint.html` and `editorial.html` simply redirect to their hashes.
 
 ---
 
@@ -197,10 +203,10 @@ Every page carries `data-design` so styling, storage keys and behaviour stay iso
 
 ```text
 mahirfatih.github.io/
-├── index.html                 # Design 1 — terminal home page (data-design="terminal", index/follow)
-├── blueprint.html             # Design 2 — blueprint sheet (data-design="blueprint", noindex/follow)
+├── index.html                 # Tabbed SPA — terminal / blueprint / editorial panels, index/follow
+├── blueprint.html             # Redirect stub → /#blueprint (noindex/follow)
+├── editorial.html             # Redirect stub → /#editorial (noindex/follow)
 ├── 404.html                   # Retro CRT error page — always dark, noindex, i18n.js only
-├── editorial.html             # Design 3 — reading-focused editorial page (data-design="editorial", noindex/follow)
 ├── CNAME                      # Custom domain → mahirfatih.com
 ├── .nojekyll                  # GitHub Pages: serve the files as-is, skip Jekyll
 ├── robots.txt                 # Allow all crawlers + pointer to the sitemap
@@ -213,7 +219,7 @@ mahirfatih.github.io/
 │   ├── formula.json           # core-principle block: tags, both expressions, legend, explanation
 │   ├── editorial.json         # editorial copy: eyebrow, section notes, stack, channel labels
 │   ├── contact.json           # 6 direct channels + publications link
-│   └── ui.json                # control/aria labels shared by both designs
+│   └── ui.json                # control/aria labels shared by all three designs
 ├── css/
 │   ├── base.css               # reset · theme mechanism · typography · focus rings · 50 @font-face
 │   ├── terminal.css           # design 1 (+ landscape and print media queries)
@@ -232,6 +238,7 @@ mahirfatih.github.io/
 ├── test/                      # zero-dependency runner + seven scopes (see test/README.md)
 │   ├── run.mjs                # single runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # one wrapper per scope; regression.sh runs everything
+│   ├── RESPONSIVE.md          # 50-viewport matrix and the rules it guards
 │   └── lib/                   # harness, site/dom/server/browser helpers + suites/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
@@ -265,7 +272,7 @@ There is nothing to install, compile or bundle. Requirements: a browser and a st
 
 ### 🧩 Content at runtime
 
-Each page `fetch()`es the JSON it needs from `content/` and paints it through `i18n.js`. Add or edit copy there — the HTML never hardcodes user-visible text beyond fallbacks.
+The SPA `fetch()`es the JSON it needs from `content/` and paints it through `i18n.js`. Add or edit copy there — the HTML never hardcodes user-visible text beyond fallbacks.
 
 The formula block is the case that used to break this rule: its strings were copy-pasted into `terminal.js` and `content/blueprint.json`. They now live once in `content/formula.json`; each design keeps its own markup and reads the text from there.
 
@@ -283,12 +290,12 @@ The formula block is the case that used to break this rule: its strings were cop
 | Boot logs | `content/terminal.json` → `logs[]` | `{NOW}` = month, `{WORK_YEARS}` / `{CODE_YEARS}` derived from `profile.json` start years |
 | Epigraph | `content/terminal.json` → `quote` | TR/EN |
 | Manifesto paragraphs | `content/manifesto.json` → `tr[]` / `en[]` | Limited `<strong>` / `<em>` allowed |
-| Core-principle formula | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | One file for both designs: `terminal.js` builds the markup, `blueprint.html` paints it with `data-i18n="formula.*"` |
-| Blueprint sheet line / scale note | `content/blueprint.json` → `sheetLine`, `heroNote` | Keep the static fallbacks in `blueprint.html` in sync |
-| Blueprint axis end year | automatic — `js/blueprint.js` (`dimension-end-year`) | Never written by hand |
-| Blueprint initial font | `js/fonts.js` + `blueprint.html` early boot | Defaults to Plex Sans via `font:blueprint` |
+| Core-principle formula | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | One file for all three panels: `terminal.js` builds the markup, the blueprint panel paints `data-i18n="formula.*"`, `editorial.js` renders the reading version |
+| Blueprint sheet line / scale note | `content/blueprint.json` → `sheetLine`, `heroNote` | Keep the static fallbacks in the blueprint panel of `index.html` in sync |
+| Blueprint axis end year | automatic — `js/blueprint.js` (`blueprint-dimension-end-year`) | Never written by hand |
+| Blueprint / editorial initial font | `js/fonts.js` + SPA early boot | Defaults to Plex Sans via `font:blueprint` / `font:editorial` |
 | Contact / publications | `content/contact.json` | TR/EN |
-| Control and aria labels | `content/ui.json` | Shared by both designs |
+| Control and aria labels | `content/ui.json` | Shared by all three designs |
 | `sitemap.xml` `lastmod` | `sitemap.xml` | Updated by hand |
 
 <a id="storage-keys"></a>
@@ -303,12 +310,14 @@ All namespaced, all `localStorage`:
 | `theme` | `light` · `dark` | `i18n.js` |
 | `font:terminal` | any of the 26 family ids | `fonts.js` |
 | `font:blueprint` | any of the 26 family ids | `fonts.js` |
+| `font:editorial` | any of the 26 family ids | `fonts.js` |
+| `activeTab` | `terminal` · `blueprint` · `editorial` | inline SPA switcher in `index.html` |
 
-`fonts.js` builds its key from `document.documentElement`'s `data-design` attribute, which is why the two designs remember different fonts. The 404 page shares the terminal's styling but loads no font picker.
+`fonts.js` builds its key from `document.documentElement`'s `data-design` attribute, which is why the three panels remember different fonts. `activeTab` restores the last design on a fresh visit. The 404 page shares the terminal's styling but loads no font picker.
 
 ### 🧱 Responsibility split
 
-`i18n.js` = language, theme, content, painting. `fonts.js` = the family list and `data-font`. `terminal.js` / `blueprint.js` = only what is unique to their page. Nothing cross-imports.
+`i18n.js` = language, theme, content, painting. `fonts.js` = the family list and `data-font`. `terminal.js` / `blueprint.js` / `editorial.js` = only what is unique to their panel. The inline switcher in `index.html` owns the tabs and hashes. Nothing cross-imports.
 
 ---
 
@@ -329,13 +338,14 @@ git push origin main      # → live at https://mahirfatih.com
 
 ### 🏷️ Release history
 
-Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases):
+Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases); unreleased work on `main` is listed here too:
 
 | Tag | Commit | Meaning |
 | :--- | :--- | :--- |
 | [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Before the restructure: single-file terminal design |
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | Two designs, shared JSON content, 26 self-hosted fonts |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Runtime year/month tokens, manifesto revision, Plex Sans default on blueprint |
+| Unreleased (`main`) | `59a9abb` | Tabbed SPA with a third editorial design, icon-led terminal controls and a 50-viewport responsive matrix |
 
 ---
 
@@ -359,7 +369,7 @@ Release history lives in [GitHub Releases](https://github.com/mahirfatih/mahirfa
 | :--- | :--- | :--- |
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
-| Integration | every change | real content through `i18n.js` + both designs; one formula text, two markups |
+| Integration | every change | real content through `i18n.js` + all three panels; one formula text, three markups |
 | E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets and tab reachability |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 

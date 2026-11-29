@@ -8,13 +8,13 @@
 
 | 🎯 Amaç | 🖥️ Tasarımlar | 🌐 Diller | 🧱 Build |
 | :---: | :---: | :---: | :---: |
-| Mahir Fatih'in kişisel sitesi | Terminal · blueprint · retro 404 | TR / EN · açık / koyu | Statik — `git push` yayındır |
+| Mahir Fatih'in kişisel sitesi | Terminal · blueprint · editorial · retro 404 | TR / EN · açık / koyu | Statik — `git push` yayındır |
 
-> **Yeni misin?** [Üç sayfaya bak](#tasarimlar) · [Yerelde çalıştır](#yerel-gelistirme) · [Dokümanlara göz at](#dokumantasyon)
+> **Yeni misin?** [Üç tasarıma bak](#tasarimlar) · [Yerelde çalıştır](#yerel-gelistirme) · [Dokümanlara göz at](#dokumantasyon)
 
 **Mahir Fatih** — *Active Builder, Full-Spectrum Coder & Architect* — kişisel sitesi. Bu depodan GitHub Pages ile yayınlanır: **[mahirfatih.com](https://mahirfatih.com)**.
 
-Tek bir ortak içerik katmanının arkasında iki tam tasarım duruyor: bir **terminal** ana sayfası ve bir **blueprint** sayfası; artı her zaman koyu, retro bir **404**. Saf HTML, CSS ve JavaScript — **build adımı yok, framework yok, üçüncü taraf istek yok**. Her metin JSON'da, her yazı tipi kendi sunucumuzda (self-hosted).
+Üç tasarım **tek bir sekmeli sayfada** ortak bir içerik katmanını paylaşıyor: **terminal**, **blueprint** ve **editorial**; ayrı dosyada her zaman koyu, retro bir **404** daha var. `blueprint.html` ve `editorial.html` sayfa hash'lerine yönlendiren stub'lardır. Saf HTML, CSS ve JavaScript — **build adımı yok, framework yok, üçüncü taraf istek yok**. Her metin JSON'da, her yazı tipi kendi sunucumuzda (self-hosted).
 
 > **İki şeyi bilerek başla:** varlıklar kök-kesin yollarla çağrılır, bu yüzden depo kökten sunulmalı ([yerel geliştirme](#yerel-gelistirme)); `lang`, `theme` ve tasarıma özel font seçimi `localStorage`'da tutulur ([depolama anahtarları](#depolama-anahtarlari)) — hesap, sunucu veya telemetri yok.
 
@@ -60,12 +60,12 @@ Tek bir ortak içerik katmanının arkasında iki tam tasarım duruyor: bir **te
 | :--- | :--- |
 | **Canlı site** | [mahirfatih.com](https://mahirfatih.com) (`CNAME` ile özel alan adı) |
 | **Depo** | `mahirfatih/mahirfatih.github.io` — GitHub Pages kaynağı |
-| **Güncel sürüm** | [v2.0.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) (etiketler: `v1.0.0`, `v2.0.0`) |
-| **Sayfalar** | `index.html` (terminal) · `blueprint.html` (blueprint) · `404.html` (retro, her zaman koyu) |
+| **Güncel sürüm** | [v2.0.1](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) (etiketler: `v1.0.0`, `v2.0.0`, `v2.0.1`) |
+| **Sayfalar** | `index.html` (üç sekmeli tasarım) · `blueprint.html` / `editorial.html` (yönlendirme stub'ları) · `404.html` (retro, her zaman koyu) |
 | **Diller** | Türkçe + İngilizce, `TR / EN` düğmesiyle yerinde geçiş |
 | **Teknoloji** | Statik HTML5 · CSS3 (custom properties) · saf JS · çalışma anında JSON `fetch()` |
 | **Build** | **Yok** — ne itersen GitHub Pages onu yayınlar |
-| **Ağırlık** | Sayfa başına ≈70–75 KB HTML + CSS + JS + JSON (sıkıştırılmamış), fontlar ihtiyaçta yüklenir |
+| **Ağırlık** | SPA için ≈230 KB HTML + CSS + JS + JSON (sıkıştırılmamış), fontlar ihtiyaçta yüklenir |
 
 ```mermaid
 flowchart LR
@@ -81,22 +81,27 @@ flowchart LR
 
     I["i18n.js<br/>dil · tema · yükleme · baskı"]
     F["fonts.js<br/>26 aile · tasarıma özel seçim"]
-    H["index.html<br/>terminal"]
-    BP["blueprint.html<br/>blueprint"]
+    SPA["index.html<br/>sekmeli SPA · üç panel"]
+    TR["#terminal paneli"]
+    BP["#blueprint paneli"]
+    ED["#editorial paneli"]
+    STUB["blueprint.html · editorial.html<br/>yönlendirme stub'ları"]
     N["404.html<br/>retro · her zaman koyu"]
-    LS[("localStorage<br/>lang · theme<br/>font:terminal · font:blueprint")]
+    LS[("localStorage<br/>lang · theme · activeTab<br/>font:terminal · font:blueprint · font:editorial")]
 
     Content --> I
-    I --> H
-    I --> BP
+    I --> SPA
     I --> N
-    F --> H
-    F --> BP
+    F --> SPA
+    SPA --> TR
+    SPA --> BP
+    SPA --> ED
+    STUB -.-> SPA
     LS -.-> I
     LS -.-> F
 ```
 
-`i18n.js` tasarım bilmez: dili, temayı ve JSON'u yükler, metni basar. `terminal.js` ile `blueprint.js` yalnızca kendi sayfalarına özgü olanı çizer.
+`i18n.js` tasarım bilmez: dili, temayı ve JSON'u yükler, metni basar. `terminal.js`, `blueprint.js` ve `editorial.js` yalnızca kendi panellerine özgü olanı çizer; sekme değiştirici `index.html` içindedir.
 
 ---
 
@@ -104,15 +109,15 @@ flowchart LR
 
 ## ✨ Özellikler
 
-- **İki tasarım, tek içerik katmanı** — `index.html` bir oturum çizer (durum çubuğu, açılış logları, manifesto, alıntı); `blueprint.html` bir teknik resim sayfası (koordinat çerçevesi `1–8` × `A–F`, registrasyon işaretleri, ölçek çubuğu, yapışkan araç çubuğu, antet bloğu). İkisi de aynı `content/*.json` dosyalarını okur.
+- **Üç tasarım, tek içerik katmanı** — tek bir sekmeli `index.html` terminal oturumunu (durum çubuğu, açılış logları, manifesto, alıntı), teknik resim sayfasını (koordinat çerçevesi `1–8` × `A–F`, registrasyon işaretleri, ölçek çubuğu, yapışkan araç çubuğu, antet bloğu) ve okuma odaklı editoryal düzeni (epigraf, istatistikler, yığın etiketleri, iletişim kartları) çizer. Üçü de aynı `content/*.json` dosyalarını okur.
 - **TR / EN geçişi** — anında, yeniden yükleme yok, yönlendirici yok. `<html>` üzerinde `data-lang`; metinler `content/*.json` içinden gelir.
 - **Açık / koyu tema** — `<html>` üzerinde `data-theme`, kalıcı; `color-scheme` senkron olduğu için form denetimleri ve kaydırma çubukları da temaya uyar.
-- **Tasarıma göre hatırlanan yazı tipi seçimi** — tek düğmenin ardında 26 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint`), terminal JetBrains Mono'da kalıp blueprint IBM Plex Sans'e geçebilir.
+- **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 26 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
 - **Sıfır build adımı** — paketleyici, transpilatör, `node_modules` yok. İçerik çalışma anında çekilir; deploy = `git push`.
 - **Yalnızca self-hosted font** — 50 `woff2` (1.6 MB kütüphane), Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. Google Fonts yok, CDN yok, izleme yok.
-- **320 → 1280+ px duyarlı** — yaygın telefon genişliklerinde (iPhone SE/12/14/Pro Max, Galaxy, Pixel) doğrulandı: yatay taşma yok, dar ekranda denetimler ikinci satıra sarılır.
-- **Dürüst SEO** — yalnızca ana sayfa `index, follow`; `blueprint.html` ve `404.html` `noindex, follow`. `sitemap.xml` ve `robots.txt` yalnızca kök URL'yi gösterir; `og-image`, açıklama ve `theme-color` meta yerinde.
-- **Erişilebilirlik temelleri** — içeriğe geç bağlantısı, anahtarlarda `aria-pressed`, görünür `:focus-visible` çerçeveleri, `prefers-reduced-motion` desteği, ekran okuyucular için `.sr-only` başlıklar.
+- **280 px → 4K duyarlı** — telefon (dikey/yatay), tablet, masaüstü ve her kırılma noktasının iki yanında 50 çözünürlük doğrulandı: yatay taşma yok, mobilde 24×24 dokunma hedefleri, kaydırmalı sekme çubuğu ve görünür aktif sekme.
+- **Dürüst SEO** — yalnızca ana sayfa `index, follow`; `blueprint.html` / `editorial.html` stub'ları ve `404.html` `noindex, follow`, canonical bağlantıları `#blueprint` ve `#editorial`'i gösterir. `sitemap.xml` ve `robots.txt` yalnızca kök URL'yi gösterir; `og-image`, açıklama ve `theme-color` meta yerinde.
+- **Erişilebilirlik temelleri** — aktif panele uyan içeriğe geç bağlantısı, anahtarlarda `aria-pressed`, ok tuşlarıyla sekme gezinmesi, görünür `:focus-visible` çerçeveleri, `prefers-reduced-motion` desteği, ekran okuyucular için `.sr-only` başlıklar.
 
 ---
 
@@ -122,10 +127,10 @@ flowchart LR
 
 | Katman | Seçim | Neden |
 | :--- | :--- | :--- |
-| İşaret dili | HTML5, 3 sayfa | Şablonlama yok: her sayfa tek başına okunabilir |
-| Stil | CSS3 custom properties + 4 stil dosyası | `base.css` reset, tema mekanizması ve `@font-face` tutar; her tasarım bir dosyaya sahip |
-| Mantık | Saf JS, 4 IIFE modülü | Framework yok, bağımlılık yok, her yerde `use strict` |
-| İçerik | Çalışma anında çekilen JSON | İki dil ve iki tasarım için tek kaynak |
+| İşaret dili | HTML5, sekmeli tek SPA + 404 | Şablonlama yok: üç panel tek dosyada, iki yönlendirme stub'ı |
+| Stil | CSS3 custom properties + 5 stil dosyası | `base.css` reset, tema mekanizması ve `@font-face` tutar; terminal, blueprint, editorial ve 404'ün birer dosyası var |
+| Mantık | Saf JS, 5 IIFE modülü | Framework yok, bağımlılık yok, her yerde `use strict` |
+| İçerik | Çalışma anında çekilen JSON | İki dil ve üç tasarım için tek kaynak |
 | Fontlar | `woff2`, self-hosted | Üçüncü taraf istek yok; tam lisans izi `fonts/LICENSES.md` içinde |
 | Barındırma | GitHub Pages + `CNAME` | Ücretsiz, sürümlü, `main`'e push ile yayına girer |
 | Build | **Hiçbir şey** | Depo kendisi çıktıdır |
@@ -138,11 +143,12 @@ flowchart LR
 
 | Sayfa | Tasarım | Varsayılan font | Robots | Notlar |
 | :--- | :--- | :--- | :--- | :--- |
-| [`index.html`](./index.html) | Terminal | JetBrains Mono | `index, follow` | Durum çubuğu, açılış logları, manifesto, alıntı, iletişim kanalları |
-| [`blueprint.html`](./blueprint.html) | Blueprint | IBM Plex Sans | `noindex, follow` | Koordinat şeritleri, regmark'lar, ölçek çubuğu, yapışkan araç çubuğu, baskı sayfası |
+| [`index.html#terminal`](./index.html#terminal) | Terminal | JetBrains Mono | `index, follow` | Durum çubuğu, açılış logları, manifesto, alıntı, iletişim kanalları; ikonlu denetimler |
+| [`index.html#blueprint`](./index.html#blueprint) | Blueprint | IBM Plex Sans | `index, follow` | Koordinat şeritleri, regmark'lar, ölçek çubuğu, yapışkan araç çubuğu, baskı sayfası |
+| [`index.html#editorial`](./index.html#editorial) | Editorial | IBM Plex Sans | `index, follow` | Okuma düzeni, epigraf, istatistikler, yığın etiketleri, iletişim kartları |
 | [`404.html`](./404.html) | Retro CRT | JetBrains Mono | `noindex, follow` | Her zaman koyu, yalnızca `i18n.js` yükler (font seçici yok) |
 
-Her sayfa `data-design` taşır; böylece stil, depolama anahtarları ve davranış ayrışır. İki tasarım arası geçiş düz bir bağlantıdır — terminal başlığındaki `Blueprint →`, sayfadan geriye terminal bağlantısı.
+Her panel `<html>` üzerinde `data-design` taşır; böylece stil, depolama anahtarları ve davranış ayrışır. Tasarımlar arası geçiş sekme çubuğu (`>_`, gönye, `Aa` ikonları) ve URL hash'i ile olur; tarayıcı geri/ileri ve doğrudan bağlantılar çalışır. `blueprint.html` ve `editorial.html` yalnızca kendi hash'lerine yönlendirir.
 
 ---
 
@@ -197,10 +203,10 @@ Her sayfa `data-design` taşır; böylece stil, depolama anahtarları ve davran�
 
 ```text
 mahirfatih.github.io/
-├── index.html                 # Tasarım 1 — terminal ana sayfa (data-design="terminal", index/follow)
-├── blueprint.html             # Tasarım 2 — blueprint sayfası (data-design="blueprint", noindex/follow)
+├── index.html                 # Sekmeli SPA — terminal / blueprint / editorial panelleri, index/follow
+├── blueprint.html             # Yönlendirme stub'ı → /#blueprint (noindex/follow)
+├── editorial.html             # Yönlendirme stub'ı → /#editorial (noindex/follow)
 ├── 404.html                   # Retro CRT hata sayfası — her zaman koyu, noindex, yalnızca i18n.js
-├── editorial.html             # Tasarım 3 — okuma odaklı editoryal sayfa (data-design="editorial", noindex/follow)
 ├── CNAME                      # Özel alan adı → mahirfatih.com
 ├── .nojekyll                  # GitHub Pages: dosyalar aynen sunulsun, Jekyll işlemesin
 ├── robots.txt                 # Tüm botlara izin + sitemap bağlantısı
@@ -213,7 +219,7 @@ mahirfatih.github.io/
 │   ├── formula.json           # temel ilke bloğu: etiketler, iki ifade, legend, açıklama
 │   ├── editorial.json         # editorial metinleri: eyebrow, bölüm notları, stack, kanal etiketleri
 │   ├── contact.json           # 6 doğrudan kanal + yayınlar bağlantısı
-│   └── ui.json                # iki tasarımın paylaştığı denetim/aria etiketleri
+│   └── ui.json                # üç tasarımın paylaştığı denetim/aria etiketleri
 ├── css/
 │   ├── base.css               # reset · tema mekanizması · tipografi · odak halkaları · 50 @font-face
 │   ├── terminal.css           # tasarım 1 (+ yatay ekran ve baskı media sorguları)
@@ -232,6 +238,7 @@ mahirfatih.github.io/
 ├── test/                      # bağımlılıksız runner + yedi kapsam (bkz. test/README.md)
 │   ├── run.mjs                # tek runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # her kapsam için bir sarmalayıcı; regression.sh hepsini çalıştırır
+│   ├── RESPONSIVE.md          # 50 çözünürlüklü matris ve koruduğu kurallar
 │   └── lib/                   # harness, site/dom/server/browser yardımcıları + suites/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
@@ -265,7 +272,7 @@ Kurulacak, derlenecek, paketlenecek hiçbir şey yok. Gereksinim: bir tarayıcı
 
 ### 🧩 Çalışma anında içerik
 
-Her sayfa ihtiyacı olan JSON'u `content/`'ten çeker ve `i18n.js` üzerinden basar. Metni orada düzenleyin — HTML'de kullanıcının göreceği metin (yedekler dışında) sabit yazılmaz.
+SPA ihtiyacı olan JSON'u `content/`'ten çeker ve `i18n.js` üzerinden basar. Metni orada düzenleyin — HTML'de kullanıcının göreceği metin (yedekler dışında) sabit yazılmaz.
 
 Formül bloğu bu kuralı bozan örnekti: metni `terminal.js` içine ve `content/blueprint.json`'a kopyalanmıştı. Artık tek yerde, `content/formula.json` içinde duruyor; her tasarım kendi markup'ını koruyor, metni oradan okuyor.
 
@@ -283,12 +290,12 @@ Formül bloğu bu kuralı bozan örnekti: metni `terminal.js` içine ve `content
 | Açılış logları | `content/terminal.json` → `logs[]` | `{NOW}` = ay, `{WORK_YEARS}` / `{CODE_YEARS}` = `profile.json` başlangıç yıllarından otomatik |
 | Alıntı | `content/terminal.json` → `quote` | TR/EN |
 | Manifesto paragrafları | `content/manifesto.json` → `tr[]` / `en[]` | Sınırlı `<strong>` / `<em>` kullanılabilir |
-| Temel ilke formülü | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | İki tasarım için tek dosya: `terminal.js` markup'ı kurar, `blueprint.html` `data-i18n="formula.*"` ile basar |
-| Blueprint antet / ölçek notu | `content/blueprint.json` → `sheetLine`, `heroNote` | `blueprint.html` içindeki statik yedekler de aynı olmalı |
-| Blueprint eksen bitiş yılı | otomatik — `js/blueprint.js` (`dimension-end-year`) | Elle yazılmaz |
-| Blueprint ilk fontu | `js/fonts.js` + `blueprint.html` early boot | Varsayılan Plex Sans, `font:blueprint` |
+| Temel ilke formülü | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | Üç panel için tek dosya: `terminal.js` markup'ı kurar, blueprint paneli `data-i18n="formula.*"` ile basar, `editorial.js` okuma sürümünü çizer |
+| Blueprint antet / ölçek notu | `content/blueprint.json` → `sheetLine`, `heroNote` | `index.html` içindeki blueprint panelindeki statik yedekler de aynı olmalı |
+| Blueprint eksen bitiş yılı | otomatik — `js/blueprint.js` (`blueprint-dimension-end-year`) | Elle yazılmaz |
+| Blueprint / editorial ilk fontu | `js/fonts.js` + SPA erken yükleme | Varsayılan Plex Sans, `font:blueprint` / `font:editorial` |
 | İletişim / yayınlar | `content/contact.json` | TR/EN |
-| Denetim ve aria etiketleri | `content/ui.json` | İki tasarımın paylaştığı metinler |
+| Denetim ve aria etiketleri | `content/ui.json` | Üç tasarımın paylaştığı metinler |
 | `sitemap.xml` `lastmod` | `sitemap.xml` | Elle güncellenir |
 
 <a id="depolama-anahtarlari"></a>
@@ -303,12 +310,14 @@ Hepsi isimlendirilmiş, hepsi `localStorage`:
 | `theme` | `light` · `dark` | `i18n.js` |
 | `font:terminal` | 26 aile kimliğinden biri | `fonts.js` |
 | `font:blueprint` | 26 aile kimliğinden biri | `fonts.js` |
+| `font:editorial` | 26 aile kimliğinden biri | `fonts.js` |
+| `activeTab` | `terminal` · `blueprint` · `editorial` | `index.html` içindeki SPA değiştirici |
 
-`fonts.js` anahtarını `<html>`'deki `data-design` özniteliğinden üretir; iki tasarımın bu yüzden farklı fontları hatırlaması budur. 404 sayfası terminalin stilini paylaşır ama font seçicisini yüklemez.
+`fonts.js` anahtarını `<html>`'deki `data-design` özniteliğinden üretir; üç panelin bu yüzden farklı fontları hatırlaması budur. `activeTab` yeni ziyarette son tasarımı geri getirir. 404 sayfası terminalin stilini paylaşır ama font seçicisini yüklemez.
 
 ### 🧱 Sorumluluk ayrımı
 
-`i18n.js` = dil, tema, içerik, baskı. `fonts.js` = aile listesi ve `data-font`. `terminal.js` / `blueprint.js` = yalnızca kendi sayfasına özgü olan. Hiçbiri birbirini içe aktarmaz.
+`i18n.js` = dil, tema, içerik, baskı. `fonts.js` = aile listesi ve `data-font`. `terminal.js` / `blueprint.js` / `editorial.js` = yalnızca kendi paneline özgü olan. Sekmeleri ve hash'leri `index.html` içindeki değiştirici yönetir. Hiçbiri birbirini içe aktarmaz.
 
 ---
 
@@ -329,13 +338,14 @@ git push origin main      # → https://mahirfatih.com'da canlı
 
 ### 🏷️ Sürüm geçmişi
 
-Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases) içinde:
+Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases) içinde; `main` üzerindeki yayınlanmamış işler de burada listelenir:
 
 | Etiket | Commit | Anlamı |
 | :--- | :--- | :--- |
 | [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Yeniden yapılandırma öncesi: tek dosyalık terminal tasarımı |
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | İki tasarım, ortak JSON içerik, 26 self-hosted font |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Çalışma anında yıl/ay token'ları, manifesto revizyonu, blueprint'te Plex Sans varsayılanı |
+| Yayınlanmadı (`main`) | `59a9abb` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
 
 ---
 
@@ -359,7 +369,7 @@ Sürüm geçmişi [GitHub Releases](https://github.com/mahirfatih/mahirfatih.git
 | :--- | :--- | :--- |
 | Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
 | Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
-| Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + iki tasarım; tek formül metni, iki markup |
+| Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + üç panel; tek formül metni, üç markup |
 | E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri ve sekme erişimi |
 | Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
 
