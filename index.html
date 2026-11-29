@@ -1336,6 +1336,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 </style>
 </head>
 <body data-sections="ui,profile,manifesto,contact,terminal,formula,blueprint,editorial">
+<a class="skip-link spa-skip-link" href="#terminal-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 <nav class="spa-tabs" role="tablist" aria-label="Design tabs">
     <span class="tab-rail-label" aria-hidden="true"></span>
     <button type="button" role="tab" data-spa-tab="terminal" aria-selected="true" aria-controls="panel-terminal" id="spa-tab-terminal"><span class="tab-num" aria-hidden="true">01</span><span class="tab-name">terminal</span><span class="tab-caret" aria-hidden="true">▌</span></button>
@@ -1385,7 +1386,9 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                 <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
                 <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a> ·
                 <a href="mailto:irtibat@mahirfatih.com">Email</a> ·
-                <a href="/blueprint.html">Blueprint</a>
+                <a href="/#terminal">Terminal</a> ·
+                <a href="/#blueprint">Blueprint</a> ·
+                <a href="/#editorial">Editorial</a>
             </div>
         </noscript>
 
@@ -2380,6 +2383,8 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
         html.setAttribute('data-tab', name);
         html.setAttribute('data-design', name);
+        var skipLink = document.querySelector('.spa-skip-link');
+        if (skipLink) skipLink.setAttribute('href', '#' + name + '-main');
         var stored = null;
         try { stored = localStorage.getItem('font:' + name); } catch (e) {}
         html.setAttribute('data-font', stored || (name === 'terminal' ? 'jetbrains' : 'plexsans'));

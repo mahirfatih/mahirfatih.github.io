@@ -6,7 +6,7 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return document.getElementById('blueprint-' + id) || document.getElementById(id); }
 
     function render() {
         var year = new Date().getFullYear();

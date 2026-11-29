@@ -2,19 +2,27 @@
    ui — the markup contract, read straight from the HTML.
    No engine needed: headings, names, ids, roles, metadata and the rules the
    scripts depend on. A broken control shows up here in milliseconds.
+
+   The site is a single tabbed page now: each design is a tabpanel with its
+   own prefixed control ids. blueprint.html and editorial.html are redirect
+   stubs, so their contract is deliberately minimal.
    ========================================================================== */
 
-import { PAGES, read, stripTags } from '../site.mjs';
+import { PAGES, VIEWS, read, panel, stripTags } from '../site.mjs';
 
 export const id = 'ui';
 export const title = 'markup contract: headings, names, ids, metadata';
 export const scope = 'automated UI (static)';
 
-const EXPECTED = {
-    'index.html': { design: 'terminal', robots: 'index, follow', ids: ['main', 'system-logs', 'manifesto', 'theme-btn', 'font-btn', 'status-left', 'status-right', 'quote-text'] },
-    'blueprint.html': { design: 'blueprint', robots: 'noindex, follow', ids: ['main', 'theme-btn', 'font-btn', 'dimension-end-year'] },
-    '404.html': { design: 'terminal', robots: 'noindex, follow', ids: ['main', 'req-path'] }
-};
+const INDEX_IDS = [
+    'spa-tab-terminal', 'spa-tab-blueprint', 'spa-tab-editorial',
+    'panel-terminal', 'terminal-main', 'terminal-system-logs', 'terminal-manifesto',
+    'terminal-status-left', 'terminal-status-right', 'terminal-theme-btn', 'terminal-font-btn',
+    'panel-blueprint', 'blueprint-main', 'blueprint-dimension-end-year',
+    'blueprint-theme-btn', 'blueprint-font-btn',
+    'panel-editorial', 'editorial-main', 'editorial-manifesto-body',
+    'editorial-theme-btn', 'editorial-font-btn'
+];
 
 function tags(html, name) {
     const pattern = new RegExp('<' + name + '\\b([^>]*)>([\\s\\S]*?)<\\/' + name + '>', 'gi');
@@ -29,49 +37,68 @@ function attribute(raw, name) {
     return match ? match[1] : null;
 }
 
+function headings(html) {
+    const levels = [];
+    const pattern = /<h([1-6])\b/g;
+    let match;
+    while ((match = pattern.exec(html)) !== null) levels.push(Number(match[1]));
+    return levels;
+}
+
+function outline(t, html, label) {
+    const levels = headings(html);
+    t.equal(levels.filter(function (level) { return level === 1; }).length, 1, label + ' has exactly one h1');
+    t.equal(levels[0], 1, label + ' opens its outline with the h1');
+    let previous = 0;
+    for (const level of levels) {
+        t.ok(level <= previous + 1, label + ' does not skip from h' + previous + ' to h' + level);
+        previous = level;
+    }
+}
+
 export async function run(t, context) {
     const root = context.root;
 
     for (const page of PAGES) {
         const html = read(root, page);
-        const expected = EXPECTED[page];
+        const full = page === 'index.html';
+        const minimal = page === '404.html';
 
         /* ---- document shell ---- */
-        const full = page !== '404.html';
-
         t.matches(html, /^<!DOCTYPE html>/i, page + ' starts with a doctype');
         t.includes(html, '<meta charset="UTF-8">', page + ' declares a charset');
         t.includes(html, 'name="viewport"', page + ' declares a viewport');
+        t.matches(html, new RegExp('<html[^>]*lang="(tr|en)"'), page + ' declares a document language');
+
         if (full) {
             t.includes(html, 'name="description"', page + ' has a description');
             t.includes(html, '<link rel="canonical"', page + ' has a canonical URL');
-        }
-        t.matches(html, new RegExp('<html[^>]*lang="(tr|en)"'), page + ' declares a document language');
-        t.matches(html, /data-theme="(light|dark)"/, page + ' declares a theme before JS runs');
-        t.includes(html, 'data-font="', page + ' declares a font before JS runs');
-        t.includes(html, 'data-design="' + expected.design + '"', page + ' declares its design');
-        t.includes(html, 'name="robots" content="' + expected.robots + '"', page + ' declares its robots policy');
-
-        /* ---- open graph (the 404 is deliberately minimal) ---- */
-        if (full) {
+            t.matches(html, /data-theme="(light|dark)"/, page + ' declares a theme before JS runs');
+            t.includes(html, 'data-font="', page + ' declares a font before JS runs');
+            t.includes(html, 'data-design="terminal"', page + ' declares its design');
+            t.includes(html, 'name="robots" content="index, follow"', page + ' declares its robots policy');
             for (const property of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image']) {
                 t.includes(html, 'property="' + property + '"', page + ' carries ' + property);
             }
             t.includes(html, 'name="twitter:card"', page + ' carries a twitter card');
+        } else if (minimal) {
+            t.matches(html, /data-theme="(light|dark)"/, page + ' declares a theme before JS runs');
+            t.includes(html, 'name="robots" content="noindex, follow"', page + ' declares its robots policy');
+        } else {
+            /* redirect stubs: canonical hash + noindex are their whole contract */
+            t.includes(html, '<link rel="canonical"', page + ' has a canonical URL');
+            t.includes(html, 'name="robots" content="noindex, follow"', page + ' stays out of the index');
+            t.matches(html, /http-equiv="refresh"|location\.replace/, page + ' redirects to the SPA');
+            t.includes(html, 'href="/#' + page.replace('.html', '') + '"', page + ' links to its SPA hash');
         }
 
-        /* ---- one h1, no skipped levels ---- */
-        const headings = [];
-        const headingPattern = /<h([1-6])\b/g;
-        let heading;
-        while ((heading = headingPattern.exec(html)) !== null) headings.push(Number(heading[1]));
-
-        t.equal(headings.filter(function (level) { return level === 1; }).length, 1, page + ' has exactly one h1');
-        t.equal(headings[0], 1, page + ' opens its outline with the h1');
-        let previous = 0;
-        for (const level of headings) {
-            t.ok(level <= previous + 1, page + ' does not skip from h' + previous + ' to h' + level);
-            previous = level;
+        /* ---- one outline per visible view ---- */
+        if (full) {
+            for (const view of VIEWS) outline(t, panel(html, view), page + ' ' + view + ' panel');
+        } else if (!minimal) {
+            t.equal(headings(html).length, 0, page + ' is a redirect with no content outline');
+        } else {
+            outline(t, html, page);
         }
 
         /* ---- controls have names ---- */
@@ -102,17 +129,29 @@ export async function run(t, context) {
         while ((idMatch = idPattern.exec(html)) !== null) ids.push(idMatch[1]);
         t.equal(new Set(ids).size, ids.length, page + ' has no duplicate id');
 
-        for (const id of expected.ids) {
+        for (const id of (full ? INDEX_IDS : (minimal ? ['main', 'req-path'] : []))) {
             t.ok(ids.indexOf(id) !== -1, page + ' has #' + id + ' (the scripts write into it)');
         }
 
-        /* ---- the skip link comes first and points at main ---- */
+        /* ---- skip links come before each view and target its own main ---- */
         if (full) {
-            const bodyStart = html.indexOf('<body');
+            const globalSkip = html.indexOf('class="skip-link spa-skip-link"');
+            const tabBar = html.indexOf('<nav class="spa-tabs"');
+            t.ok(globalSkip !== -1 && globalSkip < tabBar, page + ' has a skip link before the tab bar');
+            t.includes(html, 'href="#terminal-main"', page + ' skip link starts at the terminal content');
+            for (const view of VIEWS) {
+                const body = panel(html, view);
+                const skipAt = body.indexOf('class="skip-link"');
+                const mainAt = body.indexOf('id="' + view + '-main"');
+                t.ok(skipAt !== -1, page + ' ' + view + ' has a skip link');
+                t.ok(skipAt > -1 && skipAt < mainAt, page + ' ' + view + ' puts the skip link before its content');
+                t.includes(body, 'href="#' + view + '-main"', page + ' ' + view + ' skip link targets its main');
+            }
+        } else if (minimal) {
             const skipAt = html.indexOf('class="skip-link"');
             const mainAt = html.indexOf('id="main"');
-            t.ok(skipAt > bodyStart, page + ' has a skip link');
-            t.ok(skipAt < mainAt, page + ' puts the skip link before the content');
+            t.ok(skipAt > html.indexOf('<body'), page + ' has a skip link');
+            t.ok(skipAt > -1 && skipAt < mainAt, page + ' puts the skip link before the content');
             t.includes(html, 'href="#main"', page + ' skip link targets #main');
         }
 
@@ -136,12 +175,14 @@ export async function run(t, context) {
         t.excludes(html, 'data-i18n-html=""', page + ' has no empty data-i18n-html');
         t.excludes(html, 'data-i18n-aria=""', page + ' has no empty data-i18n-aria');
 
-        /* ---- language toggles ---- */
-        if (page !== '404.html') {
-            t.includes(html, 'data-lang-btn="tr"', page + ' has a TR button');
-            t.includes(html, 'data-lang-btn="en"', page + ' has an EN button');
-            t.includes(html, 'id="theme-btn"', page + ' has a theme button');
-            t.includes(html, 'id="font-btn"', page + ' has a font button');
+        /* ---- one language, theme and font control per design ---- */
+        if (full) {
+            t.equal((html.match(/data-lang-btn="tr"/g) || []).length, VIEWS.length, page + ' has a TR button per design');
+            t.equal((html.match(/data-lang-btn="en"/g) || []).length, VIEWS.length, page + ' has an EN button per design');
+            t.equal((html.match(/id="[a-z]+-theme-btn"/g) || []).length, VIEWS.length, page + ' has a theme button per design');
+            t.equal((html.match(/id="[a-z]+-font-btn"/g) || []).length, VIEWS.length, page + ' has a font button per design');
+            t.equal((html.match(/role="tablist"/g) || []).length, 1, page + ' has one tablist');
+            t.equal((html.match(/data-spa-tab="/g) || []).length, VIEWS.length, page + ' has one control per design');
         }
     }
 
@@ -155,9 +196,16 @@ export async function run(t, context) {
         t.excludes(html, 'id="font-btn"', '404.html has no font picker');
     }
 
-    /* ---- the two designs link to each other ---- */
+    /* ---- every design is reachable, and the old pages redirect to it ---- */
     {
-        t.includes(read(root, 'index.html'), 'href="/blueprint.html"', 'index.html links to the blueprint');
-        t.matches(read(root, 'blueprint.html'), /href="\/"/, 'blueprint.html links back to the terminal');
+        const index = read(root, 'index.html');
+        for (const view of VIEWS) {
+            t.includes(index, 'href="/#' + view + '"', 'index.html links to the ' + view + ' design');
+        }
+        for (const view of ['blueprint', 'editorial']) {
+            const stub = read(root, view + '.html');
+            t.includes(stub, 'href="/#' + view + '"', view + '.html links to its SPA hash');
+            t.includes(stub, 'href="/#terminal"', view + '.html links back to the terminal');
+        }
     }
 }

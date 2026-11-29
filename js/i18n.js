@@ -8,6 +8,22 @@
 
     var html = document.documentElement;
 
+    /* The SPA keeps one control per design, each with a design-prefixed id.
+       Falling back to the bare id keeps the standalone pages working. */
+    function bySuffix(suffix, bare) {
+        var buttons = document.querySelectorAll('button');
+        for (var i = 0; i < buttons.length; i++) {
+            var id = buttons[i].getAttribute('id') || '';
+            if (id.slice(-suffix.length) === suffix) return buttons[i];
+        }
+        return document.getElementById(bare);
+    }
+    function themeButton() { return bySuffix('-theme-btn', 'theme-btn'); }
+    function mainContainer() {
+        var mains = document.querySelectorAll('main');
+        return mains.length ? mains[0] : document.getElementById('main');
+    }
+
     var store = {
         get: function (key) {
             try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -32,7 +48,7 @@
 
     function applyTheme(value) {
         html.setAttribute('data-theme', value);
-        var button = document.getElementById('theme-btn');
+        var button = themeButton();
         if (button) button.setAttribute('aria-pressed', String(value === 'dark'));
     }
 
@@ -148,14 +164,14 @@
             })(langButtons[i]);
         }
 
-        var themeButton = document.getElementById('theme-btn');
-        if (themeButton) themeButton.addEventListener('click', toggleTheme);
+        var control = themeButton();
+        if (control) control.addEventListener('click', toggleTheme);
     }
 
     /* ---------------- failure notice ---------------- */
     function showFailure(err) {
         failure = err;
-        var main = document.getElementById('main');
+        var main = mainContainer();
         if (!main) return;
         var note = document.createElement('div');
         note.className = 'content-error';

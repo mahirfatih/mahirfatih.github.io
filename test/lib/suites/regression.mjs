@@ -53,9 +53,7 @@ export async function run(t, context) {
         }
 
         /* both designs must still reference the shared keys */
-        for (const page of ['index.html', 'blueprint.html']) {
-            t.includes(read(root, page), 'formula', page + ' reads the shared formula');
-        }
+        t.includes(read(root, 'index.html'), 'formula', 'the SPA reads the shared formula in every panel');
         t.includes(terminalSource, 'Site.data.formula', 'terminal.js reads content/formula.json');
     }
 
@@ -140,8 +138,7 @@ export async function run(t, context) {
     /* ================= content keys nobody renders ================= */
     {
         const formula = readJson(root, 'content/formula.json');
-        const markup = ['index.html', 'blueprint.html']
-            .map(function (page) { return read(root, page); }).join('\n');
+        const markup = read(root, 'index.html');
         const script = jsFiles(root).map(function (file) { return read(root, 'js/' + file); }).join('\n');
         const both = markup + script;
 

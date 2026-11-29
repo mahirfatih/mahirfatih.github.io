@@ -7,10 +7,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const PAGES = ['index.html', 'blueprint.html', '404.html'];
+export const PAGES = ['index.html', 'blueprint.html', 'editorial.html', '404.html'];
 
-/* Pages that carry content and therefore a data-sections list. */
-export const CONTENT_PAGES = ['index.html', 'blueprint.html'];
+/* The three designs now live as panels in one SPA; the old standalone pages
+   are redirect stubs. Only index.html declares a data-sections list. */
+export const CONTENT_PAGES = ['index.html'];
+export const VIEWS = ['terminal', 'blueprint', 'editorial'];
 
 export function read(root, relative) {
     return readFileSync(join(root, relative), 'utf8');
@@ -80,6 +82,16 @@ export function dataSections(html) {
     const match = html.match(/data-sections="([^"]*)"/);
     if (!match) return null;
     return match[1].split(',').map(function (name) { return name.trim(); }).filter(Boolean);
+}
+
+/* One design panel out of the SPA markup, so per-design checks stay precise. */
+export function panel(html, view) {
+    var marker = 'id="panel-' + view + '"';
+    var start = html.indexOf(marker);
+    if (start === -1) return '';
+    var next = html.indexOf('<div role="tabpanel"', start + marker.length);
+    if (next === -1) next = html.indexOf('<script', start);
+    return html.slice(start, next === -1 ? html.length : next);
 }
 
 /* Strict, no-fallback resolution: the string must exist in the asked language.

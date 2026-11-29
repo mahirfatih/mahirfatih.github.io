@@ -7,7 +7,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
-import { PAGES, CONTENT_PAGES, read, readJson, contentFiles, cssFiles, jsFiles, localAssets, cssAssets, dataSections } from '../site.mjs';
+import { PAGES, CONTENT_PAGES, panel, read, readJson, contentFiles, cssFiles, jsFiles, localAssets, cssAssets, dataSections } from '../site.mjs';
 import { startServer } from '../server.mjs';
 
 export const id = 'smoke';
@@ -50,31 +50,34 @@ export async function run(t, context) {
         }
     }
 
-    /* ---- the formula block reaches both designs ---- */
+    /* ---- the formula block reaches every design ---- */
+    const indexHtml = read(root, 'index.html');
     for (const page of CONTENT_PAGES) {
         t.ok((dataSections(read(root, page)) || []).indexOf('formula') !== -1,
             page + ' loads the formula section');
     }
-    t.includes(read(root, 'blueprint.html'), 'formula-block', 'blueprint.html carries the formula block');
-    t.includes(read(root, 'blueprint.html'), 'data-i18n="formula.simple"',
-        'blueprint.html reads formula.simple from content');
+    const blueprintPanel = panel(indexHtml, 'blueprint');
+    t.includes(blueprintPanel, 'formula-block', 'blueprint panel carries the formula block');
+    t.includes(blueprintPanel, 'data-i18n="formula.simple"',
+        'blueprint panel reads formula.simple from content');
+    t.includes(read(root, 'js/editorial.js'), 'Site.data.formula',
+        'editorial.js reads the shared formula from content');
     t.includes(read(root, 'js/terminal.js'), 'formula-block', 'terminal.js builds the formula block');
     t.includes(read(root, 'js/terminal.js'), 'Site.data.formula', 'terminal.js reads content/formula.json');
 
-    /* ---- the containers the scripts write into ---- */
-    for (const page of CONTENT_PAGES) {
-        const html = read(root, page);
-        t.includes(html, 'id="main"', page + ' has #main');
+    /* ---- the containers the scripts write into (one per design panel) ---- */
+    for (const view of ['terminal', 'blueprint', 'editorial']) {
+        t.includes(panel(indexHtml, view), 'id="' + view + '-main"', view + ' panel has its main container');
     }
-    t.includes(read(root, 'index.html'), 'id="manifesto"', 'index.html has #manifesto');
-    t.includes(read(root, 'index.html'), 'id="system-logs"', 'index.html has #system-logs');
-    t.includes(read(root, 'blueprint.html'), 'id="dimension-end-year"', 'blueprint.html has #dimension-end-year');
+    t.includes(indexHtml, 'id="terminal-manifesto"', 'index.html has #terminal-manifesto');
+    t.includes(indexHtml, 'id="terminal-system-logs"', 'index.html has #terminal-system-logs');
+    t.includes(indexHtml, 'id="blueprint-dimension-end-year"', 'index.html has #blueprint-dimension-end-year');
 
     /* ---- real HTTP: the host resolves root-absolute paths ---- */
     const server = await startServer(root);
     try {
         const paths = [
-            '/', '/index.html', '/blueprint.html', '/404.html',
+            '/', '/index.html', '/blueprint.html', '/editorial.html', '/404.html',
             '/content/formula.json', '/content/terminal.json',
             '/robots.txt', '/sitemap.xml', '/css/base.css', '/js/i18n.js'
         ];

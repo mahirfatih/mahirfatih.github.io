@@ -8,6 +8,15 @@
 
     var html = document.documentElement;
 
+    function fontButton() {
+        var buttons = document.querySelectorAll('button');
+        for (var i = 0; i < buttons.length; i++) {
+            var id = buttons[i].getAttribute('id') || '';
+            if (id.slice(-9) === '-font-btn') return buttons[i];
+        }
+        return document.getElementById('font-btn');
+    }
+
     var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
     // id, LABEL and the CSS stack must stay in sync with css/base.css
@@ -99,7 +108,7 @@
     var activeId = 'jetbrains';
 
     function updateButton() {
-        var button = document.getElementById('font-btn');
+        var button = fontButton();
         if (!button) return;
         var font = BY_ID[activeId] || FONTS[0];
         button.textContent = '[ ' + font.label + ' ]';
@@ -120,7 +129,7 @@
     function cycleFont() { applyFont(nextFontId(activeId), true); }
 
     function bind() {
-        var button = document.getElementById('font-btn');
+        var button = fontButton();
         if (button) {
             button.addEventListener('click', cycleFont);
             // the next face downloads only when the visitor shows intent,

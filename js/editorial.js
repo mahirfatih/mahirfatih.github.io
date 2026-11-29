@@ -26,7 +26,7 @@
         return root ? (root[lang] || root.tr || root.en || null) : null;
     }
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return document.getElementById('editorial-' + id) || document.getElementById(id); }
 
     function formulaHtml(t) {
         if (!t || !t.simple) return '';

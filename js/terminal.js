@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return document.getElementById('terminal-' + id) || document.getElementById(id); }
 
     /* ---------------- render cache ----------------
        Built once per language and month; a language switch or a month rollover
