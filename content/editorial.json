@@ -33,7 +33,7 @@
     "footer": "hâlâ inşa ediyorum",
     "footerFonts": "fontlar & lisanslar",
     "designLabel": "Tasarım",
-    "statsBuilding": "hâlâ inşa ediyorum"
+    "statsContinues": "devam ediyor"
   },
   "en": {
     "eyebrow": "in the field since 1995 · writing code since 1998",
@@ -69,6 +69,6 @@
     "footer": "still building",
     "footerFonts": "fonts & licenses",
     "designLabel": "Design",
-    "statsBuilding": "still building"
+    "statsContinues": "continues"
   }
 }

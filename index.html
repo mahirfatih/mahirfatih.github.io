@@ -1139,8 +1139,8 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* the monospace face renders ∞ at a small optical size — give it a serif mate */
-#editorial-stat-building { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
+/* the midline ellipsis is the math mark for "and so on" — let it sit high beside the numbers */
+#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1; vertical-align: -2px; }
 </style>
     <script type="application/ld+json">
 {
@@ -1590,7 +1590,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             <ul class="stats">
                 <li><span class="num" id="editorial-stat-work">…</span><span class="lbl" data-i18n="editorial.statsWork">yıllık saha</span></li>
                 <li><span class="num" id="editorial-stat-code">…</span><span class="lbl" data-i18n="editorial.statsCode">ilk satır kod</span></li>
-                <li><span class="num" id="editorial-stat-building">∞</span><span class="lbl" data-i18n="editorial.statsBuilding">hâlâ inşa ediyorum</span></li>
+                <li><span class="num" id="editorial-stat-continues">⋯</span><span class="lbl" data-i18n="editorial.statsContinues">devam ediyor</span></li>
             </ul>
         </section>
 

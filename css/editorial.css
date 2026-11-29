@@ -240,5 +240,5 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* the monospace face renders ∞ at a small optical size — give it a serif mate */
-#editorial-stat-building { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
+/* the midline ellipsis is the math mark for "and so on" — let it sit high beside the numbers */
+#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1; vertical-align: -2px; }
