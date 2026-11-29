@@ -29,7 +29,8 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | [`regression.sh`](./regression.sh) | The whole suite with `--strict` — release-style pass. |
 | [`lib/`](./lib/) | `harness` (assertions), `site` (file shape), `dom` (browser stub + vm), `server`, `browser` (Playwright resolver). |
 | [`lib/suites/`](./lib/suites/) | One module per scope; each exports `id`, `title`, `scope`, `run(t, context)`. |
-| [`RESPONSIVE.md`](./RESPONSIVE.md) | The device/breakpoint viewport matrix, what is asserted at each size and the deliberate exceptions. |
+| [`baselines/`](./baselines/) | Six committed viewport screenshots (three designs × 320/390px) for the visual regression diff. |
+| [`RESPONSIVE.md`](./RESPONSIVE.md) | The device/breakpoint viewport matrix, what is asserted at each size, the visual baselines and the deliberate exceptions. |
 
 ## Scopes
 
@@ -40,7 +41,7 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | `unit` | every change | Token substitution, HTML escaping, formula placement, cache behaviour, 26-font cycling, per-design storage, theme toggles, failure notices — against the shipped source with made-up input. |
 | `ui` | every change | One `h1`, no skipped headings, named buttons and links, unique ids, the ids the scripts write into, metadata, no inline handlers, no third-party scripts. |
 | `integration` | every change | Real JSON loaded through the real `i18n.js`; `terminal.js`, `blueprint.js` and `editorial.js` render their panels; language/theme/font switches repaint and persist; **all three designs show the same formula text from `content/formula.json`**. |
-| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **50 viewports × 4 views** without overflow, plus mobile touch targets and an equal-width tab rail that never scrolls sideways. |
+| `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **50 viewports × 4 views** without overflow, mobile touch targets, an equal-width tab rail that scrolls with the page instead of sticking over the design headers, a per-element clipping audit, and a visual diff against six committed screenshots (limit 2%). |
 | `regression` | before release | The formula is not duplicated back into `blueprint.json` or `terminal.js`, documentation numbers are true, sitemap/robots/CNAME agree, unused content keys are reported, no debug leftovers. |
 
 ## Run
@@ -71,3 +72,4 @@ Exit code is `1` when any check fails, or when `--strict` is set and a scope was
 2. Use the real source through `dom.mjs` or `server.mjs`. Avoid reimplementing site logic inside a test.
 3. If a check documents a current limitation, use `t.warn(...)` or name the limitation in the assertion message — a known gap must not be silently "fixed" in the test.
 4. Run `test/regression.sh` before committing; keep this file and both root READMEs in sync when scopes change.
+5. Do not hand-edit `test/baselines/`. After an intentional visual change, regenerate with `UPDATE_BASELINES=1 node test/run.mjs --only e2e` and review the new PNGs in the diff.

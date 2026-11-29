@@ -16,15 +16,30 @@ That is **50 viewports × 4 views = 200 geometry checks**, plus the mobile inter
 
 ## What is asserted
 
-1. **Geometry, at every viewport:** `document.documentElement.scrollWidth - window.innerWidth <= 1` and the active panel is taller than 60px. No horizontal page overflow, no empty view. The active panel's own `scrollWidth` equals its `clientWidth` and the terminal container stays inside the viewport, so content is never clipped.
+1. **Geometry, at every viewport:** `document.documentElement.scrollWidth - window.innerWidth <= 1` and the active panel is taller than 60px. No horizontal page overflow, no empty view. At 320px and 390px every element inside the active panel is audited too: nothing hides overflow (`scrollWidth` above `clientWidth` while `overflow-x` is `visible`/`hidden`) and nothing ends past the panel's right edge, so content is not clipped even when the page itself does not scroll.
 2. **Touch targets, at 320px and 390px:** every visible standalone button or link is at least 24×24 CSS px (WCAG 2.2 SC 2.5.8). This caught editorial's `.ed-brand` (23.8px), its footer licence link (14px) and the 404 command links (22px); all three now have `min-height: 24px`; the 404 command links also have `min-width: 24px` so the short `[X]` label is tappable.
 3. **Tab rail, at 320px and 390px:** the three tabs share the width equally (`grid` with `repeat(3, minmax(0, 1fr))`), the rail never scrolls sideways (`overflow-x` stays `visible`, `scrollWidth` equals `clientWidth`), every tab sits fully inside the rail, and the three widths differ by at most 2px. Labels stack under their icons instead of being clipped; the active tab is always fully visible.
+4. **Tab rail stays in the page:** `position: static` at 320px and 390px. After scrolling 1200px the rail has left the viewport and never covers the top edge. Each design's own sticky header (blueprint `.bar`, editorial `.ed-topbar`) is the element at the top edge, at `top: 0`, with nothing layered over it.
 
 ### Deliberate exceptions
 
 - Links **inside a sentence** (for example the profile links in the manifesto) are exempt from SC 2.5.8 and are not measured as standalone targets.
 - The visually hidden `.skip-link` is measured when focused; its resting 1px box is not a target.
 - `.sr-only` headings have a 1px box and a large `scrollWidth` by design; they are not visible content.
+
+## Visual baselines
+
+`test/baselines/` holds six viewport screenshots — each design at 320×844 and 390×844. The browser scope re-captures them, decodes both PNGs in a blank page and compares them pixel by pixel. A shot fails when its size differs or when more than **2%** of pixels change by more than 16/255 on any channel. This catches clipping, overlap and unexpected restyling that geometry checks cannot see.
+
+Two things keep the pixels repeatable: the page clock is frozen at 2026-06-15 10:30 (the terminal header prints the time and the log tokens come from the month) and the run emulates `prefers-reduced-motion: reduce` (no reveal or caret animation).
+
+Regenerate after an intentional visual change, then commit the PNGs:
+
+```bash
+UPDATE_BASELINES=1 node test/run.mjs --only e2e
+```
+
+The baselines are rendered by the Chrome on this machine. A different OS or a font-stack change can push the ratio up; regenerate rather than loosening the limit.
 
 ## Run it
 

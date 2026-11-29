@@ -243,7 +243,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-105 tracked files: ~4 590 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+111 tracked files: ~4 592 lines of HTML/CSS/JS, 264 lines of content JSON, 50 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -370,7 +370,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 | Smoke / Sanity | every change | files, JSON, JS syntax, HTTP; TR/EN shape and every `data-i18n` key |
 | Unit / UI | every change | render functions and toggles on synthetic input; markup, names, ids, metadata |
 | Integration | every change | real content through `i18n.js` + all three panels; one formula text, three markups |
-| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets and an equal-width, non-scrolling tab rail |
+| E2E | before release | real Chrome journeys, console/network clean, 50 viewports × 4 views, mobile touch targets, an equal-width tab rail that scrolls with the page instead of sticking over the design headers, a per-element clipping audit and six committed visual baselines |
 | Regression | before release | no reintroduced duplication, true doc numbers, public surface |
 
 Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/README.md)** for the full contract.

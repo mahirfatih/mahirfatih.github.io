@@ -243,7 +243,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-105 izlenen dosya: ≈4 590 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+111 izlenen dosya: ≈4 592 satır HTML/CSS/JS, 264 satır içerik JSON'u, 50 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -370,7 +370,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | Smoke / Sanity | her değişiklik | dosyalar, JSON, JS sözdizimi, HTTP; TR/EN şekli ve her `data-i18n` anahtarı |
 | Unit / UI | her değişiklik | sentetik girdiyle render fonksiyonları ve anahtarlar; markup, adlar, id'ler, meta |
 | Integration | her değişiklik | gerçek içerik `i18n.js` üzerinden + üç panel; tek formül metni, üç markup |
-| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri ve yana kaymayan, eşit genişlikli sekme çubuğu |
+| E2E | yayın öncesi | gerçek Chrome yolculukları, temiz konsol/ağ, 50 çözünürlük × 4 görünüm, mobil dokunma hedefleri, tasarım başlıklarını örtmeyen (sayfayla kayan) eşit genişlikli sekme çubuğu, öğe bazlı kırpılma denetimi ve altı görsel referans |
 | Regression | yayın öncesi | tekrar kopyalanan metin yok, doğru döküman sayıları, herkese açık yüzeyler |
 
 Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/README.md](./test/README.md)**.

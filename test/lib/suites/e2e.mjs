@@ -8,6 +8,8 @@
    and address views by hash instead of navigating to separate documents.
    ========================================================================== */
 
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { launch, fontIds } from '../browser.mjs';
 import { startServer } from '../server.mjs';
 import { readJson } from '../site.mjs';
@@ -415,6 +417,174 @@ export async function run(t, context) {
                 }
             }
             await page.close();
+        }
+
+        /* ===== the rail is part of the page, not pinned over the designs ===== */
+        /* Each design already ships its own sticky header; a second sticky layer
+           at top:0 hid that header and clipped the line under it (v2.1.0 bug). */
+        const STICKY_HEADER = { blueprint: '.bar', editorial: '.ed-topbar' };
+        for (const view of VIEWS) {
+            if (view.id === '404') continue;
+            const page = await browser.newPage();
+            /* The blueprint panel reveal animates clip-path; layout is what this
+               block measures, so run it in the reduced-motion state. */
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            for (const width of [320, 390]) {
+                await page.setViewportSize({ width: width, height: 844 });
+                await page.goto(server.base + '/' + view.url, { waitUntil: 'load' });
+                await waitForManifesto(page, view.id);
+                const at = view.id + ' at ' + width + 'px';
+
+                t.equal(await page.evaluate(function () {
+                    return getComputedStyle(document.querySelector('.spa-tabs')).position;
+                }), 'static', at + ': the tab rail scrolls with the page, it does not stick over the design');
+
+                await page.evaluate(function () {
+                    document.documentElement.style.scrollBehavior = 'auto';
+                    window.scrollTo(0, 1200);
+                });
+                await page.waitForFunction(function () { return Math.abs(window.scrollY - 1200) <= 1; });
+
+                const top = await page.evaluate(function (input) {
+                    const rail = document.querySelector('.spa-tabs');
+                    const panel = document.getElementById('panel-' + input.id);
+                    const header = input.header ? panel.querySelector(input.header) : null;
+                    const hit = document.elementFromPoint(window.innerWidth / 2, 24);
+                    return {
+                        railBottom: Math.round(rail.getBoundingClientRect().bottom),
+                        inRail: hit ? rail.contains(hit) : false,
+                        headerTop: header ? Math.round(header.getBoundingClientRect().top) : null,
+                        inHeader: hit && header ? header.contains(hit) : false,
+                        inPanel: hit ? panel.contains(hit) : false
+                    };
+                }, { id: view.id, header: STICKY_HEADER[view.id] || null });
+
+                t.ok(top.railBottom <= 0,
+                    at + ': the rail has scrolled out of the way (bottom ' + top.railBottom + 'px)');
+                t.ok(!top.inRail, at + ': the rail never covers the top edge of the content');
+                t.ok(top.inPanel, at + ': the active design owns the top edge');
+                if (STICKY_HEADER[view.id]) {
+                    t.equal(top.headerTop, 0, at + ': the design header sticks at the top');
+                    t.ok(top.inHeader, at + ': the design header is not covered by another layer');
+                }
+            }
+            await page.close();
+        }
+
+        /* ===== nothing is clipped inside a design ===== */
+        for (const view of VIEWS) {
+            if (view.id === '404') continue;
+            const page = await browser.newPage();
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            for (const width of [320, 390]) {
+                await page.setViewportSize({ width: width, height: 844 });
+                await page.goto(server.base + '/' + view.url, { waitUntil: 'load' });
+                await waitForManifesto(page, view.id);
+
+                const clipped = await page.evaluate(function (id) {
+                    const panel = document.getElementById('panel-' + id);
+                    const edge = panel.getBoundingClientRect().right;
+                    const found = [];
+                    const nodes = panel.querySelectorAll('*');
+                    for (let i = 0; i < nodes.length; i++) {
+                        const el = nodes[i];
+                        const style = getComputedStyle(el);
+                        if (style.display === 'none' || style.position === 'fixed') continue;
+                        if (el.classList.contains('sr-only') || el.classList.contains('skip-link')) continue;
+                        const box = el.getBoundingClientRect();
+                        if (box.width === 0) continue;
+                        const scrolls = style.overflowX === 'auto' || style.overflowX === 'scroll';
+                        if (!scrolls && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1) {
+                            found.push((el.getAttribute('class') || el.tagName) + ' hides ' +
+                                (el.scrollWidth - el.clientWidth) + 'px');
+                        } else if (box.right > edge + 1) {
+                            found.push((el.getAttribute('class') || el.tagName) + ' ends ' +
+                                Math.round(box.right - edge) + 'px past the panel');
+                        }
+                    }
+                    return found.slice(0, 5);
+                }, view.id);
+                t.deepEqual(clipped, [],
+                    view.id + ' at ' + width + 'px: no element is clipped or pushed past the panel');
+            }
+            await page.close();
+        }
+
+        /* ===== visual: the first screen matches a committed baseline ===== */
+        /* A frozen clock and reduced motion make the pixels repeatable. The
+           screenshot is compared on a blank page so the site's CSP cannot
+           interfere with decoding the two PNGs. */
+        {
+            const baselineDir = join(context.root, 'test', 'baselines');
+            const update = process.env.UPDATE_BASELINES === '1';
+            if (update && !existsSync(baselineDir)) mkdirSync(baselineDir, { recursive: true });
+            let comparePage = null;
+
+            for (const view of VIEWS) {
+                if (view.id === '404') continue;
+                for (const width of [320, 390]) {
+                    const page = await browser.newPage();
+                    await page.setViewportSize({ width: width, height: 844 });
+                    await page.emulateMedia({ reducedMotion: 'reduce' });
+                    await page.clock.install({ time: new Date('2026-06-15T10:30:00+03:00') });
+                    await page.goto(server.base + '/' + view.url, { waitUntil: 'load' });
+                    await waitForManifesto(page, view.id);
+                    await page.evaluate(function () { return document.fonts.ready; });
+                    await page.waitForTimeout(250);
+
+                    const shot = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+                    const name = view.id + '-' + width + '.png';
+                    const file = join(baselineDir, name);
+
+                    if (update) writeFileSync(file, shot);
+                    if (!existsSync(file)) {
+                        t.fail('visual: ' + name + ' has no baseline (UPDATE_BASELINES=1 node test/run.mjs --only e2e)');
+                    } else if (!update) {
+                        if (comparePage === null) comparePage = await browser.newPage();
+                        const diff = await comparePage.evaluate(function (input) {
+                            function load(src) {
+                                return new Promise(function (resolve, reject) {
+                                    const image = new Image();
+                                    image.onload = function () { resolve(image); };
+                                    image.onerror = function () { reject(new Error('decode failed')); };
+                                    image.src = src;
+                                });
+                            }
+                            return Promise.all([load(input.a), load(input.b)]).then(function (images) {
+                                const a = images[0], b = images[1];
+                                const w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
+                                const canvas = document.createElement('canvas');
+                                canvas.width = w; canvas.height = h;
+                                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                                ctx.drawImage(a, 0, 0);
+                                const before = ctx.getImageData(0, 0, w, h).data;
+                                ctx.clearRect(0, 0, w, h);
+                                ctx.drawImage(b, 0, 0);
+                                const after = ctx.getImageData(0, 0, w, h).data;
+                                let changed = 0;
+                                for (let i = 0; i < before.length; i += 4) {
+                                    if (Math.abs(before[i] - after[i]) > 16 ||
+                                        Math.abs(before[i + 1] - after[i + 1]) > 16 ||
+                                        Math.abs(before[i + 2] - after[i + 2]) > 16) changed++;
+                                }
+                                return {
+                                    sameSize: a.width === b.width && a.height === b.height,
+                                    ratio: changed / (w * h)
+                                };
+                            });
+                        }, {
+                            a: 'data:image/png;base64,' + shot.toString('base64'),
+                            b: 'data:image/png;base64,' + readFileSync(file).toString('base64')
+                        });
+
+                        t.ok(diff.sameSize, 'visual: ' + name + ' is the same size as its baseline');
+                        t.ok(diff.ratio <= 0.02, 'visual: ' + name + ' matches its baseline (' +
+                            (diff.ratio * 100).toFixed(2) + '% of pixels changed, limit 2%)');
+                    }
+                    await page.close();
+                }
+            }
+            if (comparePage !== null) await comparePage.close();
         }
     } finally {
         server.stop();
