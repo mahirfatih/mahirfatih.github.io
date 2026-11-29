@@ -3,14 +3,14 @@
     "heading": "İletişim",
     "ariaLabel": "İletişim kanalları",
     "prompt": "contact --channels",
-    "channelsNote": "Altı kanal, tek imza",
+    "channelsNote": "İletişim için, buyrun",
     "scholarLabel": "yayınlar"
   },
   "en": {
     "heading": "Contact",
     "ariaLabel": "Contact channels",
     "prompt": "contact --channels",
-    "channelsNote": "Six channels, one signature",
+    "channelsNote": "To get in touch, here",
     "scholarLabel": "publications"
   }
 }
