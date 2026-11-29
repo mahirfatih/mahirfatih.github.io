@@ -183,6 +183,10 @@ export async function run(t, context) {
             t.equal((html.match(/id="[a-z]+-font-btn"/g) || []).length, VIEWS.length, page + ' has a font button per design');
             t.equal((html.match(/role="tablist"/g) || []).length, 1, page + ' has one tablist');
             t.equal((html.match(/data-spa-tab="/g) || []).length, VIEWS.length, page + ' has one control per design');
+            t.equal((html.match(/class="theme-opt /g) || []).length, 2,
+                page + ' gives the terminal theme control a sun and a moon option');
+            t.includes(html, 'data-font-compact', page + ' marks the terminal font picker as compact');
+            t.includes(html, 'class="lang-switch"', page + ' groups the terminal languages into one control');
             t.equal((html.match(/class="tab-icon [^"]*" aria-hidden="true"/g) || []).length, VIEWS.length,
                 page + ' gives every design tab a decorative icon');
             t.equal((html.match(/class="tab-icon tab-icon-(terminal|blueprint|editorial)"/g) || []).length, VIEWS.length,

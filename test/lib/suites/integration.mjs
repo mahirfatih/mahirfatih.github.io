@@ -173,7 +173,8 @@ export async function run(t, context) {
         const fontAfter = loaded.document.documentElement.getAttribute('data-font');
         t.ok(fontBefore !== fontAfter, 'index: the font button changes the family');
         t.equal(loaded.store.get('font:terminal'), fontAfter, 'index: the font is stored per design');
-        t.includes(fontButton.textContent, '[', 'index: the button label follows the family');
+        t.ok(fontButton.textContent.trim() !== '' && fontButton.textContent.indexOf('[') === -1,
+            'index: the compact button shows only the family name');
     }
 
     /* ============ one source: all three panels render the same formula ============ */

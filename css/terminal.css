@@ -84,6 +84,40 @@ body {
     border-color: var(--accent-color);
 }
 .lang-toggle.active { color: var(--accent-color); font-weight: bold; }
+
+/* ---- segmented controls: language, theme, compact font picker ---- */
+.lang-switch {
+    display: inline-flex; align-items: stretch;
+    border: 1px solid var(--border-color); border-radius: 8px;
+    overflow: hidden; background: var(--code-bg);
+}
+.lang-switch .lang-toggle { border: 0; border-radius: 0; background: transparent; }
+.lang-switch .lang-toggle + .lang-toggle { border-left: 1px solid var(--border-color); }
+.lang-switch .lang-toggle:hover { background: color-mix(in srgb, var(--accent-color) 9%, transparent); }
+.lang-switch .lang-toggle.active {
+    background: var(--accent-color); color: var(--accent-ink, #fff); font-weight: bold;
+}
+.theme-seg { padding: 0; gap: 0; overflow: hidden; border-radius: 8px; }
+.theme-opt {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; align-self: stretch;
+}
+.theme-opt + .theme-opt { border-left: 1px solid var(--border-color); }
+.theme-opt svg { width: 15px; height: 15px; }
+html[data-theme="light"] .theme-opt-light,
+html[data-theme="dark"] .theme-opt-dark {
+    background: var(--accent-color); color: var(--accent-ink, #fff);
+}
+html[data-design="terminal"] .font-toggle[data-font-compact] { gap: .45em; border-radius: 8px; }
+html[data-design="terminal"] .font-toggle[data-font-compact]::before {
+    content: "Aa ·";
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08em; font-weight: 600;
+}
+html[data-design="terminal"] .font-toggle[data-font-compact]::after {
+    content: "⌄";
+    font-size: 1.05em; opacity: .55;
+}
 .design-toggle {
     border-style: dashed;
     color: var(--accent-color);

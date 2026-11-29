@@ -111,8 +111,10 @@
         var button = fontButton();
         if (!button) return;
         var font = BY_ID[activeId] || FONTS[0];
-        button.textContent = '[ ' + font.label + ' ]';
-        button.setAttribute('aria-label', Site.t('ui.fontToggle') + ' [ ' + font.label + ' ]');
+        var compact = button.hasAttribute('data-font-compact');
+        button.textContent = compact ? font.label : '[ ' + font.label + ' ]';
+        button.setAttribute('aria-label', Site.t('ui.fontToggle') + (compact ? ': ' : ' ') +
+            (compact ? font.label : '[ ' + font.label + ' ]'));
     }
 
     function applyFont(id, persist) {
