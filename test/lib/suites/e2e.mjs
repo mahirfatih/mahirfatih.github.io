@@ -399,6 +399,19 @@ export async function run(t, context) {
                         selectedVisible = true;
                     } catch (error) { /* assertion below reports the timeout */ }
                     t.ok(selectedVisible, view.id + ' at ' + width + 'px: the active tab is fully visible');
+
+                    const fit = await page.evaluate(function (id) {
+                        var panel = document.getElementById('panel-' + id);
+                        if (!panel) return { overflow: 0, containerRight: 0, innerWidth: window.innerWidth };
+                        var container = panel.querySelector('.terminal-container');
+                        return {
+                            overflow: panel.scrollWidth - panel.clientWidth,
+                            containerRight: container ? Math.round(container.getBoundingClientRect().right) : 0,
+                            innerWidth: window.innerWidth
+                        };
+                    }, view.id);
+                    t.ok(fit.overflow <= 1, view.id + ' at ' + width + 'px: the active panel does not overflow its own box');
+                    t.ok(fit.containerRight <= fit.innerWidth + 1, view.id + ' at ' + width + 'px: the terminal container stays inside the viewport');
                 }
             }
             await page.close();

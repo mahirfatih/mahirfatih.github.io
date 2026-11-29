@@ -489,13 +489,6 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     .manifesto-content p { text-align: left; text-indent: 1em; }
     .manifesto-content a { padding: 7px 1px; }
     .font-credits a { padding: 8px 1px; }
-    .terminal-container {
-        border-radius: 0;
-        margin: 0 calc(-1 * clamp(16px, 4.5vw, 24px));
-        width: calc(100% + 2 * clamp(16px, 4.5vw, 24px));
-        max-width: none;
-        border-left: 0; border-right: 0;
-    }
 }
 /* Very narrow phones (≤400px): the channel links cannot fit one row — wrap. */
 @media (max-width: 400px) {
@@ -1266,7 +1259,6 @@ html body { display: block; justify-content: normal; align-items: normal; }
 html[data-design="terminal"] .spa-tabs {
     --tab-accent: var(--accent-color);
     background: var(--bg-color);
-    border-bottom: 1px solid var(--border-color);
     color: var(--text-color);
     font-family: var(--font);
 }
@@ -1299,7 +1291,6 @@ html[data-design="blueprint"] .spa-tabs {
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 14px 14px;
-    border-bottom: 1px solid var(--line);
     color: var(--ink);
     font-family: var(--font);
     text-transform: uppercase; letter-spacing: .14em;
@@ -1326,7 +1317,6 @@ html[data-design="blueprint"] button[aria-selected="true"] .tab-num { color: inh
 html[data-design="editorial"] .spa-tabs {
     --tab-accent: var(--ed-accent);
     background: var(--ed-bg);
-    border-bottom: 1px solid var(--ed-line);
     color: var(--ed-ink);
     font-family: var(--font);
     text-transform: uppercase; letter-spacing: .2em;

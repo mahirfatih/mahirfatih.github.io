@@ -16,7 +16,7 @@ That is **50 viewports × 4 views = 200 geometry checks**, plus the mobile inter
 
 ## What is asserted
 
-1. **Geometry, at every viewport:** `document.documentElement.scrollWidth - window.innerWidth <= 1` and the active panel is taller than 60px. No horizontal page overflow, no empty view.
+1. **Geometry, at every viewport:** `document.documentElement.scrollWidth - window.innerWidth <= 1` and the active panel is taller than 60px. No horizontal page overflow, no empty view. The active panel's own `scrollWidth` equals its `clientWidth` and the terminal container stays inside the viewport, so content is never clipped.
 2. **Touch targets, at 320px and 390px:** every visible standalone button or link is at least 24×24 CSS px (WCAG 2.2 SC 2.5.8). This caught editorial's `.ed-brand` (23.8px), its footer licence link (14px) and the 404 command links (22px); all three now have `min-height: 24px`; the 404 command links also have `min-width: 24px` so the short `[X]` label is tappable.
 3. **Tab rail, at 320px and 390px:** the three tabs share the width equally (`grid` with `repeat(3, minmax(0, 1fr))`), the rail never scrolls sideways (`overflow-x` stays `visible`, `scrollWidth` equals `clientWidth`), every tab sits fully inside the rail, and the three widths differ by at most 2px. Labels stack under their icons instead of being clipped; the active tab is always fully visible.
 
@@ -25,7 +25,6 @@ That is **50 viewports × 4 views = 200 geometry checks**, plus the mobile inter
 - Links **inside a sentence** (for example the profile links in the manifesto) are exempt from SC 2.5.8 and are not measured as standalone targets.
 - The visually hidden `.skip-link` is measured when focused; its resting 1px box is not a target.
 - `.sr-only` headings have a 1px box and a large `scrollWidth` by design; they are not visible content.
-- Below 600px the terminal container uses a negative margin to cancel the body padding and run edge to edge. Its panel therefore reports a `scrollWidth` slightly larger than its own client width; the page itself does not overflow.
 
 ## Run it
 
