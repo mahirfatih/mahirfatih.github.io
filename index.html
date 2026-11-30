@@ -409,11 +409,13 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
 /* ---------- manifesto ---------- */
 .manifesto-content {
     font-size: clamp(13px, 1.65vw, 15px);
-    max-width: none;
-    line-height: 1.8;
+    /* A ~72-character measure keeps the manifesto readable; the terminal
+       frame stays wide, the prose column does not. */
+    max-width: 72ch;
+    line-height: 1.85;
     margin-bottom: clamp(16px, 3vw, 24px);
 }
-.manifesto-content p { margin: 0 0 1.8em; }
+.manifesto-content p { margin: 0 0 2.05em; }
 .manifesto-content p:last-child { margin-bottom: 0; }
 .manifesto-content a {
     color: var(--accent-color);
@@ -429,21 +431,52 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     text-indent: 1.5em;
     hyphens: auto;
     -webkit-hyphens: auto;
+    text-wrap: pretty;
 }
 /* Justified edges read well on wide screens; on narrow ones justify stretches
    the few word-spaces too far, so mobile stays left-aligned. */
 @media (min-width: 900px) { .manifesto-content p { text-align: justify; } }
 
-/* ---------- font credits ---------- */
+/* ---------- font credits: a picker, not a wall of text ---------- */
 .font-credits {
     font-size: clamp(11px, 1.2vw, 12px);
     color: var(--dim-text);
     line-height: 1.7;
     margin-bottom: clamp(14px, 2.5vw, 20px);
-    overflow-wrap: anywhere;
 }
-.font-credits a { color: var(--accent-color); text-decoration: none; padding: 6px 1px; }
-.font-credits a:hover { text-decoration: underline; }
+.font-credits summary {
+    display: flex; align-items: center; gap: .55em;
+    padding: 6px 0; cursor: pointer; list-style: none;
+}
+.font-credits summary::-webkit-details-marker { display: none; }
+.font-credits summary::before {
+    content: "▸"; font-size: .9em; color: var(--accent-color);
+    transition: transform .15s ease;
+}
+.font-credits[open] summary::before { content: "▾"; }
+.font-credits summary:hover { color: var(--accent-color); }
+.credit-count {
+    margin-left: .15em; padding: 1px 6px; border-radius: 99px;
+    border: 1px solid var(--border-color);
+    font-size: .85em; color: var(--dim-text);
+}
+.font-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; padding: 0; list-style: none; }
+.font-cloud li { margin: 0; }
+.font-chip {
+    display: inline-flex; align-items: center; min-height: 30px;
+    font: inherit; font-size: clamp(10.5px, 1.15vw, 11.5px);
+    color: var(--accent-color); background: var(--code-bg);
+    border: 1px solid var(--border-color); border-radius: 4px;
+    padding: 5px 8px; cursor: pointer; white-space: nowrap;
+}
+.font-chip:hover { border-color: var(--accent-color); }
+.font-chip[aria-pressed="true"] {
+    background: var(--accent-color); border-color: var(--accent-color);
+    color: var(--accent-ink, #fff); font-weight: 700;
+}
+.credit-note { margin: 0; font-size: .92em; color: var(--dim-text); }
+.credit-note a { color: var(--accent-color); text-decoration: none; }
+.credit-note a:hover { text-decoration: underline; }
 
 /* ---------- footer ---------- */
 .terminal-footer {
@@ -492,7 +525,7 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     .theme-toggle, .lang-toggle, .font-toggle, .design-toggle { padding: 11px 14px; font-size: 12px; min-height: 44px; }
     .manifesto-content p { text-align: left; text-indent: 1em; }
     .manifesto-content a { padding: 7px 1px; }
-    .font-credits a { padding: 8px 1px; }
+    .font-chip { min-height: 40px; padding: 8px 11px; }
 }
 /* Very narrow phones (≤400px): the channel links cannot fit one row — wrap. */
 @media (max-width: 400px) {
@@ -1052,16 +1085,29 @@ a:hover { text-decoration: underline; }
 }
 .identity { margin: 16px 0 0; font-size: clamp(17px, 2.4vw, 23px); font-weight: 600; letter-spacing: -.02em; color: var(--ed-ink); }
 
+/* The three figures sit as a margin note beside the hero, not in cards:
+   one hairline rule, mono labels, no boxes. */
 .stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-    margin: 44px 0 0; padding: 0; list-style: none;
-    background: var(--ed-line); border: 1px solid var(--ed-line);
-    border-radius: 12px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; gap: 0;
+    max-width: 32ch; margin: 40px 0 0; padding: 2px 0 2px 16px;
+    list-style: none;
+    border-left: 2px solid var(--ed-accent);
 }
-.stats li { background: var(--ed-panel); padding: 18px 20px; }
-.stats .num { display: block; font: 700 clamp(22px, 3vw, 30px)/1.1 var(--ed-mono); letter-spacing: -.04em; }
-.stats .num em { font-style: normal; color: var(--ed-accent); }
-.stats .lbl { display: block; margin-top: 8px; font-size: 12px; color: var(--ed-ink3); }
+.stats li {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 7px 0; border-top: 1px solid var(--ed-line);
+}
+.stats li:first-child { border-top: 0; }
+.stats .num {
+    min-width: 3.6ch;
+    font: 700 18px/1.25 var(--ed-mono); letter-spacing: -.03em;
+    color: var(--ed-accent);
+}
+.stats .num em { font-style: normal; }
+.stats .lbl {
+    font: 500 10.5px/1.4 var(--ed-mono);
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ed-ink3);
+}
 
 /* ---------- section shell ---------- */
 section { padding: 56px 0 8px; }
@@ -1190,7 +1236,7 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
 }
 
 /* the midline ellipsis is the math mark for "and so on" — let it sit high beside the numbers */
-#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1; vertical-align: -2px; }
+#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1; vertical-align: -1px; }
 
 /* ---- magazine scrollbar ---- */
 html { scrollbar-color: var(--ed-accent) var(--ed-bg); }
@@ -1469,35 +1515,42 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
             <div class="manifesto-content" id="terminal-manifesto"></div>
 
-            <div class="font-credits">
-                <span class="command">&gt; credits</span> fonts:
-                <a href="https://github.com/JetBrains/JetBrainsMono" target="_blank" rel="noopener noreferrer">JetBrains Mono</a> ·
-                <a href="https://github.com/google/fonts/tree/main/ofl/cousine" target="_blank" rel="noopener noreferrer">Cousine</a> ·
-                <a href="https://github.com/microsoft/cascadia-code" target="_blank" rel="noopener noreferrer">Cascadia Code</a> ·
-                <a href="https://github.com/tonsky/FiraCode" target="_blank" rel="noopener noreferrer">Fira Code</a> ·
-                <a href="https://github.com/source-foundry/Hack" target="_blank" rel="noopener noreferrer">Hack</a> ·
-                <a href="https://github.com/rubjo/victor-mono" target="_blank" rel="noopener noreferrer">Victor Mono</a> ·
-                <a href="https://github.com/IBM/plex" target="_blank" rel="noopener noreferrer">IBM Plex Mono</a> ·
-                <a href="https://github.com/googlefonts/Inconsolata" target="_blank" rel="noopener noreferrer">Inconsolata</a> ·
-                <a href="https://github.com/subframe7536/maple-font" target="_blank" rel="noopener noreferrer">Maple Mono</a> ·
-                <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener noreferrer">Geist Mono</a> ·
-                <a href="https://github.com/rektdeckard/departure-mono" target="_blank" rel="noopener noreferrer">Departure Mono</a> ·
-                <a href="https://github.com/google/fonts/tree/main/ofl/tiny5" target="_blank" rel="noopener noreferrer">Tiny5</a> ·
-                <a href="https://github.com/githubnext/monaspace" target="_blank" rel="noopener noreferrer">Monaspace</a> ·
-                <a href="https://github.com/eigilnikolajsen/commit-mono" target="_blank" rel="noopener noreferrer">Commit Mono</a> ·
-                <a href="https://github.com/adobe-fonts/source-code-pro" target="_blank" rel="noopener noreferrer">Source Code Pro</a> ·
-                <a href="https://github.com/google/fonts/tree/main/ofl/martianmono" target="_blank" rel="noopener noreferrer">Martian Mono</a> ·
-                <a href="https://github.com/google/fonts/tree/main/ofl/spacemono" target="_blank" rel="noopener noreferrer">Space Mono</a> ·
-                <a href="https://github.com/googlefonts/atkinson-hyperlegible" target="_blank" rel="noopener noreferrer">Atkinson Hyperlegible</a> ·
-                <a href="https://github.com/intel/intel-one-mono" target="_blank" rel="noopener noreferrer">Intel One Mono</a> ·
-                <a href="https://github.com/RedHatBrand/Overpass" target="_blank" rel="noopener noreferrer">Overpass Mono</a> ·
-                <a href="https://github.com/weiweihuanghuang/fragment-mono" target="_blank" rel="noopener noreferrer">Fragment Mono</a> ·
-                <a href="https://github.com/displaay/Azeret" target="_blank" rel="noopener noreferrer">Azeret Mono</a> ·
-                <a href="https://github.com/ArrowType/recursive" target="_blank" rel="noopener noreferrer">Recursive</a> ·
-                <a href="https://github.com/SorkinType/SplineSansMono" target="_blank" rel="noopener noreferrer">Spline Sans Mono</a> ·
-                <a href="https://github.com/notofonts/latin-greek-cyrillic" target="_blank" rel="noopener noreferrer">Noto Sans Mono</a> ·
-                <a href="https://github.com/IBM/plex" target="_blank" rel="noopener noreferrer">IBM Plex Sans</a>
-            </div>
+            <details class="font-credits" id="terminal-credits">
+                <summary><span class="command">&gt; credits --fonts</span><span class="credit-count">27</span></summary>
+                <ul class="font-cloud">
+                    <li><button type="button" class="font-chip" data-font-pick="jetbrains" aria-pressed="false">JetBrains Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="cousine" aria-pressed="false">Cousine</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="cascadia" aria-pressed="false">Cascadia Code</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="firacode" aria-pressed="false">Fira Code</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="hack" aria-pressed="false">Hack</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="victor" aria-pressed="false">Victor Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="plex" aria-pressed="false">IBM Plex Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="inconsolata" aria-pressed="false">Inconsolata</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="maple" aria-pressed="false">Maple Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="geist" aria-pressed="false">Geist Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="departure" aria-pressed="false">Departure Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="tiny5" aria-pressed="false">Tiny5</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="monaspace" aria-pressed="false">Monaspace</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="commit" aria-pressed="false">Commit Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="sourcecode" aria-pressed="false">Source Code Pro</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="martian" aria-pressed="false">Martian Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="space" aria-pressed="false">Space Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="atkinson" aria-pressed="false">Atkinson Hyperlegible</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="intelone" aria-pressed="false">Intel One Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="overpass" aria-pressed="false">Overpass Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="fragment" aria-pressed="false">Fragment Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="azeret" aria-pressed="false">Azeret Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="recursive" aria-pressed="false">Recursive</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="spline" aria-pressed="false">Spline Sans Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="notomono" aria-pressed="false">Noto Sans Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="plexsans" aria-pressed="false">IBM Plex Sans</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="plexcond" aria-pressed="false">IBM Plex Sans Cond</button></li>
+                </ul>
+                <p class="credit-note">
+                    <span lang="tr">27 yazı yüzü, hepsi kendi barındırılıyor · <a href="/fonts/LICENSES.md">lisanslar ve kaynaklar</a></span>
+                    <span lang="en">27 typefaces, all self-hosted · <a href="/fonts/LICENSES.md">licenses and sources</a></span>
+                </p>
+            </details>
         </main>
 
         <footer>
@@ -2071,11 +2124,27 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         }
     }
 
+    /* the credits cloud is a second control for the same state */
+    function syncChips() {
+        var chips = document.querySelectorAll('[data-font-pick]');
+        for (var i = 0; i < chips.length; i++) {
+            chips[i].setAttribute('aria-pressed',
+                chips[i].getAttribute('data-font-pick') === activeId ? 'true' : 'false');
+        }
+    }
+
+    function pickedChip(event) {
+        var target = event.target;
+        if (!target || !target.closest) return null;
+        return target.closest('[data-font-pick]');
+    }
+
     function applyFont(id, persist) {
         if (!BY_ID[id]) return;
         activeId = id;
         html.setAttribute('data-font', id);
         updateButton();
+        syncChips();
         if (persist) store.set(fontKey(), id);
         ensureFontLoaded(id);   // make sure the selected face is usable
         // the NEXT face is never warmed eagerly: it downloads only on
@@ -2096,6 +2165,19 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                 });
                 if (document.activeElement === button) ensureFontLoaded(nextFontId(activeId));
             })(buttons[bi]);
+        }
+        var cloud = document.querySelector('.font-cloud');
+        if (cloud) {
+            cloud.addEventListener('click', function (event) {
+                var chip = pickedChip(event);
+                if (chip) applyFont(chip.getAttribute('data-font-pick'), true);
+            });
+            ['mouseover', 'focusin'].forEach(function (eventName) {
+                cloud.addEventListener(eventName, function (event) {
+                    var chip = pickedChip(event);
+                    if (chip) ensureFontLoaded(chip.getAttribute('data-font-pick'));
+                }, { passive: true });
+            });
         }
         // the aria-label is composed with UI copy, so re-render it on language change
         if (window.Site && typeof Site.onChange === 'function') {

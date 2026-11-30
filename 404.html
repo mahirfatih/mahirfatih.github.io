@@ -63,7 +63,7 @@
                            spellcheck="false" autocapitalize="off" autocorrect="off"
                            enterkeyhint="send" placeholder="help" aria-describedby="shell-hint">
                 </form>
-                <p class="shell-hint" id="shell-hint">help · ls · cat about · whoami · contact · clear</p>
+                <p class="shell-hint" id="shell-hint">help · ls · cat /about · cd · whoami · contact · clear</p>
             </div>
         </main>
     </div>
@@ -89,11 +89,12 @@
             tr: {
                 label: 'Komut',
                 placeholder: 'bir komut yazın — help',
-                hint: 'help · ls · cat about · whoami · contact · clear',
+                hint: 'help · ls · cat /about · cd · whoami · contact · clear',
                 help: [
                     'help          bu listeyi göster',
                     'ls            sayfaları listele',
-                    'cat about     kısa tanıtım',
+                    'cat /about    kısa tanıtım',
+                    'cd            ana sayfaya dön',
                     'whoami        kim olduğumu söyle',
                     'contact       iletişim kanalları',
                     'clear         çıktıyı temizle'
@@ -113,17 +114,20 @@
                 ].join('\n'),
                 missing: 'komut bulunamadı: ',
                 missingHint: 'help yazarak komutları görebilirsiniz.',
+                cdHome: '~ — ana sayfa: yukarıdaki [Home] bağlantısı',
+                cdMissing: 'dizin bulunamadı: ',
                 cleared: 'çıktı temizlendi — help ile başlayın.',
                 exit: 'buradan çıkış yok; yukarıdaki bağlantılar açık kalır.'
             },
             en: {
                 label: 'Command',
                 placeholder: 'type a command — help',
-                hint: 'help · ls · cat about · whoami · contact · clear',
+                hint: 'help · ls · cat /about · cd · whoami · contact · clear',
                 help: [
                     'help          show this list',
                     'ls            list the pages',
-                    'cat about     a short introduction',
+                    'cat /about    a short introduction',
+                    'cd            return to the home page',
                     'whoami        who I am',
                     'contact       contact channels',
                     'clear         clear the output'
@@ -143,6 +147,8 @@
                 ].join('\n'),
                 missing: 'command not found: ',
                 missingHint: 'Type help to see the available commands.',
+                cdHome: '~ — home: the [Home] link above',
+                cdMissing: 'no such directory: ',
                 cleared: 'output cleared — start with help.',
                 exit: 'there is no exit here; the links above stay open.'
             }
@@ -173,8 +179,9 @@
             if (head === 'help' || head === '?') reply = text.help;
             else if (head === 'ls' || head === 'dir') reply = text.ls;
             else if (head === 'whoami') reply = text.whoami;
-            else if (head === 'cat' && (rest === 'about' || rest === 'about.txt')) reply = text.about;
+            else if (head === 'cat' && /^\/?(about|about\.txt)$/.test(rest)) reply = text.about;
             else if (head === 'contact' || head === 'mail') reply = text.contact;
+            else if (head === 'cd') reply = (!rest || rest === '~' || rest === '~/' || rest === '/') ? text.cdHome : text.cdMissing + rest;
             else if (head === 'clear' || head === 'cls') reply = text.cleared;
             else if (head === 'exit' || head === 'quit') reply = text.exit;
             else reply = text.missing + command + '\n' + text.missingHint;

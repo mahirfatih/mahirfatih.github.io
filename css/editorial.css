@@ -100,16 +100,29 @@ a:hover { text-decoration: underline; }
 }
 .identity { margin: 16px 0 0; font-size: clamp(17px, 2.4vw, 23px); font-weight: 600; letter-spacing: -.02em; color: var(--ed-ink); }
 
+/* The three figures sit as a margin note beside the hero, not in cards:
+   one hairline rule, mono labels, no boxes. */
 .stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-    margin: 44px 0 0; padding: 0; list-style: none;
-    background: var(--ed-line); border: 1px solid var(--ed-line);
-    border-radius: 12px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; gap: 0;
+    max-width: 32ch; margin: 40px 0 0; padding: 2px 0 2px 16px;
+    list-style: none;
+    border-left: 2px solid var(--ed-accent);
 }
-.stats li { background: var(--ed-panel); padding: 18px 20px; }
-.stats .num { display: block; font: 700 clamp(22px, 3vw, 30px)/1.1 var(--ed-mono); letter-spacing: -.04em; }
-.stats .num em { font-style: normal; color: var(--ed-accent); }
-.stats .lbl { display: block; margin-top: 8px; font-size: 12px; color: var(--ed-ink3); }
+.stats li {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 7px 0; border-top: 1px solid var(--ed-line);
+}
+.stats li:first-child { border-top: 0; }
+.stats .num {
+    min-width: 3.6ch;
+    font: 700 18px/1.25 var(--ed-mono); letter-spacing: -.03em;
+    color: var(--ed-accent);
+}
+.stats .num em { font-style: normal; }
+.stats .lbl {
+    font: 500 10.5px/1.4 var(--ed-mono);
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ed-ink3);
+}
 
 /* ---------- section shell ---------- */
 section { padding: 56px 0 8px; }
@@ -238,7 +251,7 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
 }
 
 /* the midline ellipsis is the math mark for "and so on" — let it sit high beside the numbers */
-#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1; vertical-align: -2px; }
+#editorial-stat-continues { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1; vertical-align: -1px; }
 
 /* ---- magazine scrollbar ---- */
 html { scrollbar-color: var(--ed-accent) var(--ed-bg); }

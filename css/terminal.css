@@ -157,11 +157,13 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
 /* ---------- manifesto ---------- */
 .manifesto-content {
     font-size: clamp(13px, 1.65vw, 15px);
-    max-width: none;
-    line-height: 1.8;
+    /* A ~72-character measure keeps the manifesto readable; the terminal
+       frame stays wide, the prose column does not. */
+    max-width: 72ch;
+    line-height: 1.85;
     margin-bottom: clamp(16px, 3vw, 24px);
 }
-.manifesto-content p { margin: 0 0 1.8em; }
+.manifesto-content p { margin: 0 0 2.05em; }
 .manifesto-content p:last-child { margin-bottom: 0; }
 .manifesto-content a {
     color: var(--accent-color);
@@ -177,21 +179,52 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     text-indent: 1.5em;
     hyphens: auto;
     -webkit-hyphens: auto;
+    text-wrap: pretty;
 }
 /* Justified edges read well on wide screens; on narrow ones justify stretches
    the few word-spaces too far, so mobile stays left-aligned. */
 @media (min-width: 900px) { .manifesto-content p { text-align: justify; } }
 
-/* ---------- font credits ---------- */
+/* ---------- font credits: a picker, not a wall of text ---------- */
 .font-credits {
     font-size: clamp(11px, 1.2vw, 12px);
     color: var(--dim-text);
     line-height: 1.7;
     margin-bottom: clamp(14px, 2.5vw, 20px);
-    overflow-wrap: anywhere;
 }
-.font-credits a { color: var(--accent-color); text-decoration: none; padding: 6px 1px; }
-.font-credits a:hover { text-decoration: underline; }
+.font-credits summary {
+    display: flex; align-items: center; gap: .55em;
+    padding: 6px 0; cursor: pointer; list-style: none;
+}
+.font-credits summary::-webkit-details-marker { display: none; }
+.font-credits summary::before {
+    content: "▸"; font-size: .9em; color: var(--accent-color);
+    transition: transform .15s ease;
+}
+.font-credits[open] summary::before { content: "▾"; }
+.font-credits summary:hover { color: var(--accent-color); }
+.credit-count {
+    margin-left: .15em; padding: 1px 6px; border-radius: 99px;
+    border: 1px solid var(--border-color);
+    font-size: .85em; color: var(--dim-text);
+}
+.font-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; padding: 0; list-style: none; }
+.font-cloud li { margin: 0; }
+.font-chip {
+    display: inline-flex; align-items: center; min-height: 30px;
+    font: inherit; font-size: clamp(10.5px, 1.15vw, 11.5px);
+    color: var(--accent-color); background: var(--code-bg);
+    border: 1px solid var(--border-color); border-radius: 4px;
+    padding: 5px 8px; cursor: pointer; white-space: nowrap;
+}
+.font-chip:hover { border-color: var(--accent-color); }
+.font-chip[aria-pressed="true"] {
+    background: var(--accent-color); border-color: var(--accent-color);
+    color: var(--accent-ink, #fff); font-weight: 700;
+}
+.credit-note { margin: 0; font-size: .92em; color: var(--dim-text); }
+.credit-note a { color: var(--accent-color); text-decoration: none; }
+.credit-note a:hover { text-decoration: underline; }
 
 /* ---------- footer ---------- */
 .terminal-footer {
@@ -240,7 +273,7 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     .theme-toggle, .lang-toggle, .font-toggle, .design-toggle { padding: 11px 14px; font-size: 12px; min-height: 44px; }
     .manifesto-content p { text-align: left; text-indent: 1em; }
     .manifesto-content a { padding: 7px 1px; }
-    .font-credits a { padding: 8px 1px; }
+    .font-chip { min-height: 40px; padding: 8px 11px; }
     .terminal-container {
         border-radius: 0;
         margin: 0 calc(-1 * clamp(16px, 4.5vw, 24px));

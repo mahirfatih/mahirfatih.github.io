@@ -120,11 +120,27 @@
             (compact ? font.label : '[ ' + font.label + ' ]'));
     }
 
+    /* the credits cloud is a second control for the same state */
+    function syncChips() {
+        var chips = document.querySelectorAll('[data-font-pick]');
+        for (var i = 0; i < chips.length; i++) {
+            chips[i].setAttribute('aria-pressed',
+                chips[i].getAttribute('data-font-pick') === activeId ? 'true' : 'false');
+        }
+    }
+
+    function pickedChip(event) {
+        var target = event.target;
+        if (!target || !target.closest) return null;
+        return target.closest('[data-font-pick]');
+    }
+
     function applyFont(id, persist) {
         if (!BY_ID[id]) return;
         activeId = id;
         html.setAttribute('data-font', id);
         updateButton();
+        syncChips();
         if (persist) store.set(FONT_KEY, id);
         ensureFontLoaded(id);   // make sure the selected face is usable
         // the NEXT face is never warmed eagerly: it downloads only on
@@ -145,6 +161,19 @@
                 }, { passive: true });
             });
             if (document.activeElement === button) ensureFontLoaded(nextFontId(activeId));
+        }
+        var cloud = document.querySelector('.font-cloud');
+        if (cloud) {
+            cloud.addEventListener('click', function (event) {
+                var chip = pickedChip(event);
+                if (chip) applyFont(chip.getAttribute('data-font-pick'), true);
+            });
+            ['mouseover', 'focusin'].forEach(function (eventName) {
+                cloud.addEventListener(eventName, function (event) {
+                    var chip = pickedChip(event);
+                    if (chip) ensureFontLoaded(chip.getAttribute('data-font-pick'));
+                }, { passive: true });
+            });
         }
         // the aria-label is composed with UI copy, so re-render it on language change
         if (window.Site && typeof Site.onChange === 'function') {

@@ -244,7 +244,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
 ```
 
-112 izlenen dosya: ≈4 818 satır HTML/CSS/JS, 270 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+112 izlenen dosya: ≈4 969 satır HTML/CSS/JS, 270 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
