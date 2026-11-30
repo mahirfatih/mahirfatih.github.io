@@ -553,6 +553,7 @@ html {
     --accent: #1c4fd6;
     --accent-ink: #ffffff;
     --grid: rgba(44, 90, 122, .085);
+    --grid-major: rgba(44, 90, 122, .16);
     /* base.css uses --accent-color for focus rings and the skip link —
        point it at this design's accent so they match. */
     --accent-color: #1c4fd6;
@@ -566,6 +567,7 @@ html[data-theme="dark"] {
     --accent: #ffd24a;
     --accent-ink: #0f2a44;
     --grid: rgba(127, 176, 214, .10);
+    --grid-major: rgba(127, 176, 214, .22);
     --accent-color: #ffd24a;
     --border-color: #7fb0d6;
 }
@@ -595,9 +597,11 @@ a:hover { color: var(--accent); }
     position: relative;
     border: 2px solid var(--line);
     background-image:
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 26px 26px;
+    background-size: 130px 130px, 130px 130px, 26px 26px, 26px 26px;
     overflow: visible;
 }
 
@@ -720,6 +724,7 @@ a:hover { color: var(--accent); }
 }
 .dim text { fill: var(--ink); font: 500 14px var(--font-cond); }
 .dim .m { fill: var(--soft); }
+.dim-hits circle { cursor: help; }
 @keyframes sheet-draw { to { stroke-dashoffset: 0; } }
 
 /* ---------- ölçek çubuğu ---------- */
@@ -864,6 +869,7 @@ h2 .sub {
         --accent: #000000;
         --accent-ink: #ffffff;
         --grid: rgba(0, 0, 0, .14);
+        --grid-major: rgba(0, 0, 0, .26);
     }
     body { background: #fff; color: #000; }
     .skip-link,
@@ -1006,7 +1012,7 @@ a:hover { text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 3px; border-radius: 4px; }
 
-.wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
+.wrap { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
 
 /* ---------- top bar ---------- */
 .ed-topbar { background: var(--ed-bg); }
@@ -1261,7 +1267,7 @@ html[data-design="terminal"] .spa-tabs {
     font-family: var(--font);
 }
 html[data-design="terminal"] .tab-rail-label::after { content: "sistem / görünüm"; }
-html[data-design="terminal"] .tab-rail-meta::after  { content: "~/design$"; }
+html[data-design="terminal"] .tab-rail-meta::after  { content: "~/DESIGN$"; }
 html[data-design="terminal"] .tab-caret { color: var(--accent-color); }
 html[data-design="terminal"] .tab-icon { opacity: .9; }
 html[data-design="terminal"] button[aria-selected="true"] .tab-icon { opacity: 1; }
@@ -1578,6 +1584,17 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                         <circle cx="20" cy="40" r="5" fill="var(--accent)"/>
                         <circle cx="165" cy="40" r="5" fill="var(--accent)"/>
                         <circle cx="880" cy="40" r="5" fill="var(--accent)"/>
+                        <g class="dim-hits">
+                            <circle cx="20" cy="40" r="16" fill="transparent" pointer-events="all">
+                                <title data-i18n="blueprint.axisWorkNode">1995 — iş hayatının başlangıcı</title>
+                            </circle>
+                            <circle cx="165" cy="40" r="16" fill="transparent" pointer-events="all">
+                                <title data-i18n="blueprint.axisCodeNode">1998 — ilk satır kod</title>
+                            </circle>
+                            <circle cx="880" cy="40" r="16" fill="transparent" pointer-events="all">
+                                <title data-i18n="blueprint.axisNowNode">bugün — hâlâ inşa ediyorum</title>
+                            </circle>
+                        </g>
                         <text x="20" y="74">1995</text>
                         <text x="165" y="74" text-anchor="middle">1998</text>
                         <text x="880" y="74" text-anchor="end"><tspan id="blueprint-dimension-end-year">2026</tspan></text>
@@ -1691,7 +1708,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
     <main id="editorial-main" class="wrap">
         <section class="ed-hero" aria-labelledby="editorial-ed-title">
-            <p class="eyebrow"><span class="cmd">whoami</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
+            <p class="eyebrow"><span class="cmd">WHOAMI</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
             <h1 id="editorial-ed-title" data-i18n="profile.name">Mahir Fatih</h1>
             <p class="identity" data-i18n="profile.identity">Active Builder, Full-Spectrum Coder &amp; Architect</p>
             <ul class="stats">

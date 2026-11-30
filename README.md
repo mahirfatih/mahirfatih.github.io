@@ -244,7 +244,7 @@ mahirfatih.github.io/
 └── .gitignore                 # DOMAINS.md — local working notes, never pushed
 ```
 
-112 tracked files: ~4 597 lines of HTML/CSS/JS, 264 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+112 tracked files: ~4 818 lines of HTML/CSS/JS, 270 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 

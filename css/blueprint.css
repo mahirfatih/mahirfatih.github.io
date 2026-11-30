@@ -13,6 +13,7 @@ html {
     --accent: #1c4fd6;
     --accent-ink: #ffffff;
     --grid: rgba(44, 90, 122, .085);
+    --grid-major: rgba(44, 90, 122, .16);
     /* base.css uses --accent-color for focus rings and the skip link —
        point it at this design's accent so they match. */
     --accent-color: #1c4fd6;
@@ -26,6 +27,7 @@ html[data-theme="dark"] {
     --accent: #ffd24a;
     --accent-ink: #0f2a44;
     --grid: rgba(127, 176, 214, .10);
+    --grid-major: rgba(127, 176, 214, .22);
     --accent-color: #ffd24a;
     --border-color: #7fb0d6;
 }
@@ -55,9 +57,11 @@ a:hover { color: var(--accent); }
     position: relative;
     border: 2px solid var(--line);
     background-image:
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 26px 26px;
+    background-size: 130px 130px, 130px 130px, 26px 26px, 26px 26px;
     overflow: visible;
 }
 
@@ -181,6 +185,7 @@ a:hover { color: var(--accent); }
 }
 .dim text { fill: var(--ink); font: 500 14px var(--font-cond); }
 .dim .m { fill: var(--soft); }
+.dim-hits circle { cursor: help; }
 @keyframes sheet-draw { to { stroke-dashoffset: 0; } }
 
 /* ---------- ölçek çubuğu ---------- */
@@ -325,6 +330,7 @@ h2 .sub {
         --accent: #000000;
         --accent-ink: #ffffff;
         --grid: rgba(0, 0, 0, .14);
+        --grid-major: rgba(0, 0, 0, .26);
     }
     body { background: #fff; color: #000; }
     .skip-link,

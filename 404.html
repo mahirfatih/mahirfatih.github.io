@@ -53,14 +53,158 @@
                 <a href="https://x.com/mahirfatihunal" target="_blank" rel="noopener noreferrer">[X]</a>
                 <a href="mailto:irtibat@mahirfatih.com">[Email]</a>
             </nav>
+
+            <div class="shell">
+                <p class="shell-out" id="shell-out" role="status"></p>
+                <form class="shell-form" id="shell-form" autocomplete="off">
+                    <label class="sr-only" for="shell-input" id="shell-label">Komut</label>
+                    <span class="ps1" aria-hidden="true">mahirfatih@architect:~#</span>
+                    <input class="shell-input" id="shell-input" name="command" type="text"
+                           spellcheck="false" autocapitalize="off" autocorrect="off"
+                           enterkeyhint="send" placeholder="help" aria-describedby="shell-hint">
+                </form>
+                <p class="shell-hint" id="shell-hint">help · ls · cat about · whoami · contact · clear</p>
+            </div>
         </main>
     </div>
     <script>
     (function () {
-        var el = document.getElementById('req-path');
-        if (el && location.pathname && location.pathname !== '/') {
-            el.textContent = decodeURIComponent(location.pathname);
+        'use strict';
+
+        var html = document.documentElement;
+
+        var path = document.getElementById('req-path');
+        if (path && location.pathname && location.pathname !== '/') {
+            path.textContent = decodeURIComponent(location.pathname);
         }
+
+        var form = document.getElementById('shell-form');
+        var input = document.getElementById('shell-input');
+        var out = document.getElementById('shell-out');
+        var hint = document.getElementById('shell-hint');
+        var label = document.getElementById('shell-label');
+        if (!form || !input || !out || !hint || !label) return;
+
+        var copy = {
+            tr: {
+                label: 'Komut',
+                placeholder: 'bir komut yazın — help',
+                hint: 'help · ls · cat about · whoami · contact · clear',
+                help: [
+                    'help          bu listeyi göster',
+                    'ls            sayfaları listele',
+                    'cat about     kısa tanıtım',
+                    'whoami        kim olduğumu söyle',
+                    'contact       iletişim kanalları',
+                    'clear         çıktıyı temizle'
+                ].join('\n'),
+                ls: 'index.html  blueprint.html  editorial.html  404.html',
+                whoami: 'mahirfatih — yazılım mimarı · 1998’den beri kod',
+                about: [
+                    '1995’ten beri saha, 1998’den beri kod.',
+                    'Dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ',
+                    've yerel LLM çözümleri üzerine çalışıyorum.'
+                ].join('\n'),
+                contact: [
+                    'e-posta   irtibat@mahirfatih.com',
+                    'github    github.com/mahirfatih',
+                    'linkedin  linkedin.com/in/mahirfatih',
+                    'x         x.com/mahirfatihunal'
+                ].join('\n'),
+                missing: 'komut bulunamadı: ',
+                missingHint: 'help yazarak komutları görebilirsiniz.',
+                cleared: 'çıktı temizlendi — help ile başlayın.',
+                exit: 'buradan çıkış yok; yukarıdaki bağlantılar açık kalır.'
+            },
+            en: {
+                label: 'Command',
+                placeholder: 'type a command — help',
+                hint: 'help · ls · cat about · whoami · contact · clear',
+                help: [
+                    'help          show this list',
+                    'ls            list the pages',
+                    'cat about     a short introduction',
+                    'whoami        who I am',
+                    'contact       contact channels',
+                    'clear         clear the output'
+                ].join('\n'),
+                ls: 'index.html  blueprint.html  editorial.html  404.html',
+                whoami: 'mahirfatih — software architect · coding since 1998',
+                about: [
+                    'In the field since 1995, writing code since 1998.',
+                    'I work on distributed systems, databases, blockchain,',
+                    'artificial intelligence and local LLM solutions.'
+                ].join('\n'),
+                contact: [
+                    'email     irtibat@mahirfatih.com',
+                    'github    github.com/mahirfatih',
+                    'linkedin  linkedin.com/in/mahirfatih',
+                    'x         x.com/mahirfatihunal'
+                ].join('\n'),
+                missing: 'command not found: ',
+                missingHint: 'Type help to see the available commands.',
+                cleared: 'output cleared — start with help.',
+                exit: 'there is no exit here; the links above stay open.'
+            }
+        };
+
+        var text = copy.tr;
+        var lines = [];
+        var cursor = 0;
+
+        function applyLanguage() {
+            text = copy[html.getAttribute('lang') === 'en' ? 'en' : 'tr'];
+            label.textContent = text.label;
+            input.setAttribute('placeholder', text.placeholder);
+            hint.textContent = text.hint;
+        }
+
+        function run(raw) {
+            var command = raw.trim();
+            if (!command) return;
+            lines.push(command);
+            cursor = lines.length;
+
+            var words = command.toLowerCase().split(/\s+/);
+            var head = words[0];
+            var rest = words.slice(1).join(' ');
+            var reply;
+
+            if (head === 'help' || head === '?') reply = text.help;
+            else if (head === 'ls' || head === 'dir') reply = text.ls;
+            else if (head === 'whoami') reply = text.whoami;
+            else if (head === 'cat' && (rest === 'about' || rest === 'about.txt')) reply = text.about;
+            else if (head === 'contact' || head === 'mail') reply = text.contact;
+            else if (head === 'clear' || head === 'cls') reply = text.cleared;
+            else if (head === 'exit' || head === 'quit') reply = text.exit;
+            else reply = text.missing + command + '\n' + text.missingHint;
+
+            out.textContent = reply;
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            run(input.value);
+            input.value = '';
+        });
+
+        input.addEventListener('keydown', function (event) {
+            if (!lines.length) return;
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                cursor = Math.max(0, cursor - 1);
+            } else if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                cursor = Math.min(lines.length, cursor + 1);
+            } else {
+                return;
+            }
+            input.value = lines[cursor] || '';
+            input.setSelectionRange(input.value.length, input.value.length);
+        });
+
+        applyLanguage();
+        document.addEventListener('DOMContentLoaded', applyLanguage);
     })();
     </script>
 </body>
