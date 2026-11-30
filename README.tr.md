@@ -241,10 +241,14 @@ mahirfatih.github.io/
 │   ├── *.sh                   # her kapsam için bir sarmalayıcı; regression.sh hepsini çalıştırır
 │   ├── RESPONSIVE.md          # 55 çözünürlüklü matris ve koruduğu kurallar
 │   └── lib/                   # harness, site/dom/server/browser yardımcıları + suites/
-└── .gitignore                 # DOMAINS.md — yerel çalışma notları, asla push edilmez
+├── scripts/                   # yerel yardımcılar — ekran görüntüsü + statik kontroller
+│   ├── capture-screenshots.mjs # tam sayfa görüntüler → screenshots/ (gitignore, asla push edilmez)
+│   ├── lint.sh                # node --check + üç statik kontrol
+│   └── checks/                # check-sast · check-links · check-naming
+└── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-112 izlenen dosya: ≈4 979 satır HTML/CSS/JS, 270 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+118 izlenen dosya: ≈4 979 satır HTML/CSS/JS, 270 satır içerik JSON'u, 51 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -360,6 +364,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 - **Ağ:** üçüncü taraf istek sıfır; fontlar, görseller ve içerik hep bu kökenden.
 - **Bağlantılar:** üretimde `robots.txt`, `sitemap.xml`, `og-image` ve tüm font yolları HTTP 200 döner.
 - **İçerik anahtarları:** iki sayfadaki her `data-i18n` anahtarı TR ve EN'de çözülüyor — boş ya da sahipsiz metin yok.
+- **Statik kontroller:** `./scripts/lint.sh` her izlenen betiği ayrıştırır ve üç build'siz kontrol çalıştırır — gömülü sır, dinamik kod veya üçüncü taraf alt kaynak yok; iki README'de de kırık göreli bağlantı ya da `#fragment` yok; her betik, stil ve JSON dosyası kebab-case.
 
 <a id="testler"></a>
 
@@ -386,6 +391,7 @@ Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/R
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — font sicili: 27 satır, lisans + telif + kaynak bağlantısı, artı SIL OFL 1.1 ve MIT/Bitstream Vera tam metinleri.
 - **[`test/README.md`](./test/README.md)** — yedi test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — cihaz/kırılma noktası çözünürlük matrisi ve koruduğu kurallar.
+- **[`scripts/README.md`](./scripts/README.md)** — ekran görüntüsü üretimi, üç statik kontrol ve `lint.sh`.
 
 ---
 

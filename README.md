@@ -241,10 +241,14 @@ mahirfatih.github.io/
 │   ├── *.sh                   # one wrapper per scope; regression.sh runs everything
 │   ├── RESPONSIVE.md          # 55-viewport matrix and the rules it guards
 │   └── lib/                   # harness, site/dom/server/browser helpers + suites/
-└── .gitignore                 # DOMAINS.md — local working notes, never pushed
+├── scripts/                   # local helpers — screenshots + static checks (scripts/README.md)
+│   ├── capture-screenshots.mjs # full-page captures → screenshots/ (gitignored, never pushed)
+│   ├── lint.sh                # node --check + the three static checks
+│   └── checks/                # check-sast · check-links · check-naming
+└── .gitignore                 # local-only paths: DOMAINS.md, screenshots/
 ```
 
-112 tracked files: ~4 979 lines of HTML/CSS/JS, 270 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+118 tracked files: ~4 979 lines of HTML/CSS/JS, 270 lines of content JSON, 51 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -360,6 +364,7 @@ Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfat
 - **Network:** zero third-party requests; fonts, images and content all come from this origin.
 - **Links:** `robots.txt`, `sitemap.xml`, `og-image` and every font path return HTTP 200 in production.
 - **Content keys:** every `data-i18n` key on both pages resolves in TR and EN — no empty or orphaned strings.
+- **Static checks:** `./scripts/lint.sh` parses every tracked script and runs three build-free checks — no hardcoded secret, dynamic code or third-party subresource; no broken relative link or `#fragment` in either README; every script, stylesheet and JSON file is kebab-case.
 
 <a id="tests"></a>
 
@@ -386,6 +391,7 @@ Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 27 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
 - **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — the device/breakpoint viewport matrix and the rules it guards.
+- **[`scripts/README.md`](./scripts/README.md)** — screenshot capture, the three static checks and `lint.sh`.
 
 ---
 
