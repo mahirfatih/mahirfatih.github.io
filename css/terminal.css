@@ -303,7 +303,7 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
 .formula-block:has(details[open]) .tag-closed { display: none; }
 .formula-block:has(details[open]) .tag-open { display: block; }
 .formula-details { margin-top: 20px; border-top: 1px solid #30363d; padding-top: 14px; }
-.formula-details summary { cursor: pointer; font-size: 12px; color: #58a6ff; letter-spacing: 1px; user-select: none; }
+.formula-details summary { cursor: pointer; font-size: 12px; color: #58a6ff; letter-spacing: 1px; user-select: none; line-height: 24px; min-height: 24px; }
 .formula-details summary:hover { color: #7ec8ff; }
 .formula-detail-body { padding-top: 16px; }
 .formula-step { font-size: 10px; letter-spacing: 1.5px; color: #6e7681; margin: 0 0 8px; text-transform: none; }

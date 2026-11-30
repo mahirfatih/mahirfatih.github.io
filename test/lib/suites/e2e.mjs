@@ -391,7 +391,7 @@ export async function run(t, context) {
 
                 const small = await page.evaluate(function () {
                     var out = [];
-                    var nodes = document.querySelectorAll('button, a, [role="tab"]');
+                    var nodes = document.querySelectorAll('button, a, [role="tab"], summary, input');
                     for (var i = 0; i < nodes.length; i++) {
                         var el = nodes[i];
                         var r = el.getBoundingClientRect();
