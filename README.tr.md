@@ -114,7 +114,7 @@ flowchart LR
 - **Açık / koyu tema** — `<html>` üzerinde `data-theme`, kalıcı; `color-scheme` senkron olduğu için form denetimleri ve kaydırma çubukları da temaya uyar.
 - **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 27 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
 - **Sıfır build adımı** — paketleyici, transpilatör, `node_modules` yok. İçerik çalışma anında çekilir; deploy = `git push`.
-- **Yalnızca self-hosted font** — 53 `woff2` (1.6 MB kütüphane), Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. Google Fonts yok, CDN yok, izleme yok.
+- **Yalnızca self-hosted font** — 55 `woff2` (5.4 MB kütüphane), Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. Google Fonts yok, CDN yok, izleme yok.
 - **280 px → 4K duyarlı** — telefon (dikey/yatay), tablet, masaüstü ve her kırılma noktasının iki yanında 55 çözünürlük doğrulandı: yatay taşma yok, mobilde 24×24 dokunma hedefleri ve yana kaymayan, eşit genişlikli üç sekme.
 - **Dürüst SEO** — yalnızca ana sayfa `index, follow`; `blueprint.html` / `editorial.html` stub'ları ve `404.html` `noindex, follow`, canonical bağlantıları `#blueprint` ve `#editorial`'i gösterir. `sitemap.xml` ve `robots.txt` yalnızca kök URL'yi gösterir; `og-image`, açıklama ve `theme-color` meta yerinde.
 - **Erişilebilirlik temelleri** — aktif panele uyan içeriğe geç bağlantısı, anahtarlarda `aria-pressed`, ok tuşlarıyla sekme gezinmesi, görünür `:focus-visible` çerçeveleri, `prefers-reduced-motion` desteği, ekran okuyucular için `.sr-only` başlıklar.

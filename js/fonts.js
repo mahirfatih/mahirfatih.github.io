@@ -1,6 +1,6 @@
 /* ==========================================================================
    fonts.js — ortak yazı tipi alt sistemi
-   28 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
+   29 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
    Varsayılan tasarıma göre farklıdır (data-font) ve tema başına saklanır.
    ========================================================================== */
 (function () {
@@ -47,6 +47,7 @@
         { id: 'spline',     label: 'Spline',          stack: '"Spline Sans Mono", ' + MONO },
         { id: 'notomono',   label: 'Noto Mono',       stack: '"Noto Sans Mono", ' + MONO },
         { id: 'openmono',   label: 'OpenMono',        stack: '"OpenMono", ' + MONO },
+        { id: 'openmononerd',label: 'OpenMono Nerd',  stack: '"OpenMono Nerd", ' + MONO },
         { id: 'plexsans',   label: 'Plex Sans',       stack: '"IBM Plex Sans", system-ui, -apple-system, sans-serif' },
         { id: 'plexcond',   label: 'Plex Sans Cond',  stack: '"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif' }
     ];

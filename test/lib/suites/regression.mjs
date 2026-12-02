@@ -79,7 +79,7 @@ export async function run(t, context) {
         const readmeTr = read(root, 'README.tr.md');
 
         const fonts = readdirSync(join(root, 'fonts')).filter(function (file) { return file.slice(-6) === '.woff2'; });
-        t.equal(fonts.length, 53, 'fonts/ holds the 53 files the README promises');
+        t.equal(fonts.length, 55, 'fonts/ holds the 55 files the README promises');
 
         const contentLines = contentFiles(root).reduce(function (sum, file) {
             return sum + lineCount(read(root, 'content/' + file));

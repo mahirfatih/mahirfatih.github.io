@@ -184,8 +184,8 @@ export async function run(t, context) {
         const fonts = loaded.sandbox.Fonts;
         const button = loaded.nodes.get('font-btn');
 
-        t.ok(Array.isArray(fonts.list) && fonts.list.length === 28, 'fonts: the list has 28 families');
-        t.equal(new Set(fonts.list.map(function (f) { return f.id; })).size, 28, 'fonts: every id is unique');
+        t.ok(Array.isArray(fonts.list) && fonts.list.length === 29, 'fonts: the list has 29 families');
+        t.equal(new Set(fonts.list.map(function (f) { return f.id; })).size, 29, 'fonts: every id is unique');
         t.equal(fonts.current, 'jetbrains', 'fonts: terminal opens on JetBrains');
         t.includes(button.textContent, 'JetBrains', 'fonts: the button shows the active family');
 
@@ -193,7 +193,7 @@ export async function run(t, context) {
         t.equal(fonts.current, 'cousine', 'fonts: one click moves to the next family');
         t.equal(store.get('font:terminal'), 'cousine', 'fonts: the choice is stored per design');
 
-        for (let i = 0; i < 27; i++) fonts.cycle();
+        for (let i = 0; i < 28; i++) fonts.cycle();
         t.equal(fonts.current, 'jetbrains', 'fonts: cycling wraps from the last family to the first');
 
         t.includes(button.getAttribute('aria-label'), 'Yazı tipini değiştir', 'fonts: the aria-label comes from ui.json');
