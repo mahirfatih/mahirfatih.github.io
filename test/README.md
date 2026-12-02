@@ -42,7 +42,7 @@ If Playwright or a browser is missing, `e2e` reports **SKIP** with the reason in
 | `ui` | every change | One `h1`, no skipped headings, named buttons and links, unique ids, the ids the scripts write into, metadata, no inline handlers, no third-party scripts. |
 | `integration` | every change | Real JSON loaded through the real `i18n.js`; `terminal.js`, `blueprint.js` and `editorial.js` render their panels; language/theme/font switches repaint and persist; **all three designs show the same formula text from `content/formula.json`**. |
 | `e2e` | before release | Real Chrome: manifesto and boot log render, details open, skip link focused first, TR/EN + theme + font survive reload, navigation between designs, clean console/network, **55 viewports × 4 views** without overflow, mobile touch targets, an equal-width tab rail that scrolls with the page, no sticky chrome or rule under the top bars, a per-element clipping audit, every picker family rendering the Turkish Latin Extended letters natively, and a visual diff against six committed screenshots (limit 2%). |
-| `regression` | before release | The formula is not duplicated back into `blueprint.json` or `terminal.js`, documentation numbers are true, sitemap/robots/CNAME agree, unused content keys are reported, no debug leftovers. |
+| `regression` | before release | The formula is not duplicated back into `blueprint.json` or `terminal.js`, documentation numbers are true, sitemap/robots/CNAME agree, unused content keys are reported, no debug leftovers, and every font face covers the required Turkish Latin Extended characters via `fc-scan` (split latin/latin-ext pairs grouped). |
 
 ## Run
 
