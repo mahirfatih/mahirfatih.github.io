@@ -44,6 +44,7 @@ when one of them resolves to the system font.
 | Recursive (Mono) | `recursive-regular.woff2` · `recursive-bold.woff2` | [OFL-1.1](https://github.com/ArrowType/recursive) | Copyright 2020 The Recursive Project Authors (https://github.com/arrowtype/recursive) |
 | Spline Sans Mono | `spline-regular.woff2` · `spline-bold.woff2` | [OFL-1.1](https://github.com/SorkinType/SplineSansMono) | Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono) |
 | Noto Sans Mono | `notomono-regular.woff2` · `notomono-bold.woff2` | [OFL-1.1](https://github.com/notofonts/latin-greek-cyrillic) | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic) |
+| OpenMono | `openmono-regular.woff2` · `openmono-bold.woff2` | [OFL-1.1](https://github.com/anomalyco/openmono) | Copyright (c) 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net); Copyright (c) 2025, Ahmed Hatem; Copyright (c) 2026, Anomaly |
 | IBM Plex Sans | `plexsans-latin.woff2` · `plexsans-latin-ext.woff2` | [OFL-1.1](https://github.com/IBM/plex) | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" |
 | IBM Plex Sans Condensed | `plexcond-latin.woff2` · `plexcond-latin-ext.woff2` | [OFL-1.1](https://github.com/IBM/plex) | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" |
 

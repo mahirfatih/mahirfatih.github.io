@@ -79,7 +79,7 @@ export async function run(t, context) {
         const readmeTr = read(root, 'README.tr.md');
 
         const fonts = readdirSync(join(root, 'fonts')).filter(function (file) { return file.slice(-6) === '.woff2'; });
-        t.equal(fonts.length, 51, 'fonts/ holds the 51 files the README promises');
+        t.equal(fonts.length, 53, 'fonts/ holds the 53 files the README promises');
 
         const contentLines = contentFiles(root).reduce(function (sum, file) {
             return sum + lineCount(read(root, 'content/' + file));
@@ -133,6 +133,63 @@ export async function run(t, context) {
 
         /* the test suite is documented */
         t.includes(readme, 'test/', 'README.md points at the test suite');
+    }
+
+    /* ================= every font face covers Turkish Latin Extended (fc-scan) ================= */
+    {
+        const fontFiles = readdirSync(join(root, 'fonts')).filter(function (file) {
+            return file.slice(-6) === '.woff2';
+        });
+        const TURKISH = ['Ç','Ğ','İ','Ö','Ş','Ü','ç','ğ','ı','ö','ş','ü'];
+
+        function fcScanCharset(file) {
+            const out = execFileSync('fc-scan', ['--format', '%{charset}', join(root, 'fonts', file)], {
+                encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']
+            });
+            return out.trim();
+        }
+
+        function hasChar(charset, ch) {
+            const cp = ch.codePointAt(0);
+            for (const part of charset.split(/\s+/).filter(Boolean)) {
+                const dash = part.indexOf('-');
+                if (dash !== -1) {
+                    const a = parseInt(part.slice(0, dash), 16);
+                    const b = parseInt(part.slice(dash + 1), 16);
+                    if (cp >= a && cp <= b) return true;
+                } else {
+                    if (parseInt(part, 16) === cp) return true;
+                }
+            }
+            return false;
+        }
+
+        let fcScanAvailable = true;
+        try { execFileSync('fc-scan', ['--version'], { stdio: 'ignore' }); }
+        catch (error) { fcScanAvailable = false; }
+
+        if (!fcScanAvailable) {
+            t.warn('fc-scan not found: font Latin Extended coverage not statically checked');
+        } else {
+            // Split faces (latin + latin-ext) cover Turkish together, not per file.
+            const groups = Object.create(null);
+            for (const file of fontFiles) {
+                const key = file
+                    .replace(/-latin-ext\.woff2$/, '')
+                    .replace(/-latin\.woff2$/, '')
+                    .replace(/\.woff2$/, '');
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(file);
+            }
+            t.ok(fontFiles.length > 0, 'fc-scan: fonts/ contains woff2 files');
+            for (const key of Object.keys(groups).sort()) {
+                const files = groups[key];
+                const charsets = files.map(fcScanCharset).join(' ');
+                const missing = TURKISH.filter(function (ch) { return !hasChar(charsets, ch); });
+                const label = files.length > 1 ? files.join(' + ') : files[0];
+                t.deepEqual(missing, [], 'fc-scan: ' + label + ' covers Turkish Latin Extended (ÇĞİÖŞÜçğıöşü)');
+            }
+        }
     }
 
     /* ================= content keys nobody renders ================= */

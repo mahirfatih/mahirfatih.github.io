@@ -114,7 +114,7 @@ flowchart LR
 - **Light / dark theme** — `data-theme` on `<html>`, persisted, `color-scheme` kept in sync so form controls and scrollbars follow.
 - **Font picker, remembered per design** — 27 families behind an `Aa · family ⌄` button; the choice is stored per design (`font:terminal` / `font:blueprint` / `font:editorial`), so the terminal can stay on JetBrains Mono while the other two use IBM Plex Sans.
 - **Zero build step** — no bundler, no transpiler, no `node_modules`. Content is fetched at runtime; `git push` is the deploy.
-- **Self-hosted fonts only** — 51 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
+- **Self-hosted fonts only** — 53 `woff2` files (1.6 MB library), subset to Latin + Latin Extended, so Turkish `ğ ş İ ı ç ö ü` renders correctly. No Google Fonts, no CDN, no tracking.
 - **Responsive 280 px → 4K** — 55 viewports across phone portrait/landscape, tablet, desktop and both sides of every breakpoint; no horizontal overflow, 24×24 mobile touch targets, and three equal-width tabs that never scroll sideways.
 - **Honest SEO** — only the home page is `index, follow`; the `blueprint.html` / `editorial.html` stubs and `404.html` are `noindex, follow`, with canonicals pointing at `#blueprint` and `#editorial`. `sitemap.xml` and `robots.txt` point at the root URL only, with `og-image`, description and `theme-color` meta in place.
 - **Accessibility basics** — skip link that follows the active panel, `aria-pressed` on toggles, arrow-key tab navigation, visible `:focus-visible` outlines, `prefers-reduced-motion` respected, `.sr-only` headings for screen readers.
