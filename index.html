@@ -1554,12 +1554,14 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                     <li><button type="button" class="font-chip" data-font-pick="recursive" aria-pressed="false">Recursive</button></li>
                     <li><button type="button" class="font-chip" data-font-pick="spline" aria-pressed="false">Spline Sans Mono</button></li>
                     <li><button type="button" class="font-chip" data-font-pick="notomono" aria-pressed="false">Noto Sans Mono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="openmono" aria-pressed="false">OpenMono</button></li>
+                    <li><button type="button" class="font-chip" data-font-pick="openmononerd" aria-pressed="false">OpenMono Nerd</button></li>
                     <li><button type="button" class="font-chip" data-font-pick="plexsans" aria-pressed="false">IBM Plex Sans</button></li>
                     <li><button type="button" class="font-chip" data-font-pick="plexcond" aria-pressed="false">IBM Plex Sans Cond</button></li>
                 </ul>
                 <p class="credit-note">
-                    <span lang="tr">27 yazı yüzü, hepsi kendi barındırılıyor · <a href="/fonts/LICENSES.md">lisanslar ve kaynaklar</a></span>
-                    <span lang="en">27 typefaces, all self-hosted · <a href="/fonts/LICENSES.md">licenses and sources</a></span>
+                    <span lang="tr">29 yazı yüzü, hepsi kendi barındırılıyor · <a href="/fonts/LICENSES.md">lisanslar ve kaynaklar</a></span>
+                    <span lang="en">29 typefaces, all self-hosted · <a href="/fonts/LICENSES.md">licenses and sources</a></span>
                 </p>
             </details>
         </main>
@@ -2022,7 +2024,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 </script>
 <script>/* ==========================================================================
    fonts.js — ortak yazı tipi alt sistemi
-   26 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
+   29 yazı tipi, tek liste; her tasarım kendi seçimini ayrı anahtarla hatırlar.
    Varsayılan tasarıma göre farklıdır (data-font) ve tema başına saklanır.
    ========================================================================== */
 (function () {
@@ -2059,6 +2061,8 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         { id: 'recursive',  label: 'Recursive',       stack: '"Recursive Mono", ' + MONO },
         { id: 'spline',     label: 'Spline',          stack: '"Spline Sans Mono", ' + MONO },
         { id: 'notomono',   label: 'Noto Mono',       stack: '"Noto Sans Mono", ' + MONO },
+        { id: 'openmono',   label: 'OpenMono',        stack: '"OpenMono", ' + MONO },
+        { id: 'openmononerd',label: 'OpenMono Nerd',  stack: '"OpenMono Nerd", ' + MONO },
         { id: 'plexsans',   label: 'Plex Sans',       stack: '"IBM Plex Sans", system-ui, -apple-system, sans-serif' },
         { id: 'plexcond',   label: 'Plex Sans Cond',  stack: '"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif' }
     ];
