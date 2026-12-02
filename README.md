@@ -248,7 +248,7 @@ mahirfatih.github.io/
 └── .gitignore                 # local-only paths: DOMAINS.md, screenshots/
 ```
 
-122 tracked files: ~4 979 lines of HTML/CSS/JS, 270 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+122 tracked files: ~4 884 lines of HTML/CSS/JS, 270 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
