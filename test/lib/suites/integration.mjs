@@ -145,11 +145,14 @@ export async function run(t, context) {
 
     /* ======================= theme ======================= */
     {
-        const buttons = loaded.document.querySelectorAll('button');
-        let themeButton = null;
-        for (const button of buttons) {
-            if ((button.getAttribute('id') || '').slice(-10) === '-theme-btn') { themeButton = button; break; }
+        /* i18n.js wires every design's theme button, so find them by id suffix
+           the way the script does, without relying on the selector engine. */
+        const themeButtons = [];
+        for (const button of loaded.document.querySelectorAll('button')) {
+            if ((button.getAttribute('id') || '').slice(-10) === '-theme-btn') themeButtons.push(button);
         }
+        t.equal(themeButtons.length, 3, 'index: every design has a theme button');
+        const themeButton = themeButtons[0];
         t.ok(themeButton !== null, 'index: a design theme button exists');
         const before = loaded.document.documentElement.getAttribute('data-theme');
         themeButton.click();

@@ -14,6 +14,18 @@ export const id = 'regression';
 export const title = 'single source, true documentation, public surface';
 export const scope = 'release-style pass';
 
+/* Compare the inlined copy with its source: ignore trailing whitespace and
+   runs of blank lines, but not a single character of code. */
+function normalise(source) {
+    return source
+        .replace(/\r\n/g, '\n')
+        .split('\n')
+        .map(function (line) { return line.replace(/\s+$/, ''); })
+        .join('\n')
+        .replace(/\n{2,}/g, '\n')
+        .trim();
+}
+
 function git(root, args) {
     try {
         return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -203,6 +215,51 @@ export async function run(t, context) {
             if (key.indexOf('.') === -1) continue;
             const used = both.indexOf('formula.' + key) !== -1 || both.indexOf(key.split('.').pop()) !== -1;
             if (!used) t.warn('formula.' + key + ' is in content/formula.json but no design renders it');
+        }
+    }
+
+    /* ============ the inlined SPA and js/ + css/ are the same code ============
+       index.html carries its own copy of i18n/fonts/terminal/blueprint/editorial
+       and of the four stylesheets, because the SPA must work from one request.
+       The copies drifted once already (refresh(), full-bleed margin, the formula
+       accordion), so the release gate compares them line for line. */
+    {
+        const html = read(root, 'index.html');
+        const scripts = {};
+        const stylePattern = /<script>([\s\S]*?)<\/script>/g;
+        let match;
+        while ((match = stylePattern.exec(html)) !== null) {
+            const body = match[1];
+            const marker = body.match(/^\/\*\s*=+\s*\n\s*(i18n|fonts|terminal|blueprint|editorial)\.js —/m);
+            if (marker) scripts[marker[1]] = body;
+        }
+
+        const styles = {};
+        const sheetPattern = /<style([^>]*)>([\s\S]*?)<\/style>/g;
+        while ((match = sheetPattern.exec(html)) !== null) {
+            const tab = (match[1].match(/data-tab="(\w+)"/) || [])[1];
+            const css = match[2];
+            if (tab) styles[tab] = css;
+            else if (css.indexOf('base.css — ') !== -1) styles.base = css;
+        }
+
+        for (const name of ['i18n', 'fonts', 'terminal', 'blueprint', 'editorial']) {
+            t.ok(scripts[name] !== undefined, 'index.html inlines ' + name + '.js');
+            if (scripts[name] === undefined) continue;
+            const inline = normalise(scripts[name]);
+            const file = normalise(read(root, 'js/' + name + '.js'));
+            t.ok(inline === file, 'index.html inlines js/' + name + '.js unchanged (the test suite must run the shipped code)');
+        }
+
+        for (const name of ['base', 'terminal', 'blueprint', 'editorial']) {
+            t.ok(styles[name] !== undefined, 'index.html inlines css/' + name + '.css');
+            if (styles[name] === undefined) continue;
+            const inline = normalise(styles[name]);
+            const file = normalise(read(root, 'css/' + name + '.css'));
+            t.ok(inline === file, 'index.html inlines css/' + name + '.css unchanged');
+            if (name === 'base') {
+                t.equal((inline.match(/@font-face\s*\{/g) || []).length, 55, 'the inlined base.css keeps all 55 faces');
+            }
         }
     }
 

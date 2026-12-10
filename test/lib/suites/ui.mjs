@@ -37,6 +37,12 @@ function attribute(raw, name) {
     return match ? match[1] : null;
 }
 
+/* A submit control is only right inside a real form (the 404 command line).
+   Everything else is a plain button. */
+function buttonInsideForm(page, html) {
+    return page === '404.html' && /<form\b/i.test(html);
+}
+
 function headings(html) {
     const levels = [];
     const pattern = /<h([1-6])\b/g;
@@ -106,7 +112,9 @@ export async function run(t, context) {
             const name = attribute(button.attributes, 'aria-label') || stripTags(button.inner);
             t.ok(name && name.trim() !== '', page + ' button "' + (attribute(button.attributes, 'id') || stripTags(button.inner).slice(0, 18)) + '" has an accessible name');
             const type = attribute(button.attributes, 'type');
-            if (type !== null) t.equal(type, 'button', page + ' button declares type="button"');
+            // a command-line form needs a submit control; everything else is a plain button
+            const expected = buttonInsideForm(page, html, button) ? 'submit' : 'button';
+            if (type !== null) t.equal(type, expected, page + ' button declares type="' + expected + '"');
         }
 
         for (const link of tags(html, 'a')) {
@@ -133,7 +141,10 @@ export async function run(t, context) {
             t.ok(ids.indexOf(id) !== -1, page + ' has #' + id + ' (the scripts write into it)');
         }
 
-        /* ---- skip links come before each view and target its own main ---- */
+        /* ---- one skip link, before the tab bar, retargeted on every tab switch ----
+           A copy inside each panel would be read twice by a screen reader, and the
+           hidden copies never help: the global link already points at the active
+           panel's own <main> (the SPA script rewrites its href). */
         if (full) {
             const globalSkip = html.indexOf('class="skip-link spa-skip-link"');
             const tabBar = html.indexOf('<nav class="spa-tabs"');
@@ -141,11 +152,9 @@ export async function run(t, context) {
             t.includes(html, 'href="#terminal-main"', page + ' skip link starts at the terminal content');
             for (const view of VIEWS) {
                 const body = panel(html, view);
-                const skipAt = body.indexOf('class="skip-link"');
-                const mainAt = body.indexOf('id="' + view + '-main"');
-                t.ok(skipAt !== -1, page + ' ' + view + ' has a skip link');
-                t.ok(skipAt > -1 && skipAt < mainAt, page + ' ' + view + ' puts the skip link before its content');
-                t.includes(body, 'href="#' + view + '-main"', page + ' ' + view + ' skip link targets its main');
+                t.ok(body.indexOf('class="skip-link"') === -1, page + ' ' + view + ' has no second skip link');
+                t.matches(body, new RegExp('<main[^>]*id="' + view + '-main"[^>]*tabindex="-1"'),
+                    page + ' ' + view + ' main can receive focus');
             }
         } else if (minimal) {
             const skipAt = html.indexOf('class="skip-link"');

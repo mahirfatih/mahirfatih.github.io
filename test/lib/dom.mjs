@@ -92,18 +92,41 @@ export function parseMarkup(html) {
     return { nodes: nodes, byId: byId };
 }
 
+/* Prefix and suffix attribute selectors are how the real scripts find the
+   design-prefixed controls ([id$="-theme-btn"]); handle them and a tag filter. */
+function matchesAttribute(node, selector) {
+    const attribute = selector.match(/^\[([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:([~^$*|]?=)(["']?)([^"'\]]*)\3)?\]$/);
+    if (!attribute) return null;
+    const name = attribute[1];
+    if (!node.hasAttribute(name)) return false;
+    if (attribute[2] === undefined) return true;
+    const value = String(node.getAttribute(name));
+    const expected = attribute[4];
+    if (attribute[2] === '=') return value === expected;
+    if (attribute[2] === '$=') return value.slice(-expected.length) === expected;
+    if (attribute[2] === '^=') return value.slice(0, expected.length) === expected;
+    if (attribute[2] === '*=') return value.indexOf(expected) !== -1;
+    return false;
+}
+
 function matches(node, selector) {
-    const attribute = selector.match(/^\[([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:=["']?([^"'\]]*)["']?)?\]$/);
-    if (attribute) {
-        const name = attribute[1];
-        if (!node.hasAttribute(name)) return false;
-        if (attribute[2] === undefined) return true;
-        return node.getAttribute(name) === attribute[2];
+    const trimmed = String(selector).trim();
+    const scoped = trimmed.match(/^([a-zA-Z][a-zA-Z0-9-]*)(.*)$/);
+    if (scoped && scoped[2]) {
+        if (node.tagName !== scoped[1].toUpperCase()) return false;
+        return matchesAttribute(node, scoped[2]) === true;
     }
-    const id = selector.match(/^#([A-Za-z0-9_-]+)$/);
+    const attribute = matchesAttribute(node, trimmed);
+    if (attribute !== null) return attribute;
+    const id = trimmed.match(/^#([A-Za-z0-9_-]+)$/);
     if (id) return node.getAttribute('id') === id[1];
-    const tag = selector.match(/^([a-zA-Z][a-zA-Z0-9-]*)$/);
+    const tag = trimmed.match(/^([a-zA-Z][a-zA-Z0-9-]*)$/);
     if (tag) return node.tagName === tag[1].toUpperCase();
+    const classes = trimmed.match(/^\.([A-Za-z0-9_-]+)$/);
+    if (classes) {
+        const value = node.getAttribute('class');
+        return value !== null && (' ' + value + ' ').indexOf(' ' + classes[1] + ' ') !== -1;
+    }
     return false;
 }
 

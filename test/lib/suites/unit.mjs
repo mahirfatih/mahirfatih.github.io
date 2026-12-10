@@ -70,12 +70,15 @@ function terminalData(overrides) {
 
 async function renderTerminal(data, lang) {
     const site = fakeSite(data, lang);
+    /* the SPA ids carry the design prefix; the suite renders that page shape */
     const loaded = await runScripts(ROOT, ['js/terminal.js'], {
-        ids: ['manifesto', 'system-logs'],
+        html: '<html data-lang="tr"><body data-sections=""><main id="terminal-main">' +
+            '<div id="terminal-system-logs"></div><div id="terminal-manifesto"></div>' +
+            '</main></body></html>',
         sandbox: { Site: site }
     });
     await tick();
-    return { site: site, loaded: loaded, logs: loaded.nodes.get('system-logs'), body: loaded.nodes.get('manifesto') };
+    return { site: site, loaded: loaded, logs: loaded.nodes.get('terminal-system-logs'), body: loaded.nodes.get('terminal-manifesto') };
 }
 
 export async function run(t, context) {
@@ -166,12 +169,12 @@ export async function run(t, context) {
 
     /* ================= fonts.js — cycling and storage ================= */
     {
-        const html = '<html data-lang="tr" data-font="jetbrains" data-design="terminal"><body data-sections=""></body></html>';
+        const html = '<html data-lang="tr" data-font="jetbrains" data-design="terminal"><body data-sections="">' +
+            '<button type="button" id="terminal-font-btn" data-font-compact>JetBrains</button></body></html>';
         const store = new Map();
         const site = fakeSite({ ui: { tr: { fontToggle: 'Yazı tipini değiştir' }, en: { fontToggle: 'Change font' } } });
         const loaded = await runScripts(root, ['js/fonts.js'], {
             html: html,
-            ids: ['font-btn'],
             sandbox: {
                 Site: site,
                 localStorage: {
@@ -182,7 +185,7 @@ export async function run(t, context) {
             }
         });
         const fonts = loaded.sandbox.Fonts;
-        const button = loaded.nodes.get('font-btn');
+        const button = loaded.nodes.get('terminal-font-btn');
 
         t.ok(Array.isArray(fonts.list) && fonts.list.length === 29, 'fonts: the list has 29 families');
         t.equal(new Set(fonts.list.map(function (f) { return f.id; })).size, 29, 'fonts: every id is unique');
@@ -247,17 +250,19 @@ export async function run(t, context) {
     {
         const site = fakeSite({});
         const loaded = await runScripts(root, ['js/blueprint.js'], {
-            ids: ['dimension-end-year'],
+            html: '<html data-lang="tr"><body data-sections=""><main id="blueprint-main">' +
+                '<span id="blueprint-dimension-end-year"></span></main></body></html>',
             sandbox: { Site: site }
         });
         await tick();
-        t.equal(loaded.nodes.get('dimension-end-year').textContent, String(new Date().getFullYear()),
+        t.equal(loaded.nodes.get('blueprint-dimension-end-year').textContent, String(new Date().getFullYear()),
             'blueprint: the dimension line ends on the current year');
     }
 
     /* ================= i18n.js — fallback, guards, theme ================= */
     {
         const html = '<html data-lang="tr"><body data-sections=""></body></html>';
+        /* the standalone pages still carry the bare id; the fallback must keep them working */
         const loaded = await runScripts(root, ['js/i18n.js'], {
             html: html,
             ids: ['theme-btn'],

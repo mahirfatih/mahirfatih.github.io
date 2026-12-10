@@ -399,6 +399,9 @@ export async function run(t, context) {
                         /* WCAG 2.5.8 exempts links inside a sentence; a skip link is
                            measured when focused, not while it is visually hidden. */
                         if (el.tagName === 'A' && (el.closest('p') || el.classList.contains('skip-link'))) continue;
+                        /* a .sr-only control (the 404 shell's submit) is for assistive
+                           tech only; it is never a touch target on screen. */
+                        if (el.classList.contains('sr-only')) continue;
                         if (r.width < 23.5 || r.height < 23.5) {
                             out.push((el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24) +
                                 ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
