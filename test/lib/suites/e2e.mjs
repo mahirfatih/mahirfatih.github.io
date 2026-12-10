@@ -203,6 +203,14 @@ export async function run(t, context) {
             await page.locator('#panel-terminal [id$="-theme-btn"]').click();
             const themeAfter = await page.getAttribute('html', 'data-theme');
             t.ok(themeBefore !== themeAfter, 'terminal: the theme button flips the theme');
+            const themeMeta = await page.evaluate(function () {
+                return Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) {
+                    return m.getAttribute('content');
+                });
+            });
+            t.ok(themeMeta.length > 0 && themeMeta.every(function (color) {
+                return color === (themeAfter === 'dark' ? '#0d1117' : '#f4f5f7');
+            }), 'terminal: theme-color follows the chosen theme, not the OS preference');
             t.equal(await page.evaluate(function () { return localStorage.getItem('theme'); }), themeAfter,
                 'terminal: the theme is stored');
 
@@ -319,6 +327,16 @@ export async function run(t, context) {
             t.equal(await page.locator('#panel-editorial .epigraph').count(), 1,
                 'editorial: the book-plate quote is present');
 
+            await page.locator('#spa-tab-terminal').focus();
+            await page.keyboard.press('End');
+            t.equal(await page.evaluate(function () {
+                return document.querySelector('[role="tab"][aria-selected="true"]').getAttribute('data-spa-tab');
+            }), 'editorial', 'nav: End selects the last tab');
+            await page.keyboard.press('Home');
+            t.equal(await page.evaluate(function () {
+                return document.querySelector('[role="tab"][aria-selected="true"]').getAttribute('data-spa-tab');
+            }), 'terminal', 'nav: Home selects the first tab');
+
             clean(t, report, 'navigation');
             await page.close();
         }
@@ -341,6 +359,27 @@ export async function run(t, context) {
             await page.close();
         }
 
+        /* ================= font preload matches the saved choice ================= */
+        {
+            const context = await browser.newContext();
+            await context.addInitScript(function () {
+                localStorage.setItem('activeTab', 'terminal');
+                localStorage.setItem('font:terminal', 'cousine');
+            });
+            const page = await context.newPage();
+            await page.goto(server.base + '/', { waitUntil: 'load' });
+            const preloaded = await page.evaluate(function () {
+                return Array.prototype.map.call(document.querySelectorAll('link[rel="preload"][as="font"]'),
+                    function (link) { return decodeURIComponent(link.getAttribute('href')).split('/').pop(); });
+            });
+            t.ok(preloaded.indexOf('cousine-regular.woff2') !== -1 &&
+                preloaded.indexOf('cousine-bold.woff2') !== -1,
+                'preload: the saved font is preloaded');
+            t.ok(!preloaded.some(function (file) { return file.indexOf('jetbrains') === 0; }),
+                'preload: the unused design default is not downloaded');
+            await context.close();
+        }
+
         /* ================= the 404 page ================= */
         {
             const page = await browser.newPage();
@@ -352,6 +391,18 @@ export async function run(t, context) {
             t.ok((await page.locator('body').innerText()).length > 20, '404: it renders its message');
             clean(t, report, '404');
             await page.close();
+
+            const enPage = await browser.newPage();
+            const enReport = watch(enPage);
+            await enPage.addInitScript(function () { localStorage.setItem('lang', 'en'); });
+            await enPage.goto(server.base + '/404.html', { waitUntil: 'load' });
+            const lead = await enPage.locator('.lead').innerText();
+            t.ok(lead.indexOf('The page you are looking for') !== -1 && lead.indexOf('Aradığınız') === -1,
+                '404: English mode shows only the English sentence');
+            t.equal(await enPage.locator('.cmds').getAttribute('aria-label'), 'Site links',
+                '404: the command navigation label follows the language');
+            clean(t, enReport, '404 english');
+            await enPage.close();
         }
 
         /* ===== responsive: every design at every device and breakpoint edge ===== */

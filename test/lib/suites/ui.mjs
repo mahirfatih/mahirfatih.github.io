@@ -156,6 +156,9 @@ export async function run(t, context) {
                 t.matches(body, new RegExp('<main[^>]*id="' + view + '-main"[^>]*tabindex="-1"'),
                     page + ' ' + view + ' main can receive focus');
             }
+            t.equal((html.match(/<main\b[^>]*\bid="[^"]+-main"[^>]*>/g) || []).filter(function (tag) {
+                return !/\bhidden\b/.test(tag);
+            }).length, 1, page + ' has exactly one unhidden main landmark');
         } else if (minimal) {
             const skipAt = html.indexOf('class="skip-link"');
             const mainAt = html.indexOf('id="main"');
