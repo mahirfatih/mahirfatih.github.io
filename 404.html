@@ -41,10 +41,10 @@
 
             <h1 class="headline">PAGE NOT FOUND</h1>
             <p class="lead">
-                Aradığınız sayfa bulunamadı.<br>
+                <span lang="tr">Aradığınız sayfa bulunamadı.<br></span>
                 <span lang="en">The page you are looking for does not exist.</span>
             </p>
-            <p class="ln ln-cue">Type "help" for a list of available commands.</p>
+            <p class="ln ln-cue"><span lang="tr">"help" yazarak komut listesini görebilirsiniz.</span><span lang="en">Type "help" for a list of available commands.</span></p>
             <p class="ln"><span class="ps1">mahirfatih@architect:~#</span> <span class="cmd">cd</span></p>
             <nav class="cmds" aria-label="Site bağlantıları">
                 <a href="/">[Home]</a>
@@ -160,10 +160,13 @@
         var cursor = 0;
 
         function applyLanguage() {
-            text = copy[html.getAttribute('lang') === 'en' ? 'en' : 'tr'];
+            var en = html.getAttribute('lang') === 'en';
+            text = copy[en ? 'en' : 'tr'];
             label.textContent = text.label;
             input.setAttribute('placeholder', text.placeholder);
             hint.textContent = text.hint;
+            var links = document.querySelector('.cmds');
+            if (links) links.setAttribute('aria-label', en ? 'Site links' : 'Site bağlantıları');
         }
 
         function run(raw) {

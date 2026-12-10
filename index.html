@@ -44,14 +44,31 @@ try {
     if (ORDER.indexOf(tab) === -1) tab = 'terminal';
     d.dataset.tab = tab;
     d.dataset.design = tab;
+    var KNOWN_FONTS = ['jetbrains', 'cousine', 'cascadia', 'firacode', 'hack', 'victor',
+        'plex', 'inconsolata', 'maple', 'geist', 'departure', 'tiny5', 'monaspace',
+        'commit', 'sourcecode', 'martian', 'space', 'atkinson', 'intelone', 'overpass',
+        'fragment', 'azeret', 'recursive', 'spline', 'notomono', 'openmono',
+        'openmononerd', 'plexsans', 'plexcond'];
     var font = localStorage.getItem('font:' + tab) || (tab === 'terminal' ? 'jetbrains' : 'plexsans');
+    if (KNOWN_FONTS.indexOf(font) === -1) font = tab === 'terminal' ? 'jetbrains' : 'plexsans';
     d.dataset.font = font;
 
-    /* Preload only the faces the active design actually uses. */
-    var faces = tab === 'terminal'
-        ? ['jetbrains-latin', 'jetbrains-latin-ext']
-        : ['plexsans-latin', 'plexsans-latin-ext'];
-    if (tab === 'blueprint') faces.push('plexcond-latin');
+    /* Preload the faces actually used, including a saved non-default font. */
+    var VARIABLE_FACES = {
+        jetbrains: ['jetbrains-latin', 'jetbrains-latin-ext'],
+        plexsans: ['plexsans-latin', 'plexsans-latin-ext'],
+        plexcond: ['plexcond-latin', 'plexcond-latin-ext']
+    };
+    var SINGLE_WEIGHT = { departure: 1, tiny5: 1, fragment: 1 };
+    function facesFor(id) {
+        if (VARIABLE_FACES[id]) return VARIABLE_FACES[id].slice();
+        var names = [id + '-regular'];
+        if (!SINGLE_WEIGHT[id]) names.push(id + '-bold');
+        return names;
+    }
+    var faces = facesFor(font);
+    if (tab === 'blueprint') faces = faces.concat(['plexcond-latin']);
+    faces = faces.filter(function (name, i) { return faces.indexOf(name) === i; });
     faces.forEach(function (name) {
         var link = document.createElement('link');
         link.rel = 'preload';
@@ -1585,7 +1602,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                 </div>
             </noscript>
 
-            <main id="blueprint-main" tabindex="-1" aria-label="Blueprint">
+            <main id="blueprint-main" tabindex="-1" aria-label="Blueprint" hidden>
 
                 <!-- ---------- title block ---------- -->
                 <section class="hero">
@@ -1737,7 +1754,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         </div>
     </header>
 
-    <main id="editorial-main" class="wrap" tabindex="-1" aria-label="Editorial">
+    <main id="editorial-main" class="wrap" tabindex="-1" aria-label="Editorial" hidden>
         <section class="ed-hero" aria-labelledby="editorial-ed-title">
             <p class="eyebrow"><span class="cmd">WHOAMI</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
             <h1 id="editorial-ed-title" data-i18n="profile.name">Mahir Fatih</h1>
@@ -1842,11 +1859,27 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
        so a stored light preference must not rewrite the attribute. */
     var fixedTheme = html.hasAttribute('data-fixed-theme');
 
+    /* The browser chrome colour must match the chosen theme, not the OS one. */
+    var THEME_META = {
+        terminal: { light: '#f4f5f7', dark: '#0d1117' },
+        blueprint: { light: '#e8edf0', dark: '#0f2a44' },
+        editorial: { light: '#f6f7f9', dark: '#0b0f14' }
+    };
+
+    function paintThemeMeta(value) {
+        var design = html.getAttribute('data-design') || 'terminal';
+        var colors = THEME_META[design] || THEME_META.terminal;
+        var color = colors[value === 'dark' ? 'dark' : 'light'];
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var m = 0; m < metas.length; m++) metas[m].setAttribute('content', color);
+    }
+
     function applyTheme(value) {
         if (fixedTheme) value = 'dark';
         html.setAttribute('data-theme', value);
         var buttons = themeButtons();
         for (var b = 0; b < buttons.length; b++) buttons[b].setAttribute('aria-pressed', String(value === 'dark'));
+        paintThemeMeta(value);
     }
 
     function setTheme(value, persist) {
@@ -2491,6 +2524,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
     };
     var tabs = document.querySelectorAll('[data-spa-tab]');
     var panels = document.querySelectorAll('[role="tabpanel"]');
+    var mains = document.querySelectorAll('[role="tabpanel"] main');
     var tabStyles = document.querySelectorAll('.tab-styles');
     var tabArray = Array.prototype.slice.call(tabs);
     var currentTab = html.dataset.tab || 'terminal';
@@ -2502,11 +2536,10 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
     function updateMeta(name) {
         document.title = TITLES[name];
+        var theme = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var color = COLORS[name][theme];
         var metas = document.querySelectorAll('meta[name="theme-color"]');
-        for (var i = 0; i < metas.length; i++) {
-            var dark = /dark/.test(metas[i].getAttribute('media') || '');
-            metas[i].setAttribute('content', dark ? COLORS[name].dark : COLORS[name].light);
-        }
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
     }
 
     function switchTab(name, pushHistory) {
@@ -2523,6 +2556,11 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             var pt = p.id.replace('panel-', '');
             if (pt === name) p.removeAttribute('hidden');
             else p.setAttribute('hidden', '');
+        });
+        // keep a single unhidden <main> landmark and skip target in the DOM
+        mains.forEach(function (m) {
+            if (m.id.replace('-main', '') === name) m.removeAttribute('hidden');
+            else m.setAttribute('hidden', '');
         });
         // <style hidden> does NOT disable CSS — use the media attribute instead.
         tabStyles.forEach(function (s) {
@@ -2566,6 +2604,8 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         var ni = -1;
         if (e.key === 'ArrowRight') ni = Math.min(ci + 1, tabArray.length - 1);
         if (e.key === 'ArrowLeft') ni = Math.max(ci - 1, 0);
+        if (e.key === 'Home') ni = 0;
+        if (e.key === 'End') ni = tabArray.length - 1;
         if (ni !== -1 && ni !== ci) {
             tabArray[ni].focus();
             switchTab(tabArray[ni].getAttribute('data-spa-tab'), true);

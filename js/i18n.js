@@ -50,11 +50,27 @@
        so a stored light preference must not rewrite the attribute. */
     var fixedTheme = html.hasAttribute('data-fixed-theme');
 
+    /* The browser chrome colour must match the chosen theme, not the OS one. */
+    var THEME_META = {
+        terminal: { light: '#f4f5f7', dark: '#0d1117' },
+        blueprint: { light: '#e8edf0', dark: '#0f2a44' },
+        editorial: { light: '#f6f7f9', dark: '#0b0f14' }
+    };
+
+    function paintThemeMeta(value) {
+        var design = html.getAttribute('data-design') || 'terminal';
+        var colors = THEME_META[design] || THEME_META.terminal;
+        var color = colors[value === 'dark' ? 'dark' : 'light'];
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var m = 0; m < metas.length; m++) metas[m].setAttribute('content', color);
+    }
+
     function applyTheme(value) {
         if (fixedTheme) value = 'dark';
         html.setAttribute('data-theme', value);
         var buttons = themeButtons();
         for (var b = 0; b < buttons.length; b++) buttons[b].setAttribute('aria-pressed', String(value === 'dark'));
+        paintThemeMeta(value);
     }
 
     function setTheme(value, persist) {
