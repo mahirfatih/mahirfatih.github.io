@@ -250,7 +250,7 @@ mahirfatih.github.io/
 └── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-122 izlenen dosya: ≈4 930 satır HTML/CSS/JS, 280 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+122 izlenen dosya: ≈4 990 satır HTML/CSS/JS, 280 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
