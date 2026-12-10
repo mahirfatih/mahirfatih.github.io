@@ -26,7 +26,7 @@
         return root ? (root[lang] || root.tr || root.en || null) : null;
     }
 
-    function byId(id) { return document.getElementById('editorial-' + id) || document.getElementById(id); }
+    function byId(id) { return document.getElementById(id); }
 
     function formulaHtml(t) {
         if (!t || !t.simple) return '';
@@ -88,28 +88,28 @@
         var formula = pick(Site.data.formula, lang);
         var quote = Site.data.terminal && Site.data.terminal[lang] ? Site.data.terminal[lang].quote : '';
 
-        var body = byId('manifesto-body');
+        var body = byId('editorial-manifesto-body');
         if (body) body.innerHTML = manifestoHtml(manifesto, formula);
 
-        var quoteNode = byId('epigraph-text');
+        var quoteNode = byId('editorial-epigraph-text');
         if (quoteNode) quoteNode.textContent = quote || '';
 
-        var stack = byId('stack-list');
+        var stack = byId('editorial-stack-list');
         if (stack) {
             var items = Array.isArray(editorial.stack) ? editorial.stack : [];
             stack.innerHTML = items.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
         }
 
-        var contact = byId('contact-grid');
+        var contact = byId('editorial-contact-grid');
         if (contact) contact.innerHTML = contactHtml(editorial);
 
-        var work = byId('stat-work');
+        var work = byId('editorial-stat-work');
         if (work && profile.workStart) work.textContent = (new Date().getFullYear() - profile.workStart) + '+';
 
-        var code = byId('stat-code');
+        var code = byId('editorial-stat-code');
         if (code && profile.codeStart) code.textContent = (new Date().getFullYear() - profile.codeStart) + '+';
 
-        var year = byId('year');
+        var year = byId('editorial-year');
         if (year) year.textContent = String(new Date().getFullYear());
     }
 

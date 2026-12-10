@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect</title>
-    <meta name="description" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect. 1998'den beri kod yazıyor; dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ ve yerel LLM çözümleri.">
+    <meta name="description" content="Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect. 1998'den beri kod; dağıtık sistemler, veritabanları, blok zinciri, yapay zekâ ve yerel LLM.">
     <meta name="author" content="Mahir Fatih">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
@@ -223,6 +223,8 @@ html[data-theme="dark"] [tabindex]:focus-visible { outline-color: var(--accent-c
     text-decoration: none; transition: top .15s ease;
 }
 .skip-link:focus { top: clamp(8px, 2vw, 16px); }
+/* the skip target only needs to be focusable, not outlined as a block */
+main[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- JavaScript off ---------- */
 .noscript-note {
@@ -511,7 +513,8 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
     .header-controls { width: 100%; justify-content: flex-start; }
     .theme-toggle, .lang-toggle, .font-toggle, .design-toggle { padding: 11px 14px; font-size: 12px; min-height: 44px; }
     .manifesto-content p { text-align: left; text-indent: 1em; }
-    .manifesto-content a { padding: 7px 1px; }
+    /* inline links stay in the sentence but get a real 24px tap height */
+    .manifesto-content a { padding: 7px 1px; line-height: 24px; }
 }
 /* Very narrow phones (≤400px): the channel links cannot fit one row — wrap. */
 @media (max-width: 400px) {
@@ -536,8 +539,19 @@ html[data-design="terminal"] .font-toggle[data-font-compact]::after {
 .formula-details { margin-top: 20px; border-top: 1px solid #30363d; padding-top: 14px; }
 .formula-details summary { cursor: pointer; font-size: 12px; color: #58a6ff; letter-spacing: 1px; user-select: none; line-height: 24px; min-height: 24px; }
 .formula-details summary:hover { color: #7ec8ff; }
-.formula-detail-body { padding-top: 16px; }
-.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #6e7681; margin: 0 0 8px; text-transform: none; }
+.formula-detail-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 1500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.formula-detail-body > * { overflow: hidden; }
+.formula-detail-body > :first-child { padding-top: 16px; }
+.formula-details[open] .formula-detail-body { grid-template-rows: 1fr; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .formula-detail-body { transition: none; }
+}
+.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #9aa4b2; margin: 0 0 8px; text-transform: none; }
 .formula-block .formula-explain { font-size: 12.5px; color: #a9b4c0; line-height: 1.85; margin: 26px 0 0; text-align: justify; border-top: 1px solid #30363d; padding-top: 16px; font-style: italic; }
 
 .formula-step-gap { margin-top: 18px; }
@@ -927,7 +941,7 @@ h2 .sub {
 .formula-details summary { cursor: pointer; font-size: 12px; color: #7ec8ff; letter-spacing: 1px; user-select: none; line-height: 24px; min-height: 24px; }
 .formula-details summary:hover { color: #a9d4ff; }
 .formula-detail-body { padding-top: 16px; }
-.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #6e8aa8; margin: 0 0 8px; text-transform: none; }
+.formula-step { font-size: 10px; letter-spacing: 1.5px; color: #a9c4dc; margin: 0 0 8px; text-transform: none; }
 .formula-block .formula-explain { font-size: 12.5px; color: #9ab; line-height: 1.85; margin: 26px 0 0; text-align: justify; border-top: 1px solid #1e4a6e; padding-top: 16px; font-style: italic; }
 
 .formula-step-gap { margin-top: 18px; }
@@ -982,7 +996,7 @@ html { scrollbar-color: var(--accent) var(--paper); }
     --ed-panel: #ffffff;
     --ed-ink: #141920;
     --ed-ink2: #525d6b;
-    --ed-ink3: #8b95a3;
+    --ed-ink3: #5f6b78;
     --ed-line: #dfe4ea;
     --ed-soft: #f0f3f7;
     --ed-accent: #0b5fce;
@@ -992,6 +1006,7 @@ html { scrollbar-color: var(--accent) var(--paper); }
     --ed-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --accent-color: #0b5fce;
     --accent-ink: #ffffff;
+    --ed-seg-ink: #ffffff;
 }
 
 html[data-theme="dark"] {
@@ -999,7 +1014,7 @@ html[data-theme="dark"] {
     --ed-panel: #111821;
     --ed-ink: #e9eef5;
     --ed-ink2: #a3b0bd;
-    --ed-ink3: #6f7d8b;
+    --ed-ink3: #96a3b1;
     --ed-line: #202a35;
     --ed-soft: #151d27;
     --ed-accent: #62aaff;
@@ -1008,6 +1023,8 @@ html[data-theme="dark"] {
     --ed-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .8);
     --accent-color: #62aaff;
     --accent-ink: #0b1b2b;
+    /* white on #62aaff is 2.4:1 — the active segment needs dark ink */
+    --ed-seg-ink: #0b1b2b;
 }
 
 * { box-sizing: border-box; }
@@ -1046,7 +1063,7 @@ a:hover { text-decoration: underline; }
 
 .seg { display: flex; border: 1px solid var(--ed-line); border-radius: 8px; overflow: hidden; background: var(--ed-panel); }
 .seg button { font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 7px 10px; border: 0; background: transparent; color: var(--ed-ink3); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ed-accent); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--ed-accent); color: var(--ed-seg-ink, #fff); }
 
 .ed-btn {
     font: inherit; font-size: 12px; color: var(--ed-ink2);
@@ -1218,6 +1235,8 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
     .contact-grid { grid-template-columns: 1fr; }
     .principle { padding: 20px; }
     .ed-footer { padding-bottom: 96px; }
+    /* inline links keep their place in the sentence but get a 24px tap height */
+    .prose a { padding: 4px 1px; line-height: 24px; }
 }
 @media (max-width: 420px) {
     .sec-head .note { display: none; }
@@ -1442,7 +1461,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 </head>
 <body data-sections="ui,profile,manifesto,contact,terminal,formula,blueprint,editorial">
 <a class="skip-link spa-skip-link" href="#terminal-main" data-i18n="ui.skipLink">İçeriğe geç</a>
-<nav class="spa-tabs" role="tablist" aria-label="Design tabs">
+<nav class="spa-tabs" role="tablist" data-i18n-aria="ui.tabsLabel" aria-label="Design tabs">
     <span class="tab-rail-label" aria-hidden="true"></span>
     <button type="button" role="tab" data-spa-tab="terminal" aria-selected="true" aria-controls="panel-terminal" id="spa-tab-terminal"><span class="tab-num" aria-hidden="true">01</span><span class="tab-icon tab-icon-terminal" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 4.4 7.4 8l-4.2 3.6"/><path d="M9.2 12.4h4"/></svg></span><span class="tab-name">terminal</span><span class="tab-caret" aria-hidden="true">▌</span></button>
     <button type="button" role="tab" data-spa-tab="blueprint" aria-selected="false" aria-controls="panel-blueprint" id="spa-tab-blueprint"><span class="tab-num" aria-hidden="true">02</span><span class="tab-icon tab-icon-blueprint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M2.5 13.5V2.5l11 11z"/><path d="M5.5 13.5V6.5l7 7z"/></svg></span><span class="tab-name">blueprint</span><span class="tab-caret" aria-hidden="true">▌</span></button>
@@ -1450,10 +1469,9 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
     <span class="tab-rail-meta" aria-hidden="true"></span>
 </nav>
 <div role="tabpanel" id="panel-terminal" aria-labelledby="spa-tab-terminal">
-    <a class="skip-link" href="#terminal-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 
     <div class="terminal-container">
-        <header class="site-header">
+        <header class="site-header" data-i18n-aria="ui.masthead" aria-label="Mahir Fatih">
             <h1 class="sr-only">Mahir Fatih — Active Builder, Full-Spectrum Coder &amp; Architect</h1>
 
             <div class="status-bar" title="Mahir Fatih — kişisel sürüm sistemi">
@@ -1501,7 +1519,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             </div>
         </noscript>
 
-        <main id="terminal-main">
+        <main id="terminal-main" tabindex="-1" aria-label="Terminal">
             <div class="system-logs" id="terminal-system-logs" role="log" data-i18n-aria="terminal.logLabel"></div>
 
             <div class="manifesto-content" id="terminal-manifesto"></div>
@@ -1515,7 +1533,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             </details>
         </main>
 
-        <footer>
+        <footer data-i18n-aria="ui.footer" aria-label="Mahir Fatih">
             <div class="terminal-footer">
                 <div><span class="command">mahirfatih@architect:~#</span> <span data-i18n="contact.prompt">contact --channels</span></div>
                 <div class="channels">
@@ -1534,7 +1552,6 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
     </div>
 </div>
 <div role="tabpanel" id="panel-blueprint" aria-labelledby="spa-tab-blueprint" hidden>
-    <a class="skip-link" href="#blueprint-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 
     <div class="sheet">
         <div class="frame">
@@ -1552,7 +1569,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                             data-i18n="blueprint.theme">Açık / Koyu</button>
                     <button type="button" id="blueprint-font-btn"
                             aria-label="Yazı tipini değiştir [ Plex Sans ]">[ Plex Sans ]</button>
-                    
+
                 </div>
             </div>
 
@@ -1568,7 +1585,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                 </div>
             </noscript>
 
-            <main id="blueprint-main">
+            <main id="blueprint-main" tabindex="-1" aria-label="Blueprint">
 
                 <!-- ---------- title block ---------- -->
                 <section class="hero">
@@ -1686,7 +1703,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
             </main>
 
-            <footer class="sheet-footer">
+            <footer class="sheet-footer" aria-label="Blueprint sheet">
                 <span>mahirfatih.com · <span data-i18n="blueprint.sheetLine">BLUEPRINT 01 · REV 2026-⁠11-⁠24 · 1:1</span></span>
             </footer>
 
@@ -1694,21 +1711,20 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
     </div>
 </div>
 <div role="tabpanel" id="panel-editorial" aria-labelledby="spa-tab-editorial" hidden>
-    <a class="skip-link" href="#editorial-main" data-i18n="ui.skipLink">İçeriğe geç</a>
 
-    <header class="ed-topbar">
+    <header class="ed-topbar" aria-label="Editorial">
         <div class="wrap ed-topbar-in">
             <a class="ed-brand" href="/">
                 <b data-i18n="profile.name">Mahir Fatih</b>
                 <span class="ver" data-i18n="profile.version">v…</span>
             </a>
-            <nav class="ed-nav" aria-label="Sections">
+            <nav class="ed-nav" data-i18n-aria="ui.sectionsLabel" aria-label="Sections">
                 <a href="#editorial-manifesto" data-i18n="editorial.navManifesto">manifesto</a>
                 <a href="#editorial-stack" data-i18n="editorial.navStack">stack</a>
                 <a href="#editorial-contact" data-i18n="editorial.navContact">contact</a>
             </nav>
             <div class="ed-controls">
-                <div class="seg" role="group" aria-label="Language">
+                <div class="seg" role="group" data-i18n-aria="ui.langGroup" aria-label="Language">
                     <button type="button" data-lang-btn="tr" aria-pressed="true">TR</button>
                     <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
                 </div>
@@ -1716,12 +1732,12 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
                         aria-label="Yazı tipini değiştir [ Plex Sans ]">[ Plex Sans ]</button>
                 <button type="button" class="ed-btn" id="editorial-theme-btn" aria-pressed="false"
                         data-i18n-aria="ui.themeAria">[ Light / Dark ]</button>
-                
+
             </div>
         </div>
     </header>
 
-    <main id="editorial-main" class="wrap">
+    <main id="editorial-main" class="wrap" tabindex="-1" aria-label="Editorial">
         <section class="ed-hero" aria-labelledby="editorial-ed-title">
             <p class="eyebrow"><span class="cmd">WHOAMI</span><span class="sep">/</span><span data-i18n="editorial.eyebrow">1995'ten beri saha · 1998'den beri kod</span></p>
             <h1 id="editorial-ed-title" data-i18n="profile.name">Mahir Fatih</h1>
@@ -1745,7 +1761,7 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
 
         <blockquote class="epigraph">
             <p id="editorial-epigraph-text"></p>
-            
+
         </blockquote>
 
         <section id="editorial-stack" aria-labelledby="editorial-stack-h">
@@ -1806,9 +1822,30 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         ? storedTheme
         : (prefersDark ? 'dark' : 'light');
 
+    /* Every design has its own theme button (terminal-theme-btn, ...); the
+       standalone pages keep the bare id. All of them must report the state. */
+    function themeButtons() {
+        var buttons = document.querySelectorAll('button');
+        var found = [];
+        for (var i = 0; i < buttons.length; i++) {
+            var id = buttons[i].getAttribute('id') || '';
+            if (id.slice(-10) === '-theme-btn') found.push(buttons[i]);
+        }
+        if (!found.length) {
+            var bare = document.getElementById('theme-btn');
+            if (bare) found.push(bare);
+        }
+        return found;
+    }
+
+    /* A page that owns its palette (404.html is always dark) sets data-fixed-theme,
+       so a stored light preference must not rewrite the attribute. */
+    var fixedTheme = html.hasAttribute('data-fixed-theme');
+
     function applyTheme(value) {
+        if (fixedTheme) value = 'dark';
         html.setAttribute('data-theme', value);
-        var buttons = document.querySelectorAll('[id$="-theme-btn"]');
+        var buttons = themeButtons();
         for (var b = 0; b < buttons.length; b++) buttons[b].setAttribute('aria-pressed', String(value === 'dark'));
     }
 
@@ -1924,22 +1961,24 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
             })(langButtons[i]);
         }
 
-        var themeButtons = document.querySelectorAll('[id$="-theme-btn"]');
-        for (var t = 0; t < themeButtons.length; t++) {
-            (function (button) { button.addEventListener('click', toggleTheme); })(themeButtons[t]);
+        var controls = themeButtons();
+        for (var t = 0; t < controls.length; t++) {
+            (function (button) { button.addEventListener('click', toggleTheme); })(controls[t]);
         }
     }
 
     /* ---------------- failure notice ---------------- */
     function showFailure(err) {
         failure = err;
-        var main = document.querySelector('[id$="-main"]');
+        // The SPA has one <main> per panel; write the notice into the visible one.
+        var main = document.querySelector('[role="tabpanel"]:not([hidden]) main') ||
+            document.querySelector('[id$="-main"]');
         if (!main) return;
         var note = document.createElement('div');
         note.className = 'content-error';
         note.setAttribute('role', 'alert');
         note.textContent = 'İçerik yüklenemedi (' + err.message + '). '
-            + 'Sayfayı yenileyin ya da bağlantıınızı kontrol edin. '
+            + 'Sayfayı yenileyin ya da bağlantınızı kontrol edin. '
             + 'Content could not be loaded. Please refresh.';
         main.insertBefore(note, main.firstChild);
     }
@@ -2475,7 +2514,10 @@ html[data-design="editorial"] [role="tabpanel"]:not([hidden]) .wrap { animation:
         currentTab = name;
 
         tabs.forEach(function (t) {
-            t.setAttribute('aria-selected', t.getAttribute('data-spa-tab') === name ? 'true' : 'false');
+            var selected = t.getAttribute('data-spa-tab') === name;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            // roving tabindex: only the selected tab is in the page Tab order
+            t.setAttribute('tabindex', selected ? '0' : '-1');
         });
         panels.forEach(function (p) {
             var pt = p.id.replace('panel-', '');

@@ -8,7 +8,12 @@
     "langEn": "EN — İngilizce",
     "switchLabel": "Blueprint tasarımına geç",
     "switchShort": "Blueprint →",
-    "switchAria": "Blueprint tasarımına geç"
+    "switchAria": "Blueprint tasarımına geç",
+    "tabsLabel": "Tasarım sekmeleri",
+    "sectionsLabel": "Bölümler",
+    "langGroup": "Dil",
+    "masthead": "Mahir Fatih",
+    "footer": "Mahir Fatih"
   },
   "en": {
     "skipLink": "Skip to content",
@@ -19,6 +24,11 @@
     "langEn": "EN — English",
     "switchLabel": "Switch to the blueprint design",
     "switchShort": "Blueprint →",
-    "switchAria": "Switch to the blueprint design"
+    "switchAria": "Switch to the blueprint design",
+    "tabsLabel": "Design tabs",
+    "sectionsLabel": "Sections",
+    "langGroup": "Language",
+    "masthead": "Mahir Fatih",
+    "footer": "Mahir Fatih"
   }
 }

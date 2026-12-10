@@ -118,6 +118,9 @@ html {
 }
 .cmds a:hover { border-bottom-color: currentColor; }
 
+/* the "type help" cue (was an inline style) */
+.ln-cue { color: var(--r-cyan); }
+
 /* ---------- mini shell ---------- */
 .shell { margin-top: 16px; }
 .shell-out {

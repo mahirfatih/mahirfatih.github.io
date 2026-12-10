@@ -8,15 +8,6 @@
 
     var html = document.documentElement;
 
-    function fontButton() {
-        var buttons = document.querySelectorAll('button');
-        for (var i = 0; i < buttons.length; i++) {
-            var id = buttons[i].getAttribute('id') || '';
-            if (id.slice(-9) === '-font-btn') return buttons[i];
-        }
-        return document.getElementById('font-btn');
-    }
-
     var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
     // id, LABEL and the CSS stack must stay in sync with css/base.css
@@ -63,18 +54,18 @@
     // The font choice is remembered per design (terminal vs blueprint), so each
     // design keeps its own default until the visitor changes it on that page.
     var design = html.getAttribute('data-design') || 'default';
-    var FONT_KEY = 'font:' + design;
+    function fontKey() { return 'font:' + (html.getAttribute('data-design') || design || 'terminal'); }
     var LEGACY_KEY = 'font';
 
     function storedFont() {
-        var value = store.get(FONT_KEY);
+        var value = store.get(fontKey());
         if (value) return value;
         // Only the terminal carries the old shared key; every other design
         // opens on its own default and must not inherit the terminal's choice.
         if (design !== 'terminal') return null;
         // one-time carry-over from the old single shared key, if present
         var legacy = store.get(LEGACY_KEY);
-        if (legacy) { store.set(FONT_KEY, legacy); return legacy; }
+        if (legacy) { store.set(fontKey(), legacy); return legacy; }
         return null;
     }
 
@@ -113,13 +104,15 @@
     var activeId = 'jetbrains';
 
     function updateButton() {
-        var button = fontButton();
-        if (!button) return;
+        var buttons = document.querySelectorAll('[id$="-font-btn"]');
+        if (!buttons.length) return;
         var font = BY_ID[activeId] || FONTS[0];
-        var compact = button.hasAttribute('data-font-compact');
-        button.textContent = compact ? font.label : '[ ' + font.label + ' ]';
-        button.setAttribute('aria-label', Site.t('ui.fontToggle') + (compact ? ': ' : ' ') +
-            (compact ? font.label : '[ ' + font.label + ' ]'));
+        for (var i = 0; i < buttons.length; i++) {
+            var compact = buttons[i].hasAttribute('data-font-compact');
+            buttons[i].textContent = compact ? font.label : '[ ' + font.label + ' ]';
+            buttons[i].setAttribute('aria-label', Site.t('ui.fontToggle') + (compact ? ': ' : ' ') +
+                (compact ? font.label : '[ ' + font.label + ' ]'));
+        }
     }
 
     function applyFont(id, persist) {
@@ -127,7 +120,7 @@
         activeId = id;
         html.setAttribute('data-font', id);
         updateButton();
-        if (persist) store.set(FONT_KEY, id);
+        if (persist) store.set(fontKey(), id);
         ensureFontLoaded(id);   // make sure the selected face is usable
         // the NEXT face is never warmed eagerly: it downloads only on
         // hover/focus of the button (see bind), never on idle.
@@ -136,17 +129,17 @@
     function cycleFont() { applyFont(nextFontId(activeId), true); }
 
     function bind() {
-        var button = fontButton();
-        if (button) {
-            button.addEventListener('click', cycleFont);
-            // the next face downloads only when the visitor shows intent,
-            // never on idle: that used to cost ~144 KB per visit for nothing.
-            ['mouseenter', 'focus'].forEach(function (eventName) {
-                button.addEventListener(eventName, function () {
-                    ensureFontLoaded(nextFontId(activeId));
-                }, { passive: true });
-            });
-            if (document.activeElement === button) ensureFontLoaded(nextFontId(activeId));
+        var buttons = document.querySelectorAll('[id$="-font-btn"]');
+        for (var bi = 0; bi < buttons.length; bi++) {
+            (function (button) {
+                button.addEventListener('click', cycleFont);
+                ['mouseenter', 'focus'].forEach(function (eventName) {
+                    button.addEventListener(eventName, function () {
+                        ensureFontLoaded(nextFontId(activeId));
+                    }, { passive: true });
+                });
+                if (document.activeElement === button) ensureFontLoaded(nextFontId(activeId));
+            })(buttons[bi]);
         }
         // the aria-label is composed with UI copy, so re-render it on language change
         if (window.Site && typeof Site.onChange === 'function') {
@@ -161,5 +154,11 @@
         bind();
     }
 
-    window.Fonts = { list: FONTS, get current() { return activeId; }, cycle: cycleFont, apply: applyFont };
+    window.Fonts = {
+        list: FONTS,
+        get current() { return activeId; },
+        cycle: cycleFont,
+        apply: applyFont,
+        refresh: function () { applyFont(html.getAttribute('data-font') || 'jetbrains', false); }
+    };
 }());

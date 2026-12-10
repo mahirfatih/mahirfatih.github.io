@@ -9,7 +9,7 @@
     --ed-panel: #ffffff;
     --ed-ink: #141920;
     --ed-ink2: #525d6b;
-    --ed-ink3: #8b95a3;
+    --ed-ink3: #5f6b78;
     --ed-line: #dfe4ea;
     --ed-soft: #f0f3f7;
     --ed-accent: #0b5fce;
@@ -19,6 +19,7 @@
     --ed-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --accent-color: #0b5fce;
     --accent-ink: #ffffff;
+    --ed-seg-ink: #ffffff;
 }
 
 html[data-theme="dark"] {
@@ -26,7 +27,7 @@ html[data-theme="dark"] {
     --ed-panel: #111821;
     --ed-ink: #e9eef5;
     --ed-ink2: #a3b0bd;
-    --ed-ink3: #6f7d8b;
+    --ed-ink3: #96a3b1;
     --ed-line: #202a35;
     --ed-soft: #151d27;
     --ed-accent: #62aaff;
@@ -35,6 +36,8 @@ html[data-theme="dark"] {
     --ed-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .8);
     --accent-color: #62aaff;
     --accent-ink: #0b1b2b;
+    /* white on #62aaff is 2.4:1 — the active segment needs dark ink */
+    --ed-seg-ink: #0b1b2b;
 }
 
 * { box-sizing: border-box; }
@@ -61,9 +64,7 @@ a:hover { text-decoration: underline; }
 .wrap { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
 
 /* ---------- top bar ---------- */
-.ed-topbar {
-    background: var(--ed-bg);
-}
+.ed-topbar { background: var(--ed-bg); }
 .ed-topbar-in { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .ed-brand { display: flex; align-items: baseline; gap: 10px; min-height: 24px; color: var(--ed-ink); font-size: 14px; white-space: nowrap; }
 .ed-brand b { font-weight: 700; letter-spacing: -.01em; }
@@ -75,7 +76,7 @@ a:hover { text-decoration: underline; }
 
 .seg { display: flex; border: 1px solid var(--ed-line); border-radius: 8px; overflow: hidden; background: var(--ed-panel); }
 .seg button { font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 7px 10px; border: 0; background: transparent; color: var(--ed-ink3); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ed-accent); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--ed-accent); color: var(--ed-seg-ink, #fff); }
 
 .ed-btn {
     font: inherit; font-size: 12px; color: var(--ed-ink2);
@@ -247,6 +248,8 @@ html[data-theme="dark"] .epigraph::before { box-shadow: none; }
     .contact-grid { grid-template-columns: 1fr; }
     .principle { padding: 20px; }
     .ed-footer { padding-bottom: 96px; }
+    /* inline links keep their place in the sentence but get a 24px tap height */
+    .prose a { padding: 4px 1px; line-height: 24px; }
 }
 @media (max-width: 420px) {
     .sec-head .note { display: none; }

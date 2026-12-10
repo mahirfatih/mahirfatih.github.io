@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-lang="tr" data-theme="dark" data-font="jetbrains" data-design="terminal">
+<html lang="tr" data-lang="tr" data-theme="dark" data-font="jetbrains" data-design="terminal" data-fixed-theme>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,7 +44,7 @@
                 Aradığınız sayfa bulunamadı.<br>
                 <span lang="en">The page you are looking for does not exist.</span>
             </p>
-            <p class="ln" style="color:var(--r-cyan)">Type "help" for a list of available commands.</p>
+            <p class="ln ln-cue">Type "help" for a list of available commands.</p>
             <p class="ln"><span class="ps1">mahirfatih@architect:~#</span> <span class="cmd">cd</span></p>
             <nav class="cmds" aria-label="Site bağlantıları">
                 <a href="/">[Home]</a>
@@ -62,6 +62,7 @@
                     <input class="shell-input" id="shell-input" name="command" type="text"
                            spellcheck="false" autocapitalize="off" autocorrect="off"
                            enterkeyhint="send" placeholder="help" aria-describedby="shell-hint">
+                    <button class="sr-only" type="submit">Çalıştır</button>
                 </form>
                 <p class="shell-hint" id="shell-hint">help · ls · cat /about · cd · whoami · contact · clear</p>
             </div>

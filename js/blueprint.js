@@ -6,16 +6,16 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById('blueprint-' + id) || document.getElementById(id); }
+    function byId(id) { return document.getElementById(id); }
 
     function render() {
         var year = new Date().getFullYear();
-        var currentYear = byId('dimension-end-year');
+        var currentYear = byId('blueprint-dimension-end-year');
         if (currentYear) currentYear.textContent = String(year);
 
         var root = window.Site && Site.data && Site.data.terminal;
         var localized = (root && (root[Site.lang] || root.tr || root.en)) || {};
-        var quote = byId('epigraph-text');
+        var quote = byId('blueprint-epigraph-text');
         if (quote) quote.textContent = localized.quote || '';
     }
 

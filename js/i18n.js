@@ -8,22 +8,6 @@
 
     var html = document.documentElement;
 
-    /* The SPA keeps one control per design, each with a design-prefixed id.
-       Falling back to the bare id keeps the standalone pages working. */
-    function bySuffix(suffix, bare) {
-        var buttons = document.querySelectorAll('button');
-        for (var i = 0; i < buttons.length; i++) {
-            var id = buttons[i].getAttribute('id') || '';
-            if (id.slice(-suffix.length) === suffix) return buttons[i];
-        }
-        return document.getElementById(bare);
-    }
-    function themeButton() { return bySuffix('-theme-btn', 'theme-btn'); }
-    function mainContainer() {
-        var mains = document.querySelectorAll('main');
-        return mains.length ? mains[0] : document.getElementById('main');
-    }
-
     var store = {
         get: function (key) {
             try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -46,10 +30,31 @@
         ? storedTheme
         : (prefersDark ? 'dark' : 'light');
 
+    /* Every design has its own theme button (terminal-theme-btn, ...); the
+       standalone pages keep the bare id. All of them must report the state. */
+    function themeButtons() {
+        var buttons = document.querySelectorAll('button');
+        var found = [];
+        for (var i = 0; i < buttons.length; i++) {
+            var id = buttons[i].getAttribute('id') || '';
+            if (id.slice(-10) === '-theme-btn') found.push(buttons[i]);
+        }
+        if (!found.length) {
+            var bare = document.getElementById('theme-btn');
+            if (bare) found.push(bare);
+        }
+        return found;
+    }
+
+    /* A page that owns its palette (404.html is always dark) sets data-fixed-theme,
+       so a stored light preference must not rewrite the attribute. */
+    var fixedTheme = html.hasAttribute('data-fixed-theme');
+
     function applyTheme(value) {
+        if (fixedTheme) value = 'dark';
         html.setAttribute('data-theme', value);
-        var button = themeButton();
-        if (button) button.setAttribute('aria-pressed', String(value === 'dark'));
+        var buttons = themeButtons();
+        for (var b = 0; b < buttons.length; b++) buttons[b].setAttribute('aria-pressed', String(value === 'dark'));
     }
 
     function setTheme(value, persist) {
@@ -164,20 +169,24 @@
             })(langButtons[i]);
         }
 
-        var control = themeButton();
-        if (control) control.addEventListener('click', toggleTheme);
+        var controls = themeButtons();
+        for (var t = 0; t < controls.length; t++) {
+            (function (button) { button.addEventListener('click', toggleTheme); })(controls[t]);
+        }
     }
 
     /* ---------------- failure notice ---------------- */
     function showFailure(err) {
         failure = err;
-        var main = mainContainer();
+        // The SPA has one <main> per panel; write the notice into the visible one.
+        var main = document.querySelector('[role="tabpanel"]:not([hidden]) main') ||
+            document.querySelector('[id$="-main"]');
         if (!main) return;
         var note = document.createElement('div');
         note.className = 'content-error';
         note.setAttribute('role', 'alert');
         note.textContent = 'İçerik yüklenemedi (' + err.message + '). '
-            + 'Sayfayı yenileyin ya da bağlantıınızı kontrol edin. '
+            + 'Sayfayı yenileyin ya da bağlantınızı kontrol edin. '
             + 'Content could not be loaded. Please refresh.';
         main.insertBefore(note, main.firstChild);
     }

@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById('terminal-' + id) || document.getElementById(id); }
+    function byId(id) { return document.getElementById(id); }
 
     /* ---------------- render cache ----------------
        Built once per language and month; a language switch or a month rollover
@@ -114,8 +114,8 @@
     }
 
     function render(language) {
-        var logs = byId('system-logs');
-        var body = byId('manifesto');
+        var logs = byId('terminal-system-logs');
+        var body = byId('terminal-manifesto');
         if (logs) logs.innerHTML = logsHtml(language);
         if (body) body.innerHTML = manifestoHtml(language);
     }
