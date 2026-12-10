@@ -1,6 +1,9 @@
 # Local-only operations notes — never push to GitHub
 DOMAINS.md
-.wrongstack
+
+# .wrongstack — local agent state, never commit (any depth)
+.wrongstack/
+**/.wrongstack/
 
 # Local evidence set — regenerate with scripts/capture-screenshots.mjs
 screenshots/

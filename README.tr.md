@@ -30,7 +30,7 @@
 | 02 | [✨ Özellikler](#ozellikler) | Sıfır build aracıyla ne gelir |
 | 03 | [🛠 Teknolojiler](#teknoloji) | Her katman neden seçildi |
 | 04 | [🎨 Tasarımlar](#tasarimlar) | Üç sayfa ve rolleri |
-| 05 | [🔤 Fontlar](#fontlar) | 27 aile, lisanslar ve yükleme kuralları |
+| 05 | [🔤 Fontlar](#fontlar) | 29 aile, lisanslar ve yükleme kuralları |
 | 06 | [📂 Klasör yapısı](#klasor-yapisi) | Her dosya nerede |
 | 07 | [🚀 Yerel geliştirme](#yerel-gelistirme) | Makinede çalıştır |
 | 08 | [⚙️ Nasıl çalışıyor](#nasil-calisir) | Çalışma anında içerik, depolama, sorumluluk ayrımı |
@@ -80,7 +80,7 @@ flowchart LR
     end
 
     I["i18n.js<br/>dil · tema · yükleme · baskı"]
-    F["fonts.js<br/>27 aile · tasarıma özel seçim"]
+    F["fonts.js<br/>29 aile · tasarıma özel seçim"]
     SPA["index.html<br/>sekmeli SPA · üç panel"]
     TR["#terminal paneli"]
     BP["#blueprint paneli"]
@@ -112,9 +112,9 @@ flowchart LR
 - **Üç tasarım, tek içerik katmanı** — tek bir sekmeli `index.html` terminal oturumunu (durum çubuğu, açılış logları, manifesto, alıntı), teknik resim sayfasını (koordinat çerçevesi `1–8` × `A–F`, registrasyon işaretleri, ölçek çubuğu, araç çubuğu, antet bloğu) ve okuma odaklı editoryal düzeni (epigraf, istatistikler, yığın etiketleri, iletişim kartları) çizer. Üçü de aynı `content/*.json` dosyalarını okur.
 - **TR / EN geçişi** — anında, yeniden yükleme yok, yönlendirici yok. `<html>` üzerinde `data-lang`; metinler `content/*.json` içinden gelir.
 - **Açık / koyu tema** — `<html>` üzerinde `data-theme`, kalıcı; `color-scheme` senkron olduğu için form denetimleri ve kaydırma çubukları da temaya uyar.
-- **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 27 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
+- **Tasarıma göre hatırlanan yazı tipi seçimi** — `Aa · aile ⌄` düğmesinin ardında 29 aile; seçim ayrı anahtarlarda tutulur (`font:terminal` / `font:blueprint` / `font:editorial`), terminal JetBrains Mono'da kalıp diğer ikisi IBM Plex Sans'e geçebilir.
 - **Sıfır build adımı** — paketleyici, transpilatör, `node_modules` yok. İçerik çalışma anında çekilir; deploy = `git push`.
-- **Yalnızca self-hosted font** — 55 `woff2` (5.4 MB kütüphane). Çoğu yüz Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. OpenMono Nerd ikon kapsamı için daha büyük tam dosyalar içerir. Google Fonts yok, CDN yok, izleme yok.
+- **Yalnızca self-hosted font** — 55 `woff2` (4.3 MB kütüphane). Çoğu yüz Latin + Latin Extended'a alt kümelendi; böylece Türkçe `ğ ş İ ı ç ö ü` doğru görünür. OpenMono Nerd ikon kapsamı için daha büyük tam dosyalar içerir. Google Fonts yok, CDN yok, izleme yok.
 - **280 px → 4K duyarlı** — telefon (dikey/yatay), tablet, masaüstü ve her kırılma noktasının iki yanında 55 çözünürlük doğrulandı: yatay taşma yok, mobilde 24×24 dokunma hedefleri ve yana kaymayan, eşit genişlikli üç sekme.
 - **Dürüst SEO** — yalnızca ana sayfa `index, follow`; `blueprint.html` / `editorial.html` stub'ları ve `404.html` `noindex, follow`, canonical bağlantıları `#blueprint` ve `#editorial`'i gösterir. `sitemap.xml` ve `robots.txt` yalnızca kök URL'yi gösterir; `og-image`, açıklama ve `theme-color` meta yerinde.
 - **Erişilebilirlik temelleri** — aktif panele uyan içeriğe geç bağlantısı, anahtarlarda `aria-pressed`, ok tuşlarıyla sekme gezinmesi, görünür `:focus-visible` çerçeveleri, `prefers-reduced-motion` desteği, ekran okuyucular için `.sr-only` başlıklar.
@@ -156,7 +156,7 @@ Her panel `<html>` üzerinde `data-design` taşır; böylece stil, depolama anah
 
 ## 🔤 Fontlar
 
-27 aile — **24 monospace, 1 pixel + 2 sans** — [`fonts/`](./fonts/) altında 51 adet self-hosted `woff2` dosyası. Her biri üst projesinden alındı, `woff2`'ye çevrildi ve Latin + Latin Extended'a alt kümelendi; alt kümeleme ve format dönüşümü tek yapılan değişikliktir. Her aile Latin Extended-A'nın Türkçe harflerini (`ğ ş İ ı ç ö ü`) içerir; yayın kapısı bunları çizip bir glif sistem fontuna düştüğünde başarısız olur. Tam lisans metinleri ve telif satırları **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** içinde.
+29 aile — **26 monospace, 1 pixel + 2 sans** — [`fonts/`](./fonts/) altında 55 adet self-hosted `woff2` dosyası. Her biri üst projesinden alındı, `woff2`'ye çevrildi ve Latin + Latin Extended'a alt kümelendi; alt kümeleme ve format dönüşümü tek yapılan değişikliktir. Her aile Latin Extended-A'nın Türkçe harflerini (`ğ ş İ ı ç ö ü`) içerir; yayın kapısı bunları çizip bir glif sistem fontuna düştüğünde başarısız olur. Tam lisans metinleri ve telif satırları **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** içinde.
 
 | # | Font | Tür | Ağırlıklar | Lisans | Kaynak |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -185,8 +185,10 @@ Her panel `<html>` üzerinde `data-design` taşır; böylece stil, depolama anah
 | 23 | Recursive (Mono) | mono | 400 · 700 | OFL-1.1 | [ArrowType/recursive](https://github.com/ArrowType/recursive) |
 | 24 | Spline Sans Mono | mono | 400 · 700 | OFL-1.1 | [SorkinType/SplineSansMono](https://github.com/SorkinType/SplineSansMono) |
 | 25 | Noto Sans Mono | mono | 400 · 700 | OFL-1.1 | [notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic) |
-| 26 | IBM Plex Sans | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
-| 27 | IBM Plex Sans Condensed | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
+| 26 | OpenMono | mono | 400 · 700 | OFL-1.1 | [anomalyco/openmono](https://github.com/anomalyco/openmono) |
+| 27 | OpenMono Nerd | mono | 400 · 700 | OFL-1.1 | [anomalyco/openmono](https://github.com/anomalyco/openmono) |
+| 28 | IBM Plex Sans | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
+| 29 | IBM Plex Sans Condensed | sans | 400–700 | OFL-1.1 | [IBM/plex](https://github.com/IBM/plex) |
 
 <a id="font-notlari"></a>
 
@@ -194,7 +196,7 @@ Her panel `<html>` üzerinde `data-design` taşır; böylece stil, depolama anah
 
 - **Yalnızca yeniden dağıtılabilir aileler.** Tescilli sistem fontları (ör. Apple'ın SF Mono'su) bilinçli olarak yok — bunlar için meşru bir açık dağıtım yolunun olmaması yeterli sebep; hiç eklenmedi.
 - **Yedek yerleşik.** Bir font yüklenemezse `css/base.css` içindeki yedeğe düşer: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` (sans aileler için sistem arayüz yığını).
-- **Yalnızca etkin aile yüklenir.** Kütüphane diskte 1.6 MB; bir sayfa kendi ailesini çeker — Latin alt kümesi ≈31–40 KB.
+- **Yalnızca etkin aile yüklenir.** Kütüphane diskte 4.3 MB; bir sayfa kendi ailesini çeker — Latin alt kümesi ≈31–40 KB.
 
 ---
 
@@ -222,18 +224,18 @@ mahirfatih.github.io/
 │   ├── contact.json           # 6 doğrudan kanal + yayınlar bağlantısı
 │   └── ui.json                # üç tasarımın paylaştığı denetim/aria etiketleri
 ├── css/
-│   ├── base.css               # reset · tema mekanizması · tipografi · odak halkaları · 51 @font-face
+│   ├── base.css               # reset · tema mekanizması · tipografi · odak halkaları · 55 @font-face
 │   ├── terminal.css           # tasarım 1 (+ yatay ekran ve baskı media sorguları)
 │   ├── blueprint.css          # tasarım 2 (koordinat çerçevesi, ölçek çubuğu, çubuk, baskı)
 │   ├── editorial.css          # tasarım 3: okuma düzeni, formül bloğu, iletişim kartları
 │   └── 404.css                # her zaman koyu retro pencere
 ├── js/
 │   ├── i18n.js                # dil · tema · içerik yükleme · metin baskısı (tasarım bilmez)
-│   ├── fonts.js               # 27 ailelik seçici, tercih tasarıma göre saklanır
+│   ├── fonts.js               # 29 ailelik seçici, tercih tasarıma göre saklanır
 │   ├── terminal.js            # tasarım 1: açılış logları, manifesto + formül bloğu
 │   ├── blueprint.js           # tasarım 2: yalnızca ölçü yılı (gerisi JSON'dan)
 │   └── editorial.js           # tasarım 3: manifesto + formül + epigraf, stack ve iletişim kartları
-├── fonts/                     # 51 self-hosted woff2 dosyası (1.6 MB)
+├── fonts/                     # 55 self-hosted woff2 dosyası (4.3 MB)
 │   └── LICENSES.md            # font başına lisans, telif ve kaynak bağlantısı + OFL-1.1 / MIT tam metni
 ├── images/                    # favicon.png · favicon.svg · og-image.png
 ├── test/                      # bağımlılıksız runner + yedi kapsam (bkz. test/README.md)
@@ -248,7 +250,7 @@ mahirfatih.github.io/
 └── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-122 izlenen dosya: ≈4 884 satır HTML/CSS/JS, 270 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+122 izlenen dosya: ≈4 930 satır HTML/CSS/JS, 280 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -313,9 +315,9 @@ Hepsi isimlendirilmiş, hepsi `localStorage`:
 | :--- | :--- | :--- |
 | `lang` | `tr` · `en` | `i18n.js` |
 | `theme` | `light` · `dark` | `i18n.js` |
-| `font:terminal` | 27 aile kimliğinden biri | `fonts.js` |
-| `font:blueprint` | 27 aile kimliğinden biri | `fonts.js` |
-| `font:editorial` | 27 aile kimliğinden biri | `fonts.js` |
+| `font:terminal` | 29 aile kimliğinden biri | `fonts.js` |
+| `font:blueprint` | 29 aile kimliğinden biri | `fonts.js` |
+| `font:editorial` | 29 aile kimliğinden biri | `fonts.js` |
 | `activeTab` | `terminal` · `blueprint` · `editorial` | `index.html` içindeki SPA değiştirici |
 
 `fonts.js` anahtarını `<html>`'deki `data-design` özniteliğinden üretir; üç panelin bu yüzden farklı fontları hatırlaması budur. `activeTab` yeni ziyarette son tasarımı geri getirir. 404 sayfası terminalin stilini paylaşır ama font seçicisini yüklemez.
@@ -350,7 +352,7 @@ Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.g
 | [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Yeniden yapılandırma öncesi: tek dosyalık terminal tasarımı |
 | [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | İki tasarım, ortak JSON içerik, 26 self-hosted font |
 | [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Çalışma anında yıl/ay token'ları, manifesto revizyonu, blueprint'te Plex Sans varsayılanı |
-| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `c70f77d` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
+| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `d9820ad` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
 | [`main` (yayınlanmadı)](https://github.com/mahirfatih/mahirfatih.github.io/commits/main) | `HEAD` | Sticky katman ve üst çubuk altındaki çizgiler kaldırıldı, sekme etiketleri sabitlendi, altı görsel referans, Tiny5 piksel fontu ve Latin Extended çizim kapısı |
 
 ---
