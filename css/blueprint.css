@@ -294,7 +294,7 @@ h2 .sub {
 }
 @media (max-width: 420px) {
     .links { grid-template-columns: 1fr; }
-    .links a { border-right: 0; min-height: 3rem; }
+    .links a:nth-child(n) { border-right: 0; min-height: 3rem; }
     .links a:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
     .links a:last-child { border-bottom: 0; }
     .sheet { padding: 0; margin: clamp(.5rem, 3vw, 1rem) auto; }
