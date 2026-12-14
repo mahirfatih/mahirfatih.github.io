@@ -7,3 +7,6 @@ DOMAINS.md
 
 # Local evidence set — regenerate with scripts/capture-screenshots.mjs
 screenshots/
+
+# Cloudflare dashboard evidence — local only, never push
+cloudflare/
