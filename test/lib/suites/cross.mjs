@@ -4,11 +4,12 @@
    Two things a visitor-facing check needs beyond the e2e Chrome journey:
    a raw HTTP pass (status, content-type, meta, robots/sitemap for every page
    and asset) and the same rendering asserted in every other Chromium-family
-   browser that is installed. A browser that is not on disk is reported as a
+   that is installed. A browser that is not on disk is reported as a
    warning, not a failure — the suite still proves whatever is available.
    ========================================================================== */
 
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { startServer } from '../server.mjs';
 import { resolvePlaywright } from '../browser.mjs';
 
@@ -84,6 +85,15 @@ async function httpChecks(t, base) {
         }
     }
 
+    const fonts = readdirSync(join(import.meta.dirname, '..', '..', '..', 'fonts'))
+        .filter(function (f) { return f.slice(-6) === '.woff2'; });
+    t.equal(fonts.length, 55, 'fonts/ holds the 55 woff2 files');
+    for (const font of fonts) {
+        const response = await fetch(base + '/fonts/' + font);
+        t.equal(response.status, 200, 'curl /fonts/' + font + ' answers 200');
+        await response.arrayBuffer().catch(function () {});
+    }
+
     const index = await (await fetch(base + '/')).text();
     t.includes(index, 'property="og:image"', 'index has the og:image meta');
     t.includes(index, 'name="twitter:card"', 'index has the twitter card meta');
@@ -116,6 +126,9 @@ export async function run(t, context) {
             return;
         }
         const playwright = found.module;
+        const profile = JSON.parse(await (await fetch(server.base + '/content/profile.json')).text());
+        const revDate = profile.meta && profile.meta.rev;
+        t.ok(typeof revDate === 'string' && revDate.length > 0, 'profile.meta.rev is present');
 
         const available = BROWSERS.filter(function (entry) {
             if (entry.executablePath) return existsSync(entry.executablePath);
@@ -164,7 +177,7 @@ export async function run(t, context) {
                     };
                 });
                 t.ok(state.paragraphs >= 6, entry.name + ': the manifesto renders (' + state.paragraphs + ' paragraphs)');
-                t.includes(state.rev, '2026-10-17', entry.name + ': the revision date resolves');
+                t.includes(state.rev, revDate, entry.name + ': the revision date resolves');
                 t.equal(state.tabs, 3, entry.name + ': the three design tabs are present');
                 t.includes(state.title, 'Mahir Fatih', entry.name + ': the title is set');
                 t.deepEqual(report.console, [], entry.name + ': no console errors');
@@ -176,6 +189,44 @@ export async function run(t, context) {
 
                 await page.goto(server.base + '/blueprint.html', { waitUntil: 'load' });
                 t.ok(page.url().indexOf('#blueprint') !== -1, entry.name + ': blueprint.html redirects to the hash');
+
+                await page.goto(server.base + '/editorial.html', { waitUntil: 'load' });
+                t.ok(page.url().indexOf('#editorial') !== -1, entry.name + ': editorial.html redirects to the hash');
+
+                /* back on the SPA: language, theme and the three design tabs */
+                await page.goto(server.base + '/', { waitUntil: 'load' });
+                await page.waitForFunction(function () {
+                    var panel = document.getElementById('panel-terminal');
+                    return panel && panel.querySelectorAll('p').length > 0;
+                }, null, { timeout: 8000 });
+
+                // the active tab may be blueprint/editorial (remembered tab): click the visible control
+                await page.locator('[data-lang-btn="en"]:visible').first().click();
+                await page.waitForTimeout(200);
+                const en = await page.evaluate(function () {
+                    var rev = document.getElementById('terminal-manifesto-version');
+                    return { rev: rev ? rev.textContent : '', lang: document.documentElement.getAttribute('data-lang') };
+                });
+                t.equal(en.lang, 'en', entry.name + ': the language switch sets data-lang=en');
+                t.includes(en.rev, 'last rev', entry.name + ': the rev label follows the language');
+
+                await page.locator('[data-lang-btn="tr"]:visible').first().click();
+                await page.waitForTimeout(200);
+                t.equal(await page.evaluate(function () { return document.documentElement.getAttribute('data-lang'); }), 'tr', entry.name + ': the language switch returns to tr');
+
+                const themeBefore = await page.getAttribute('html', 'data-theme');
+                await page.locator('button[id$="-theme-btn"]:visible').first().click();
+                await page.waitForTimeout(200);
+                const themeAfter = await page.getAttribute('html', 'data-theme');
+                t.ok(themeBefore !== themeAfter, entry.name + ': the theme button flips the theme');
+
+                await page.locator('[data-spa-tab="blueprint"]').first().click();
+                await page.waitForTimeout(200);
+                t.equal(await page.evaluate(function () { return document.documentElement.getAttribute('data-tab'); }), 'blueprint', entry.name + ': the blueprint tab activates');
+                await page.locator('[data-spa-tab="editorial"]').first().click();
+                await page.waitForTimeout(200);
+                t.equal(await page.evaluate(function () { return document.documentElement.getAttribute('data-tab'); }), 'editorial', entry.name + ': the editorial tab activates');
+
                 await page.close();
             } finally {
                 await browser.close().catch(function () {});
