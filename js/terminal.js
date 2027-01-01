@@ -7,15 +7,11 @@
 (function () {
     'use strict';
 
-    function byId(id) { return Site.byId(id); }
-
     /* ---------------- render cache ----------------
        Built once per language and month; a language switch or a month rollover
        rebuilds, a plain re-render does not. */
     var logsCache = Object.create(null);
     var manifestoCache = Object.create(null);
-
-    function escapeHtml(value) { return Site.esc(value); }
 
     // 'YYYY-MM' for the site's timezone, so every visitor sees the same month
     // even if their local clock is still on the previous/next one.
@@ -58,7 +54,7 @@
             var filled = line.replace(/\{(NOW|WORK_YEARS|CODE_YEARS)\}/g, function (_, key) {
                 return tokens[key];
             });
-            return '<div>' + escapeHtml(filled) + '</div>';
+            return '<div>' + Site.esc(filled) + '</div>';
         }).join('');
         logsCache[cacheKey] = html;
         return html;
@@ -72,23 +68,23 @@
 
         var legend = t.legend || {};
         var rows = [legend.entropy, legend.chance].filter(Boolean).map(function (line) {
-            return '<span>' + escapeHtml(line) + '</span>';
+            return '<span>' + Site.esc(line) + '</span>';
         }).join('');
 
         return '<div class="formula-block">' +
             '<div class="formula-tag">' +
-                '<span class="tag-closed">' + escapeHtml(t.tagClosed || '') + '</span>' +
-                '<span class="tag-open">' + escapeHtml(t.tagOpen || '') + '</span>' +
+                '<span class="tag-closed">' + Site.esc(t.tagClosed || '') + '</span>' +
+                '<span class="tag-open">' + Site.esc(t.tagOpen || '') + '</span>' +
             '</div>' +
-            '<div class="formula">' + escapeHtml(t.simple) + '</div>' +
-            '<div class="formula-sub">' + escapeHtml(t.sub || '') + '</div>' +
+            '<div class="formula">' + Site.esc(t.simple) + '</div>' +
+            '<div class="formula-sub">' + Site.esc(t.sub || '') + '</div>' +
             '<details class="formula-details">' +
-                '<summary>' + escapeHtml(t.summary || '') + '</summary>' +
+                '<summary>' + Site.esc(t.summary || '') + '</summary>' +
                 '<div class="formula-detail-body">' +
-                    '<p class="formula-step">' + escapeHtml(t.step || '') + '</p>' +
-                    '<div class="formula formula-meta">' + escapeHtml(t.extended || '') + '</div>' +
+                    '<p class="formula-step">' + Site.esc(t.step || '') + '</p>' +
+                    '<div class="formula formula-meta">' + Site.esc(t.extended || '') + '</div>' +
                     '<div class="formula-legend">' + rows + '</div>' +
-                    '<p class="formula-explain">' + escapeHtml(t.explain || '') + '</p>' +
+                    '<p class="formula-explain">' + Site.esc(t.explain || '') + '</p>' +
                 '</div>' +
             '</details>' +
         '</div>';
@@ -126,14 +122,14 @@
         }).map(function (c) {
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
             var label = LABEL[c.id] || c.name;
-            return '<a href="' + escapeHtml(c.href) + '"' + external + '>[' + escapeHtml(label) + ']</a>';
+            return '<a href="' + Site.esc(c.href) + '"' + external + '>[' + Site.esc(label) + ']</a>';
         }).join("");
     }
     function render(language) {
-        var logs = byId('terminal-system-logs');
-        var channels = byId('terminal-channels');
+        var logs = Site.byId('terminal-system-logs');
+        var channels = Site.byId('terminal-channels');
         if (channels) channels.innerHTML = channelsHtml();
-        var body = byId('terminal-manifesto');
+        var body = Site.byId('terminal-manifesto');
         if (logs) logs.innerHTML = logsHtml(language);
         if (body) body.innerHTML = manifestoHtml(language);
     }

@@ -7,33 +7,29 @@
 (function () {
     'use strict';
 
-    function esc(value) { return Site.esc(value); }
-
     function pick(root, lang) {
         return root ? (root[lang] || root.tr || root.en || null) : null;
     }
-
-    function byId(id) { return Site.byId(id); }
 
     function formulaHtml(t) {
         if (!t || !t.simple) return '';
         var legend = t.legend || {};
         var rows = [legend.entropy, legend.chance].filter(Boolean).map(function (line) {
-            return '<li>' + esc(line) + '</li>';
+            return '<li>' + Site.esc(line) + '</li>';
         }).join('');
         function eq(text) {
             // escape first, then mark the operators so the accent can colour them
-            return esc(text).replace(/([=≈+−])/g, '<span class="op">$1</span>');
+            return Site.esc(text).replace(/([=≈+−])/g, '<span class="op">$1</span>');
         }
         return '<div class="principle">' +
-            '<p class="tag"><span class="tag-closed">' + esc(t.tagClosed) + '</span><span class="tag-open">' + esc(t.tagOpen) + '</span></p>' +
+            '<p class="tag"><span class="tag-closed">' + Site.esc(t.tagClosed) + '</span><span class="tag-open">' + Site.esc(t.tagOpen) + '</span></p>' +
             '<p class="eq">' + eq(t.simple) + '</p>' +
-            '<p class="sub">' + esc(t.sub) + '</p>' +
-            '<details><summary>' + esc(t.summary) + '</summary><div class="body">' +
-                '<p class="step">' + esc(t.step) + '</p>' +
+            '<p class="sub">' + Site.esc(t.sub) + '</p>' +
+            '<details><summary>' + Site.esc(t.summary) + '</summary><div class="body">' +
+                '<p class="step">' + Site.esc(t.step) + '</p>' +
                 '<p class="eq eq-meta">' + eq(t.extended) + '</p>' +
                 '<ul class="legend">' + rows + '</ul>' +
-                '<p class="explain">' + esc(t.explain) + '</p>' +
+                '<p class="explain">' + Site.esc(t.explain) + '</p>' +
             '</div></details>' +
         '</div>';
     }
@@ -55,10 +51,10 @@
             var handle = c.id === 'scholar' ? (ch.scholarHandle || '') : (c.handle || '');
             var sub = ch[c.id] || '';
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
-            return '<a class="card" href="' + esc(c.href) + '"' + external + '>' +
-                '<span class="top"><span class="name">' + esc(c.name) + '</span><span class="arrow" aria-hidden="true">↗</span></span>' +
-                '<span class="handle">' + esc(handle) + '</span>' +
-                '<span class="sub">' + esc(sub) + '</span>' +
+            return '<a class="card" href="' + Site.esc(c.href) + '"' + external + '>' +
+                '<span class="top"><span class="name">' + Site.esc(c.name) + '</span><span class="arrow" aria-hidden="true">↗</span></span>' +
+                '<span class="handle">' + Site.esc(handle) + '</span>' +
+                '<span class="sub">' + Site.esc(sub) + '</span>' +
             '</a>';
         }).join('');
     }
@@ -74,30 +70,30 @@
         var formula = pick(Site.data.formula, lang);
         var quote = Site.data.terminal && Site.data.terminal[lang] ? Site.data.terminal[lang].quote : '';
 
-        var body = byId('editorial-manifesto-body');
+        var body = Site.byId('editorial-manifesto-body');
         if (body) body.innerHTML = manifestoHtml(manifesto, formula);
 
-        var quoteNode = byId('editorial-epigraph-text');
+        var quoteNode = Site.byId('editorial-epigraph-text');
         if (quoteNode) quoteNode.textContent = quote || '';
 
-        var stack = byId('editorial-stack-list');
+        var stack = Site.byId('editorial-stack-list');
         if (stack) {
             var items = Array.isArray(editorial.stack) ? editorial.stack : [];
-            stack.innerHTML = items.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+            stack.innerHTML = items.map(function (item) { return '<li>' + Site.esc(item) + '</li>'; }).join('');
         }
 
         var contactMeta = Site.data.contact && Site.data.contact.meta;
         var channels = contactMeta && Array.isArray(contactMeta.channels) ? contactMeta.channels : [];
-        var contact = byId('editorial-contact-grid');
+        var contact = Site.byId('editorial-contact-grid');
         if (contact) contact.innerHTML = contactHtml(editorial, channels);
 
-        var work = byId('editorial-stat-work');
+        var work = Site.byId('editorial-stat-work');
         if (work && profile.workStart) work.textContent = (new Date().getFullYear() - profile.workStart) + '+';
 
-        var code = byId('editorial-stat-code');
+        var code = Site.byId('editorial-stat-code');
         if (code && profile.codeStart) code.textContent = (new Date().getFullYear() - profile.codeStart) + '+';
 
-        var year = byId('editorial-year');
+        var year = Site.byId('editorial-year');
         if (year) year.textContent = String(new Date().getFullYear());
     }
 

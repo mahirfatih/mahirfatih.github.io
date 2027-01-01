@@ -6,10 +6,6 @@
 (function () {
     'use strict';
 
-    function byId(id) { return Site.byId(id); }
-
-    function esc(value) { return Site.esc(value); }
-
     /* ---------------- contact channels ----------------
        The list lives once in content/contact.json (meta.channels). Blueprint
        prints the email first; the rest keep the canonical order, with the
@@ -31,20 +27,20 @@
         }).map(function (c) {
             var sub = c.id === 'scholar' ? scholarLabel : (SUB[c.id] || c.handle || '');
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
-            return '<a href="' + esc(c.href) + '"' + external + '>' + esc(LABEL[c.id] || c.name) + ' <span>' + esc(sub) + '</span></a>';
+            return '<a href="' + Site.esc(c.href) + '"' + external + '>' + Site.esc(LABEL[c.id] || c.name) + ' <span>' + Site.esc(sub) + '</span></a>';
         }).join('');
     }
     function render() {
         var year = new Date().getFullYear();
-        var currentYear = byId('blueprint-dimension-end-year');
+        var currentYear = Site.byId('blueprint-dimension-end-year');
         if (currentYear) currentYear.textContent = String(year);
 
         var root = window.Site && Site.data && Site.data.terminal;
         var localized = (root && (root[Site.lang] || root.tr || root.en)) || {};
-        var links = byId('blueprint-links');
+        var links = Site.byId('blueprint-links');
         if (links) links.innerHTML = channelsHtml(Site.lang);
 
-        var quote = byId('blueprint-epigraph-text');
+        var quote = Site.byId('blueprint-epigraph-text');
         if (quote) quote.textContent = localized.quote || '';
     }
 
