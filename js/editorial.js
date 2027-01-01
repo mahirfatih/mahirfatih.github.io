@@ -56,7 +56,7 @@
 
         var profile = pick(Site.data.profile, lang) || {};
         var manifesto = Site.data.manifesto ? Site.data.manifesto[lang] : null;
-        var formula = pick(Site.data.formula, lang);
+        var formula = Site.section('formula');
         var quote = Site.data.terminal && Site.data.terminal[lang] ? Site.data.terminal[lang].quote : '';
 
         var body = Site.byId('editorial-manifesto-body');
@@ -85,8 +85,5 @@
         if (year) year.textContent = String(new Date().getFullYear());
     }
 
-    if (window.Site) {
-        Site.ready.then(render);
-        Site.onChange(render);
-    }
+    if (window.Site) Site.boot(render);
 }());

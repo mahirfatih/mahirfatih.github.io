@@ -133,7 +133,7 @@ export async function run(t, context) {
             t.ok(await page.locator('#panel-terminal .formula-block').count() === 1,
                 'terminal: the formula block appears once');
             t.equal((await page.locator('#panel-terminal .formula-block .formula').first().innerText()).trim(),
-                formula.tr.simple, 'terminal: the formula text matches content/formula.json');
+                formula.base.simple, 'terminal: the formula text matches content/formula.json');
             t.equal((await page.locator('#panel-terminal .formula-block .tag-closed').first().innerText()).trim(),
                 formula.tr.tagClosed, 'terminal: the closed tag matches content/formula.json');
             t.equal(await page.locator('#panel-terminal .formula-legend span').count(), 2,
@@ -308,7 +308,7 @@ export async function run(t, context) {
             t.ok(await page.locator('#panel-blueprint .formula-block').count() === 1,
                 'blueprint: the formula block appears once');
             t.equal((await page.locator('[data-i18n="formula.simple"]').first().innerText()).trim(),
-                formula.tr.simple, 'blueprint: the formula text matches content/formula.json');
+                formula.base.simple, 'blueprint: the formula text matches content/formula.json');
 
             await page.locator('[data-spa-tab="editorial"]').click();
             t.ok(page.url().indexOf('#editorial') !== -1, 'nav: the tab sets the editorial hash');

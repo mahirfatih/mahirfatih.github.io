@@ -1,11 +1,13 @@
 {
+  "base": {
+    "simple": "f(x) = f(x − y) + y",
+    "extended": "f(x) ≈ α·f(x−y) + β·y − T·ΔS + σ·ε(x)"
+  },
   "tr": {
     "tagClosed": "TEMEL İLKE · ÖZYİNELEMELİ BİRİKİM",
     "tagOpen": "TEMEL İLKE · BİR MODEL",
     "sub": "her adım, önceki birikimi taşır",
     "summary": "detaylar",
-    "simple": "f(x) = f(x − y) + y",
-    "extended": "f(x) ≈ α·f(x−y) + β·y − T·ΔS + σ·ε(x)",
     "step": "İnsan Hâli",
     "legend": {
       "entropy": "−T·ΔS — entropik maliyet",
@@ -18,8 +20,6 @@
     "tagOpen": "CORE PRINCIPLE · A MODEL",
     "sub": "each step carries what came before",
     "summary": "details",
-    "simple": "f(x) = f(x − y) + y",
-    "extended": "f(x) ≈ α·f(x−y) + β·y − T·ΔS + σ·ε(x)",
     "step": "Human State",
     "legend": {
       "entropy": "−T·ΔS — entropic cost",

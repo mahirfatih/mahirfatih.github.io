@@ -75,6 +75,15 @@ function decorateSite(site, sandbox) {
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     };
+    site.section = function (name) {
+        const root = site.data[name];
+        if (!root) return null;
+        return Object.assign({}, root.base || {}, root[site.lang] || {});
+    };
+    site.boot = function (render) {
+        site.ready.then(function () { render(site.lang); });
+        site.onChange(function (next) { render(next); });
+    };
     site.manifestoHtml = function (paragraphs, block, leadClass) {
         if (!Array.isArray(paragraphs)) return '';
         return paragraphs.map(function (text, i) {

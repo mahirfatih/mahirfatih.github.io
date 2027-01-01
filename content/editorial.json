@@ -1,14 +1,16 @@
 {
-  "tr": {
-    "eyebrow": "1995'ten beri saha · 1998'den beri kod",
+  "base": {
     "navManifesto": "manifesto",
     "navStack": "stack",
     "navContact": "contact",
+    "manifestoHeading": "Manifesto",
+    "stackHeading": "Stack"
+  },
+  "tr": {
+    "eyebrow": "1995'ten beri saha · 1998'den beri kod",
     "statsWork": "yıllık saha",
     "statsCode": "ilk satır kod",
-    "manifestoHeading": "Manifesto",
     "manifestoNote": "v2026.10 · son rev {REV}",
-    "stackHeading": "Stack",
     "stackNote": "çalıştığım alanlar",
     "stack": [
       "coding",
@@ -37,14 +39,9 @@
   },
   "en": {
     "eyebrow": "in the field since 1995 · writing code since 1998",
-    "navManifesto": "manifesto",
-    "navStack": "stack",
-    "navContact": "contact",
     "statsWork": "years in the field",
     "statsCode": "first line of code",
-    "manifestoHeading": "Manifesto",
     "manifestoNote": "v2026.10 · last rev {REV}",
-    "stackHeading": "Stack",
     "stackNote": "areas I work in",
     "stack": [
       "coding",

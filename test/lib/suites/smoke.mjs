@@ -60,10 +60,10 @@ export async function run(t, context) {
     t.includes(blueprintPanel, 'formula-block', 'blueprint panel carries the formula block');
     t.includes(blueprintPanel, 'data-i18n="formula.simple"',
         'blueprint panel reads formula.simple from content');
-    t.includes(read(root, 'js/editorial.js'), 'Site.data.formula',
+    t.includes(read(root, 'js/editorial.js'), "Site.section('formula')",
         'editorial.js reads the shared formula from content');
     t.includes(read(root, 'js/terminal.js'), 'formula-block', 'terminal.js builds the formula block');
-    t.includes(read(root, 'js/terminal.js'), 'Site.data.formula', 'terminal.js reads content/formula.json');
+    t.includes(read(root, 'js/terminal.js'), "Site.section('formula')", 'terminal.js reads the shared formula');
 
     /* ---- the containers the scripts write into (one per design panel) ---- */
     for (const view of ['terminal', 'blueprint', 'editorial']) {

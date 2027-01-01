@@ -41,8 +41,5 @@
         if (quote) quote.textContent = localized.quote || '';
     }
 
-    if (window.Site) {
-        Site.ready.then(render);
-        Site.onChange(render);
-    }
+    if (window.Site) Site.boot(render);
 }());

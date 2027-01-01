@@ -248,7 +248,7 @@ mahirfatih.github.io/
 └── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-132 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 323 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+132 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 320 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -281,21 +281,23 @@ SPA ihtiyacı olan JSON'u `content/`'ten çeker ve `i18n.js` üzerinden basar. M
 
 Formül bloğu bu kuralı bozan örnekti: metni `terminal.js` içine ve `content/blueprint.json`'a kopyalanmıştı. Artık tek yerde, `content/formula.json` içinde duruyor; her tasarım kendi markup'ını koruyor, metni oradan okuyor.
 
+**Dil-bağımsız değerler tek yerde durur.** TR'de ve EN'de aynı olan bir metin (ad, kimlik satırı, sürüm, stack, iki formül ifadesi, açılış log satırları) `tr` ve `en` altında iki kez yazılmaz; dosyanın `base` bloğunda bir kez durur. `i18n.js` önce `tr`/`en`'e bakar, bulamazsa `base`'e düşer; `Site.section(name)` ikisini birleştirilmiş döndürür. Böyle bir değeri düzenlemek tek düzenlemedir, iki değil.
+
 <a id="tek-kaynak"></a>
 
 ### 📍 Nerede ne yazılır? (tek kaynak)
 
 | Görünen öğe | Dosya / anahtar | Not |
 | :--- | :--- | :--- |
-| Ad, kimlik satırı | `content/profile.json` → `name`, `identity` | TR/EN |
-| Sürüm rozeti (`v5.8.0-beta.1`) | `content/profile.json` → `version` | `index.html` yedeği yalnızca `v…`; sürümü JSON'dan değiştir |
+| Ad, kimlik satırı | `content/profile.json` → `base.name`, `base.identity` | Dil-bağımsız (`base`): tek değer, iki dile de servis edilir |
+| Sürüm rozeti (`v5.8.0-beta.1`) | `content/profile.json` → `base.version` | `index.html` yedeği yalnızca `v…`; dil-bağımsız, tek kez değiştir |
 | Kod adı (`STILL BUILDING`) | `content/terminal.json` → `statusRight` | TR/EN |
 | Durum çubuğu sol metin | `content/terminal.json` → `statusLeft` | Küçük HTML yedeği var |
 | Manifesto rev tarihi | `content/profile.json` → `meta.rev` | Tek değer, dil-bağımsız; içerik metinleri `{REV}` taşır ve i18n.js onu yerine koyar (`terminal.manifestoVersion`, `blueprint.sheetLine` / `heroNote`, `editorial.manifestoNote`). Manifesto düzenlendikten sonra güncelle |
 | Açılış logları | `content/terminal.json` → `logs[]` | `{NOW}` = ay, `{WORK_YEARS}` / `{CODE_YEARS}` = `profile.json` başlangıç yıllarından otomatik |
 | Alıntı | `content/terminal.json` → `quote` | TR/EN |
 | Manifesto paragrafları | `content/manifesto.json` → `tr[]` / `en[]` | Sınırlı `<strong>` / `<em>` kullanılabilir |
-| Temel ilke formülü | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | Üç panel için tek dosya: `terminal.js` markup'ı kurar, blueprint paneli `data-i18n="formula.*"` ile basar, `editorial.js` okuma sürümünü çizer |
+| Temel ilke formülü | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `step`, `legend.*`, `explain` (TR/EN) · `simple`, `extended` `base` içinde | Üç panel için tek dosya: `terminal.js` markup'ı kurar, blueprint paneli `data-i18n="formula.*"` ile basar, `editorial.js` okuma sürümünü çizer |
 | Blueprint antet / ölçek notu | `content/blueprint.json` → `sheetLine`, `heroNote` | `index.html` içindeki blueprint panelindeki statik yedekler de aynı olmalı |
 | Blueprint eksen bitiş yılı | otomatik — `js/blueprint.js` (`blueprint-dimension-end-year`) | Elle yazılmaz |
 | Blueprint / editorial ilk fontu | `js/fonts.js` + SPA erken yükleme | Varsayılan Plex Sans, `font:blueprint` / `font:editorial` |

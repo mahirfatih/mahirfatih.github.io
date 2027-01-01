@@ -16,6 +16,13 @@ function textOf(node) {
     return node ? String(node.textContent || '').trim() : '';
 }
 
+/* The rendered value for a language: the language layer, with the
+   language-neutral base underneath (the same merge i18n.lookup performs). */
+function effective(section, lang) {
+    if (!section || !section[lang]) return section;
+    return Object.assign({}, section.base || {}, section[lang]);
+}
+
 export async function run(t, context) {
     const root = context.root;
     const manifesto = readJson(root, 'content/manifesto.json');
@@ -61,11 +68,11 @@ export async function run(t, context) {
             'index: the formula block follows the second paragraph');
 
         for (const key of ['tagClosed', 'tagOpen', 'sub', 'summary', 'simple', 'extended', 'step', 'explain']) {
-            t.includes(body.innerHTML, formula.tr[key], 'index: formula.' + key + ' matches content/formula.json');
+            t.includes(body.innerHTML, effective(formula, 'tr')[key], 'index: formula.' + key + ' matches content/formula.json');
         }
 
         const version = loaded.document.querySelector('[data-i18n="profile.version"]');
-        t.equal(textOf(version), profile.tr.version, 'index: the version badge comes from profile.json');
+        t.equal(textOf(version), effective(profile, 'tr').version, 'index: the version badge comes from profile.json');
 
         const skip = loaded.document.querySelector('[data-i18n="ui.skipLink"]');
         t.equal(textOf(skip), readJson(root, 'content/ui.json').tr.skipLink, 'index: the skip link is translated');
@@ -78,7 +85,7 @@ export async function run(t, context) {
             'blueprint: the dimension line ends on the current year');
 
         const name = loaded.document.querySelector('[data-i18n="profile.name"]');
-        t.equal(textOf(name), profile.tr.name, 'blueprint: the name comes from profile.json');
+        t.equal(textOf(name), effective(profile, 'tr').name, 'blueprint: the name comes from profile.json');
 
         const axis = loaded.document.querySelector('[data-i18n="blueprint.axisTitle"]');
         t.equal(textOf(axis), readJson(root, 'content/blueprint.json').tr.axisTitle,
@@ -89,12 +96,12 @@ export async function run(t, context) {
 
         for (const key of ['tagClosed', 'tagOpen', 'sub', 'summary', 'simple', 'extended', 'step', 'explain']) {
             const node = loaded.document.querySelector('[data-i18n="formula.' + key + '"]');
-            t.equal(textOf(node), formula.tr[key], 'blueprint: formula.' + key + ' matches content/formula.json');
+            t.equal(textOf(node), effective(formula, 'tr')[key], 'blueprint: formula.' + key + ' matches content/formula.json');
         }
         t.equal(textOf(loaded.document.querySelector('[data-i18n="formula.legend.entropy"]')),
-            formula.tr.legend.entropy, 'blueprint: the entropy legend matches');
+            effective(formula, 'tr').legend.entropy, 'blueprint: the entropy legend matches');
         t.equal(textOf(loaded.document.querySelector('[data-i18n="formula.legend.chance"]')),
-            formula.tr.legend.chance, 'blueprint: the chance legend matches');
+            effective(formula, 'tr').legend.chance, 'blueprint: the chance legend matches');
 
         const quote = loaded.nodes.get('blueprint-epigraph-text');
         t.equal(textOf(quote), terminal.tr.quote, 'blueprint: the Kafka homage uses the shared quote');
@@ -140,13 +147,13 @@ export async function run(t, context) {
         t.equal(loaded.store.get('lang'), 'en', 'index: the language is persisted');
         t.includes(loaded.nodes.get('terminal-manifesto').innerHTML, manifesto.en[0].slice(0, 40),
             'index: the terminal manifesto repaints in English');
-        t.includes(loaded.nodes.get('terminal-manifesto').innerHTML, formula.en.tagClosed,
+        t.includes(loaded.nodes.get('terminal-manifesto').innerHTML, effective(formula, 'en').tagClosed,
             'index: the formula repaints in English');
-        t.excludes(loaded.nodes.get('terminal-manifesto').innerHTML, formula.tr.tagClosed,
+        t.excludes(loaded.nodes.get('terminal-manifesto').innerHTML, effective(formula, 'tr').tagClosed,
             'index: no Turkish formula tag is left behind');
         t.includes(loaded.nodes.get('terminal-system-logs').innerHTML, 'years',
             'index: the boot log repaints in English');
-        t.equal(textOf(loaded.document.querySelector('[data-i18n="formula.simple"]')), formula.en.simple,
+        t.equal(textOf(loaded.document.querySelector('[data-i18n="formula.simple"]')), effective(formula, 'en').simple,
             'blueprint: the formula follows the language');
         t.equal(textOf(loaded.nodes.get('editorial-epigraph-text')), terminal.en.quote,
             'editorial: the epigraph follows the language');
@@ -199,8 +206,8 @@ export async function run(t, context) {
         const fromTerminal = loaded.nodes.get('terminal-manifesto').innerHTML;
         const fromBlueprint = textOf(loaded.document.querySelector('[data-i18n="formula.simple"]'));
         t.includes(fromTerminal, fromBlueprint, 'all designs render the same formula text');
-        t.includes(fromTerminal, formula.en.tagClosed, 'the terminal block and blueprint agree on the tag');
-        t.includes(stripTags(loaded.nodes.get('editorial-manifesto-body').innerHTML), formula.en.simple,
+        t.includes(fromTerminal, effective(formula, 'en').tagClosed, 'the terminal block and blueprint agree on the tag');
+        t.includes(stripTags(loaded.nodes.get('editorial-manifesto-body').innerHTML), effective(formula, 'en').simple,
             'the editorial panel renders the same shared formula text');
     }
 }

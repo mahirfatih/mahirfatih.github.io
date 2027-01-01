@@ -248,7 +248,7 @@ mahirfatih.github.io/
 └── .gitignore                 # local-only paths: DOMAINS.md, screenshots/
 ```
 
-132 tracked files: ~3 140 lines of HTML/CSS/JS, 323 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+132 tracked files: ~3 140 lines of HTML/CSS/JS, 320 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -281,21 +281,23 @@ The SPA `fetch()`es the JSON it needs from `content/` and paints it through `i18
 
 The formula block is the case that used to break this rule: its strings were copy-pasted into `terminal.js` and `content/blueprint.json`. They now live once in `content/formula.json`; each design keeps its own markup and reads the text from there.
 
+**Language-neutral values live once.** A string that is the same in TR and EN (the name, the identity line, the version, the stack, the two formula expressions, the boot-log lines) sits in the file's `base` block instead of being written twice under `tr` and `en`. `i18n.js` resolves `tr`/`en` first and falls back to `base`; `Site.section(name)` returns the two merged. Editing such a value is one edit, not two.
+
 <a id="single-source"></a>
 
 ### 📍 What lives where (single source of truth)
 
 | Visible item | File / key | Note |
 | :--- | :--- | :--- |
-| Name, identity line | `content/profile.json` → `name`, `identity` | TR/EN |
-| Version badge (`v5.8.0-beta.1`) | `content/profile.json` → `version` | `index.html` fallback is only `v…`; change the version in JSON |
+| Name, identity line | `content/profile.json` → `base.name`, `base.identity` | Language-neutral (`base`): one value, served to both languages |
+| Version badge (`v5.8.0-beta.1`) | `content/profile.json` → `base.version` | `index.html` fallback is only `v…`; language-neutral, change it once |
 | Codename (`STILL BUILDING`) | `content/terminal.json` → `statusRight` | TR/EN |
 | Status bar left text | `content/terminal.json` → `statusLeft` | Small HTML fallback exists |
 | Manifesto revision date | `content/profile.json` → `meta.rev` | One value, language-neutral; the content strings carry `{REV}` and i18n.js substitutes it (`terminal.manifestoVersion`, `blueprint.sheetLine` / `heroNote`, `editorial.manifestoNote`). Update after editing the manifesto |
 | Boot logs | `content/terminal.json` → `logs[]` | `{NOW}` = month, `{WORK_YEARS}` / `{CODE_YEARS}` derived from `profile.json` start years |
 | Epigraph | `content/terminal.json` → `quote` | TR/EN |
 | Manifesto paragraphs | `content/manifesto.json` → `tr[]` / `en[]` | Limited `<strong>` / `<em>` allowed |
-| Core-principle formula | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `simple`, `extended`, `step`, `legend.*`, `explain` | One file for all three panels: `terminal.js` builds the markup, the blueprint panel paints `data-i18n="formula.*"`, `editorial.js` renders the reading version |
+| Core-principle formula | `content/formula.json` → `tagClosed`, `tagOpen`, `sub`, `summary`, `step`, `legend.*`, `explain` (TR/EN) · `simple`, `extended` in `base` | One file for all three panels: `terminal.js` builds the markup, the blueprint panel paints `data-i18n="formula.*"`, `editorial.js` renders the reading version |
 | Blueprint sheet line / scale note | `content/blueprint.json` → `sheetLine`, `heroNote` | Keep the static fallbacks in the blueprint panel of `index.html` in sync |
 | Blueprint axis end year | automatic — `js/blueprint.js` (`blueprint-dimension-end-year`) | Never written by hand |
 | Blueprint / editorial initial font | `js/fonts.js` + SPA early boot | Defaults to Plex Sans via `font:blueprint` / `font:editorial` |

@@ -101,9 +101,14 @@ export function resolveStrict(data, key, lang) {
     const parts = key.split('.');
     const section = data[parts[0]];
     if (!section) return undefined;
-    let node = section[lang];
-    for (let i = 1; i < parts.length && node != null; i++) node = node[parts[i]];
-    return node;
+    // the asked language first, then the language-neutral base (a value that
+    // is the same in both languages lives there once and serves both)
+    for (const branch of [section[lang], section.base]) {
+        let node = branch;
+        for (let i = 1; i < parts.length && node != null; i++) node = node[parts[i]];
+        if (node !== undefined && node !== null) return node;
+    }
+    return undefined;
 }
 
 /* Every string leaf of a content section, with its path. */

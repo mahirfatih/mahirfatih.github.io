@@ -1,6 +1,9 @@
 {
-  "tr": {
+  "base": {
     "sheetLine": "BLUEPRINT 01 · REV {REV} · 1:1",
+    "manifestoHeading": "Manifesto"
+  },
+  "tr": {
     "controls": "Kontroller",
     "theme": "Açık / Koyu",
     "codeLabel": "Kod yazıyor",
@@ -12,7 +15,6 @@
     "axisWorkNode": "1995 — iş hayatının başlangıcı",
     "axisCodeNode": "1998 — ilk satır kod",
     "axisNowNode": "bugün — hâlâ inşa ediyorum",
-    "manifestoHeading": "Manifesto",
     "contactHeading": "İletişim",
     "switchShort": "Terminal →",
     "switchLabel": "Terminal tasarımına geç",
@@ -22,7 +24,6 @@
     "epigraphLabel": "KAFKA'YA NAZİRE · 01"
   },
   "en": {
-    "sheetLine": "BLUEPRINT 01 · REV {REV} · 1:1",
     "controls": "Controls",
     "theme": "Light / Dark",
     "codeLabel": "Writing code",
@@ -34,7 +35,6 @@
     "axisWorkNode": "1995 — the start of the working years",
     "axisCodeNode": "1998 — the first line of code",
     "axisNowNode": "today — still building",
-    "manifestoHeading": "Manifesto",
     "contactHeading": "Contact",
     "switchShort": "Terminal →",
     "switchLabel": "Switch to the terminal design",

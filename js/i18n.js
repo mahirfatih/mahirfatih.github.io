@@ -113,6 +113,12 @@
             for (var k = 2; k < parts.length && node != null; k++) node = node[parts[k]];
             if (node != null && typeof node !== 'object') return substitute(node);
         }
+        /* A value that is the same in both languages lives once in base. */
+        if (root.base && typeof root.base === 'object') {
+            var neutral = root.base;
+            for (var b = 1; b < parts.length && neutral != null; b++) neutral = neutral[parts[b]];
+            if (neutral != null && typeof neutral !== 'object') return substitute(neutral);
+        }
         var order = lang === 'tr' ? ['tr', 'en'] : ['en', 'tr'];
         for (var i = 0; i < order.length; i++) {
             var branch = root[order[i]];
@@ -248,11 +254,26 @@
         }).join('');
     }
     /* The contact channel list lives once in contact.json (meta.channels). */
+    /* A content section for the active language, with the language-neutral
+       base merged underneath: Site.section('formula').simple always works. */
+    function section(name) {
+        var root = data[name];
+        if (!root) return null;
+        return Object.assign({}, root.base || {}, root[lang] || {});
+    }
+
     function channels() {
         var root = data.contact;
         var meta = root && root.meta;
         return (meta && Array.isArray(meta.channels)) ? meta.channels : [];
     }
+    /* One boot call for the design scripts: repaint when the content lands and
+       again on every language change. */
+    function boot(render) {
+        ready.then(function () { render(lang); });
+        onChange(function (next) { render(next); });
+    }
+
     window.Site = {
         ready: ready,
         t: t,
@@ -271,7 +292,9 @@
         // shared helpers used by the design scripts (esc is the HTML-attr-safe one)
         byId: function (id) { return document.getElementById(id); },
         manifestoHtml: manifestoHtml,
+        boot: boot,
         channels: channels,
+        section: section,
         esc: function (value) {
             return String(value == null ? '' : value)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')

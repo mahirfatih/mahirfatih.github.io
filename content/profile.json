@@ -1,21 +1,19 @@
 {
+  "base": {
+    "name": "Mahir Fatih",
+    "identity": "Active Builder, Full-Spectrum Coder & Architect",
+    "languages": "TR · EN",
+    "version": "v5.8.0-beta.1"
+  },
   "meta": {
     "rev": "2026-10-17"
   },
   "tr": {
-    "name": "Mahir Fatih",
-    "identity": "Active Builder, Full-Spectrum Coder & Architect",
     "workStart": 1995,
-    "codeStart": 1998,
-    "languages": "TR · EN",
-    "version": "v5.8.0-beta.1"
+    "codeStart": 1998
   },
   "en": {
-    "name": "Mahir Fatih",
-    "identity": "Active Builder, Full-Spectrum Coder & Architect",
     "workStart": 1995,
-    "codeStart": 1998,
-    "languages": "TR · EN",
-    "version": "v5.8.0-beta.1"
+    "codeStart": 1998
   }
 }

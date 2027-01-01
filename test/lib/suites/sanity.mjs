@@ -34,7 +34,7 @@ export async function run(t, context) {
         const name = 'content/' + file;
         const data = readJson(root, name);
 
-        const allowedTop = (file === 'profile.json' || file === 'contact.json') ? ['tr', 'en', 'meta'] : ['tr', 'en'];
+        const allowedTop = ['tr', 'en', 'base', 'meta'];
         for (const key of Object.keys(data)) {
             t.ok(allowedTop.indexOf(key) !== -1, name + ' top-level key ' + key + ' is ' + allowedTop.join('/'));
         }
@@ -51,8 +51,15 @@ export async function run(t, context) {
         }
 
         for (const key of REQUIRED[file] || []) {
-            t.ok(data.tr[key] !== undefined, name + ' → ' + key + ' exists (tr)');
-            t.ok(data.en[key] !== undefined, name + ' → ' + key + ' exists (en)');
+            // a language-neutral value may live once in base
+            const inBase = data.base && data.base[key] !== undefined;
+            t.ok(inBase || data.tr[key] !== undefined, name + ' → ' + key + ' exists (tr or base)');
+            t.ok(inBase || data.en[key] !== undefined, name + ' → ' + key + ' exists (en or base)');
+        }
+        if (data.base) {
+            for (const leaf of stringLeaves(data.base, 'base')) {
+                t.ok(leaf.value.trim() !== '', name + ' ' + leaf.path + ' is not empty');
+            }
         }
     }
 
@@ -102,9 +109,12 @@ export async function run(t, context) {
 
     /* ---- the formula carries both expressions and both legend lines ---- */
     const formula = readJson(root, 'content/formula.json');
+    // simple/extended are the same in both languages and live once in base
     for (const lang of ['tr', 'en']) {
-        t.includes(formula[lang].simple, 'f(x)', 'formula.' + lang + '.simple is the recursive form');
-        t.includes(formula[lang].extended, 'T·ΔS', 'formula.' + lang + '.extended carries entropy');
+        const simple = formula[lang].simple !== undefined ? formula[lang].simple : formula.base.simple;
+        const extended = formula[lang].extended !== undefined ? formula[lang].extended : formula.base.extended;
+        t.includes(simple, 'f(x)', 'formula.' + lang + '.simple is the recursive form');
+        t.includes(extended, 'T·ΔS', 'formula.' + lang + '.extended carries entropy');
         for (const symbol of ['entropy', 'chance']) {
             t.ok(formula[lang].legend[symbol], 'formula.' + lang + '.legend.' + symbol + ' exists');
         }
@@ -114,4 +124,6 @@ export async function run(t, context) {
         keyPaths(formula.en, '').sort(),
         'formula exposes the same keys in both languages'
     );
+    t.deepEqual(Object.keys(formula.base).sort(), ['extended', 'simple'],
+        'formula.base holds the two mathematical expressions');
 }

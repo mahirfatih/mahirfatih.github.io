@@ -1,4 +1,7 @@
 {
+  "base": {
+    "prompt": "./run-manifesto.sh"
+  },
   "tr": {
     "statusLeft": "ÖN SÜRÜM · AKTİF GELİŞTİRME<span class=\"status-note\"><span class=\"status-sep\">·</span>Final sürüm yok, sadece sürekli geliştirme.</span>",
     "statusRight": "Kod Adı: STILL BUILDING",
@@ -17,7 +20,6 @@
       "> status: active_builder, full_spectrum_coder_architect"
     ],
     "quote": "Gregor Samsa bir sabah bunaltıcı düşlerden uyandığında, kendini dev bir LLM'nin bağlam (context) penceresinde milyarlarca parametreye ve sonsuz token akışına dönüşmüş hâlde buldu.",
-    "prompt": "./run-manifesto.sh",
     "creditsLabel": "fonts"
   },
   "en": {
@@ -38,7 +40,6 @@
       "> status: active_builder, full_spectrum_coder_architect"
     ],
     "quote": "When Gregor Samsa awoke one morning from troubled dreams, he found himself transformed in his bed into the context window of a giant LLM, with billions of parameters and an endless stream of tokens.",
-    "prompt": "./run-manifesto.sh",
     "creditsLabel": "fonts"
   }
 }

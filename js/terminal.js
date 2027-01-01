@@ -61,9 +61,8 @@
     }
 
     function formulaHtml(language) {
-        var root = window.Site && Site.data.formula;
-        if (!root) return '';
-        var t = root[language] || root.tr || root.en;
+        if (!window.Site || !Site.section) return '';
+        var t = Site.section('formula');
         if (!t || !t.simple) return '';
 
         var legend = t.legend || {};
@@ -147,8 +146,5 @@
     }());
 
     /* ---------------- boot ---------------- */
-    if (window.Site) {
-        Site.ready.then(function () { render(Site.lang); });
-        Site.onChange(render);
-    }
+    if (window.Site) Site.boot(render);
 }());

@@ -1,4 +1,8 @@
 {
+  "base": {
+    "masthead": "Mahir Fatih",
+    "footer": "Mahir Fatih"
+  },
   "tr": {
     "skipLink": "İçeriğe geç",
     "themeToggle": "Temayı değiştir",
@@ -11,9 +15,7 @@
     "switchAria": "Blueprint tasarımına geç",
     "tabsLabel": "Tasarım sekmeleri",
     "sectionsLabel": "Bölümler",
-    "langGroup": "Dil",
-    "masthead": "Mahir Fatih",
-    "footer": "Mahir Fatih"
+    "langGroup": "Dil"
   },
   "en": {
     "skipLink": "Skip to content",
@@ -27,8 +29,6 @@
     "switchAria": "Switch to the blueprint design",
     "tabsLabel": "Design tabs",
     "sectionsLabel": "Sections",
-    "langGroup": "Language",
-    "masthead": "Mahir Fatih",
-    "footer": "Mahir Fatih"
+    "langGroup": "Language"
   }
 }

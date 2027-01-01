@@ -66,7 +66,7 @@ export async function run(t, context) {
 
         /* both designs must still reference the shared keys */
         t.includes(read(root, 'index.html'), 'formula', 'the SPA reads the shared formula in every panel');
-        t.includes(terminalSource, 'Site.data.formula', 'terminal.js reads content/formula.json');
+        t.includes(terminalSource, "Site.section('formula')", 'terminal.js reads the shared formula (base + language)');
     }
 
     /* ================= the public surface ================= */
