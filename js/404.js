@@ -36,12 +36,6 @@
                     'Kodlama, sistem mimarisi, veritabanları ve altyapı;',
                     'dağıtık sistemler, yapay zekâ ajanları, yerel LLM ve blok zinciri üzerine çalışıyorum.'
                 ].join('\n'),
-                contact: [
-                    'e-posta   irtibat@mahirfatih.com',
-                    'github    github.com/mahirfatih',
-                    'linkedin  linkedin.com/in/mahirfatih',
-                    'x         x.com/mahirfatihunal'
-                ].join('\n'),
                 missing: 'komut bulunamadı: ',
                 missingHint: 'help yazarak komutları görebilirsiniz.',
                 cdHome: '~ — ana sayfa: yukarıdaki [Home] bağlantısı',
@@ -69,12 +63,6 @@
                     'I work on coding, systems architecture, databases and infrastructure;',
                     'distributed systems, AI agents, local LLM and blockchain.'
                 ].join('\n'),
-                contact: [
-                    'email     irtibat@mahirfatih.com',
-                    'github    github.com/mahirfatih',
-                    'linkedin  linkedin.com/in/mahirfatih',
-                    'x         x.com/mahirfatihunal'
-                ].join('\n'),
                 missing: 'command not found: ',
                 missingHint: 'Type help to see the available commands.',
                 cdHome: '~ — home: the [Home] link above',
@@ -88,6 +76,47 @@
         var lines = [];
         var cursor = 0;
 
+        var CHANNEL_IDS = ['github', 'linkedin', 'x', 'email'];
+
+        function channels() {
+            var Site = window.Site;
+            var root = Site && Site.data && Site.data.contact;
+            var meta = root && root.meta;
+            return (meta && Array.isArray(meta.channels)) ? meta.channels : [];
+        }
+
+        function channelRows() {
+            return channels().filter(function (c) { return CHANNEL_IDS.indexOf(c.id) !== -1; });
+        }
+
+        function contactOutput() {
+            var en = html.getAttribute('lang') === 'en';
+            var rows = channelRows().slice().sort(function (a, b) {
+                var ORDER = ['email', 'github', 'linkedin', 'x'];
+                return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+            });
+            return rows.map(function (c) {
+                var label = c.id === 'email' ? (en ? 'email' : 'e-posta') : c.id;
+                var value = c.href.replace(/^mailto:/, '').replace(/^https?:\/\//, '');
+                return label.padEnd(10) + value;
+            }).join('\n');
+        }
+
+        function paintChannels() {
+            var nav = document.getElementById('cmds-nav');
+            if (nav) {
+                var home = nav.querySelector('a[href="/"]');
+                nav.innerHTML = '';
+                nav.appendChild(home);
+                channelRows().forEach(function (c) {
+                    var a = document.createElement('a');
+                    a.setAttribute('href', c.href);
+                    if (c.id !== 'email') { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
+                    a.textContent = '[' + (c.id === 'x' ? 'X' : c.name) + ']';
+                    nav.appendChild(a);
+                });
+            }
+        }
         function applyLanguage() {
             var en = html.getAttribute('lang') === 'en';
             text = copy[en ? 'en' : 'tr'];
@@ -113,7 +142,7 @@
             else if (head === 'ls' || head === 'dir') reply = text.ls;
             else if (head === 'whoami') reply = text.whoami;
             else if (head === 'cat' && /^\/?(about|about\.txt)$/.test(rest)) reply = text.about;
-            else if (head === 'contact' || head === 'mail') reply = text.contact;
+            else if (head === 'contact' || head === 'mail') reply = contactOutput();
             else if (head === 'cd') reply = (!rest || rest === '~' || rest === '~/' || rest === '/') ? text.cdHome : text.cdMissing + rest;
             else if (head === 'clear' || head === 'cls') reply = text.cleared;
             else if (head === 'exit' || head === 'quit') reply = text.exit;
@@ -144,5 +173,7 @@
         });
 
         applyLanguage();
+        paintChannels();
+        if (window.Site) { Site.onChange(function () { applyLanguage(); paintChannels(); }); }
         document.addEventListener('DOMContentLoaded', applyLanguage);
     })();

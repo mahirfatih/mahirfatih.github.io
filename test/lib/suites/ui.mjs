@@ -214,7 +214,7 @@ export async function run(t, context) {
         t.includes(scripts[0] || '', '/js/i18n.js', '404.html loads i18n.js first (no font picker)');
         t.includes(scripts[1] || '', '/js/404.js', '404.html loads its shell script externally (no inline CSP hash)');
         t.ok(!/<script>/.test(html), '404.html has no inline script');
-        t.includes(html, 'data-sections=""', '404.html asks for no content sections');
+        t.includes(html, 'data-sections="contact"', '404.html loads the contact section only');
         t.excludes(html, 'id="font-btn"', '404.html has no font picker');
     }
 
@@ -222,7 +222,7 @@ export async function run(t, context) {
     {
         const index = read(root, 'index.html');
         for (const view of VIEWS) {
-            t.includes(index, 'href="/#' + view + '"', 'index.html links to the ' + view + ' design');
+            t.includes(index, 'data-spa-tab="' + view + '"', 'index.html has the ' + view + ' tab');
         }
         for (const view of ['blueprint', 'editorial']) {
             const stub = read(root, view + '.html');

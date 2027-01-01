@@ -113,8 +113,28 @@
         return html;
     }
 
+    /* ---------------- contact channels ----------------
+       The list lives once in content/contact.json (meta.channels); the
+                                   footer is rendered from it. */
+    function channelsHtml() {
+        var Site = window.Site;
+        var root = Site && Site.data && Site.data.contact;
+        var meta = root && root.meta;
+        var channels = meta && Array.isArray(meta.channels) ? meta.channels : [];
+        var ORDER = ['github', 'linkedin', 'x', 'youtube', 'scholar', 'email'];
+        var LABEL = { x: 'X' };
+        return channels.slice().sort(function (a, b) {
+            return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+        }).map(function (c) {
+            var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
+            var label = LABEL[c.id] || c.name;
+            return '<a href="' + escapeHtml(c.href) + '"' + external + '>[' + escapeHtml(label) + ']</a>';
+        }).join("");
+    }
     function render(language) {
         var logs = byId('terminal-system-logs');
+        var channels = byId('terminal-channels');
+        if (channels) channels.innerHTML = channelsHtml();
         var body = byId('terminal-manifesto');
         if (logs) logs.innerHTML = logsHtml(language);
         if (body) body.innerHTML = manifestoHtml(language);

@@ -90,19 +90,6 @@
             </div>
         </header>
 
-        <noscript>
-            <div class="noscript-note">
-                <strong>Bu sayfa JavaScript ile render ediliyor.</strong> İçeriğin tamamı için JavaScript'i açın.<br>
-                <strong>This page renders with JavaScript.</strong> Enable JavaScript to see the full manifesto.<br>
-                <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-                <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-                <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a> ·
-                <a href="mailto:irtibat@mahirfatih.com">Email</a> ·
-                <a href="/#terminal">Terminal</a> ·
-                <a href="/#blueprint">Blueprint</a> ·
-                <a href="/#editorial">Editorial</a>
-            </div>
-        </noscript>
 
         <main id="terminal-main" tabindex="-1" aria-label="Terminal">
             <div class="system-logs" id="terminal-system-logs" role="log" data-i18n-aria="terminal.logLabel"></div>
@@ -121,14 +108,7 @@
         <footer data-i18n-aria="ui.footer" aria-label="Mahir Fatih">
             <div class="terminal-footer">
                 <div><span class="command">mahirfatih@architect:~#</span> <span data-i18n="contact.prompt">contact --channels</span></div>
-                <div class="channels">
-                    <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">[GitHub]</a>
-                    <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">[LinkedIn]</a>
-                    <a href="https://x.com/mahirfatihunal" target="_blank" rel="noopener noreferrer">[X]</a>
-                    <a href="https://www.youtube.com/@mahirfatihunal" target="_blank" rel="noopener noreferrer">[YouTube]</a>
-                    <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">[Scholar]</a>
-                    <a href="mailto:irtibat@mahirfatih.com">[Email]</a>
-                </div>
+                <div class="channels" id="terminal-channels"></div>
             </div>
 
             <blockquote class="quote" id="terminal-quote-text" role="note"
@@ -158,17 +138,6 @@
                 </div>
             </div>
 
-            <noscript>
-                <div class="noscript-note">
-                    <strong>Bu sayfa JavaScript ile render ediliyor.</strong> İçeriğin tamamı için JavaScript'i açın.<br>
-                    <strong>This page renders with JavaScript.</strong> Enable JavaScript to read the manifesto.<br>
-                    <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-                    <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-                    <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a> ·
-                    <a href="mailto:irtibat@mahirfatih.com">Email</a> ·
-                    <a href="/">Terminal</a>
-                </div>
-            </noscript>
 
             <main id="blueprint-main" tabindex="-1" aria-label="Blueprint" hidden>
 
@@ -277,14 +246,7 @@
                     <span data-i18n="blueprint.contactHeading">İletişim</span>
                     <span class="idx">02</span>
                 </h2>
-                <nav class="links" data-i18n-aria="contact.ariaLabel" aria-label="İletişim kanalları">
-                    <a href="mailto:irtibat@mahirfatih.com">Email <span>irtibat@mahirfatih.com</span></a>
-                    <a href="https://linkedin.com/in/mahirfatih" target="_blank" rel="noopener noreferrer">LinkedIn <span>/in/mahirfatih</span></a>
-                    <a href="https://github.com/mahirfatih" target="_blank" rel="noopener noreferrer">GitHub <span>mahirfatih</span></a>
-                    <a href="https://scholar.google.com/citations?user=o7zAj_cAAAAJ" target="_blank" rel="noopener noreferrer">Scholar <span data-i18n="contact.scholarLabel">yayınlar</span></a>
-                    <a href="https://x.com/mahirfatihunal" target="_blank" rel="noopener noreferrer">X <span>@mahirfatihunal</span></a>
-                    <a href="https://www.youtube.com/@mahirfatihunal" target="_blank" rel="noopener noreferrer">YouTube <span>@mahirfatihunal</span></a>
-                </nav>
+                <nav class="links" id="blueprint-links" data-i18n-aria="contact.ariaLabel" aria-label="İletişim kanalları"></nav>
 
             </main>
 
