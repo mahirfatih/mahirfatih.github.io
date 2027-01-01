@@ -351,7 +351,6 @@ h2 .sub {
 
 /* core principle formula block */
 .formula-block { background: #0f2a44; color: #e8edf0; border: 1px solid #1e4a6e; border-radius: 4px; padding: 20px; margin: 20px 0; text-align: center; }
-.formula-tag { display: block; font-size: 11px; color: #f0883e; letter-spacing: 1.5px; margin-bottom: 8px; }
 .formula { font-size: clamp(15px, 3.2vw, 22px); color: #7ec8ff; letter-spacing: 1.5px; font-weight: 700; font-style: italic; font-family: inherit; overflow-wrap: break-word; }
 .formula-sub { font-size: 13px; color: #9ab; margin-top: 8px; font-style: italic; }
 
