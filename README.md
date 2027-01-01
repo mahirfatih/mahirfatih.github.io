@@ -1,7 +1,6 @@
 # mahirfatih.github.io
 
 [![Website](https://img.shields.io/badge/website-mahirfatih.com-0969da)](https://mahirfatih.com)
-[![Release](https://img.shields.io/github/v/release/mahirfatih/mahirfatih.github.io?label=release&color=0969da)](https://github.com/mahirfatih/mahirfatih.github.io/releases)
 [![Fonts](https://img.shields.io/badge/fonts-29%20families%20%C2%B7%2055%20woff2-3ddc84)](./fonts/LICENSES.md)
 [![Font license](https://img.shields.io/badge/font%20license-OFL--1.1%20%7C%20MIT-yellow)](./fonts/LICENSES.md)
 [![Build](https://img.shields.io/badge/build-none%20%E2%80%94%20no%20step-lightgrey)](#local-development)
@@ -34,7 +33,7 @@ Three designs share one content layer inside a **single tabbed page**: **termina
 | 06 | [📂 Project structure](#project-structure) | Where every file lives |
 | 07 | [🚀 Local development](#local-development) | Run it on your machine |
 | 08 | [⚙️ How it works](#how-it-works) | Runtime content, storage keys, responsibility split |
-| 09 | [🌐 Deployment](#deployment) | Push to publish and release history |
+| 09 | [🌐 Deployment](#deployment) | Push to publish |
 | 10 | [✅ Quality checks](#quality-checks) | What was actually verified |
 | 11 | [📚 Documentation](#documentation) | Further reading |
 | 12 | [📜 License](#license) | Terms for the font assets |
@@ -46,7 +45,6 @@ Three designs share one content layer inside a **single tabbed page**: **termina
 - [📍 Single source of truth](#single-source)
 - [🔑 localStorage keys](#storage-keys)
 - [📝 Font notes & fallback](#font-notes)
-- [🏷️ Release history](#release-history)
 
 </details>
 
@@ -60,7 +58,6 @@ Three designs share one content layer inside a **single tabbed page**: **termina
 | :--- | :--- |
 | **Live site** | [mahirfatih.com](https://mahirfatih.com) (custom domain via `CNAME`) |
 | **Repository** | `mahirfatih/mahirfatih.github.io` — the GitHub Pages source |
-| **Current release** | [v2.1.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) (tags: `v1.0.0`, `v2.0.0`, `v2.0.1`, `v2.1.0`) |
 | **Pages** | `index.html` (three tabbed designs) · `blueprint.html` / `editorial.html` (redirect stubs) · `404.html` (retro, always dark) |
 | **Languages** | Turkish + English, switched in place with a `TR / EN` toggle |
 | **Stack** | Static HTML5 · CSS3 (custom properties) · vanilla JS · runtime `fetch()` of JSON |
@@ -341,22 +338,6 @@ git add .
 git commit -m "Update copy in content/terminal.json"
 git push origin main      # → live at https://mahirfatih.com
 ```
-
-<a id="release-history"></a>
-
-### 🏷️ Release history
-
-Tagged releases live in [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases); unreleased work on `main` is listed here too:
-
-| Tag | Commit | Meaning |
-| :--- | :--- | :--- |
-| [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Before the restructure: single-file terminal design |
-| [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | Two designs, shared JSON content, 26 self-hosted fonts |
-| [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Runtime year/month tokens, manifesto revision, Plex Sans default on blueprint |
-| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `d9820ad` | Tabbed SPA with a third editorial design, icon-led terminal controls and a 50-viewport responsive matrix |
-| [`main` (unreleased)](https://github.com/mahirfatih/mahirfatih.github.io/commits/main) | `HEAD` | No sticky chrome or rules under the top bars, anchored rail labels, six visual baselines, Tiny5 pixel font and a Latin Extended render gate |
-
----
 
 <a id="quality-checks"></a>
 

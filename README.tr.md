@@ -1,7 +1,6 @@
 # mahirfatih.github.io
 
 [![Website](https://img.shields.io/badge/website-mahirfatih.com-0969da)](https://mahirfatih.com)
-[![Release](https://img.shields.io/github/v/release/mahirfatih/mahirfatih.github.io?label=release&color=0969da)](https://github.com/mahirfatih/mahirfatih.github.io/releases)
 [![Fonts](https://img.shields.io/badge/fonts-27%20aile%20%C2%B7%2051%20woff2-3ddc84)](./fonts/LICENSES.md)
 [![Font license](https://img.shields.io/badge/font%20license-OFL--1.1%20%7C%20MIT-yellow)](./fonts/LICENSES.md)
 [![Build](https://img.shields.io/badge/build-yok%20%E2%80%94%20ad%C4%B1m%20yok-lightgrey)](#yerel-gelistirme)
@@ -34,7 +33,7 @@
 | 06 | [📂 Klasör yapısı](#klasor-yapisi) | Her dosya nerede |
 | 07 | [🚀 Yerel geliştirme](#yerel-gelistirme) | Makinede çalıştır |
 | 08 | [⚙️ Nasıl çalışıyor](#nasil-calisir) | Çalışma anında içerik, depolama, sorumluluk ayrımı |
-| 09 | [🌐 Yayın](#yayin) | Push ile yayın ve sürüm geçmişi |
+| 09 | [🌐 Yayın](#yayin) | Push ile yayın |
 | 10 | [✅ Kalite kontrolleri](#kalite-kontrolleri) | Gerçekte ne doğrulandı |
 | 11 | [📚 Dokümantasyon](#dokumantasyon) | Daha fazla okuma |
 | 12 | [📜 Lisans](#lisans) | Font varlıklarının koşulları |
@@ -46,7 +45,6 @@
 - [📍 Tek kaynak](#tek-kaynak)
 - [🔑 localStorage anahtarları](#depolama-anahtarlari)
 - [📝 Font notları ve yedek](#font-notlari)
-- [🏷️ Sürüm geçmişi](#surum-gecmisi)
 
 </details>
 
@@ -60,7 +58,6 @@
 | :--- | :--- |
 | **Canlı site** | [mahirfatih.com](https://mahirfatih.com) (`CNAME` ile özel alan adı) |
 | **Depo** | `mahirfatih/mahirfatih.github.io` — GitHub Pages kaynağı |
-| **Güncel sürüm** | [v2.1.0](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) (etiketler: `v1.0.0`, `v2.0.0`, `v2.0.1`, `v2.1.0`) |
 | **Sayfalar** | `index.html` (üç sekmeli tasarım) · `blueprint.html` / `editorial.html` (yönlendirme stub'ları) · `404.html` (retro, her zaman koyu) |
 | **Diller** | Türkçe + İngilizce, `TR / EN` düğmesiyle yerinde geçiş |
 | **Teknoloji** | Statik HTML5 · CSS3 (custom properties) · saf JS · çalışma anında JSON `fetch()` |
@@ -341,22 +338,6 @@ git add .
 git commit -m "content/terminal.json içindeki metni güncelle"
 git push origin main      # → https://mahirfatih.com'da canlı
 ```
-
-<a id="surum-gecmisi"></a>
-
-### 🏷️ Sürüm geçmişi
-
-Etiketli sürümler [GitHub Releases](https://github.com/mahirfatih/mahirfatih.github.io/releases) içinde; `main` üzerindeki yayınlanmamış işler de burada listelenir:
-
-| Etiket | Commit | Anlamı |
-| :--- | :--- | :--- |
-| [`v1.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases) | `1b601db` | Yeniden yapılandırma öncesi: tek dosyalık terminal tasarımı |
-| [`v2.0.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.0) | `d2d3795` | İki tasarım, ortak JSON içerik, 26 self-hosted font |
-| [`v2.0.1`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.0.1) | `3eb0a31` | Çalışma anında yıl/ay token'ları, manifesto revizyonu, blueprint'te Plex Sans varsayılanı |
-| [`v2.1.0`](https://github.com/mahirfatih/mahirfatih.github.io/releases/tag/v2.1.0) | `d9820ad` | Üçüncü editorial tasarımıyla sekmeli SPA, ikonlu terminal denetimleri ve 50 çözünürlüklü duyarlı test matrisi |
-| [`main` (yayınlanmadı)](https://github.com/mahirfatih/mahirfatih.github.io/commits/main) | `HEAD` | Sticky katman ve üst çubuk altındaki çizgiler kaldırıldı, sekme etiketleri sabitlendi, altı görsel referans, Tiny5 piksel fontu ve Latin Extended çizim kapısı |
-
----
 
 <a id="kalite-kontrolleri"></a>
 
