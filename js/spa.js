@@ -2,16 +2,13 @@
     'use strict';
     var html = document.documentElement;
     var ORDER = ['terminal', 'blueprint', 'editorial'];
+    // Blueprint and editorial are fixed labels; the terminal title follows the
+    // identity line in profile.json (one value, never copied here).
     var TITLES = {
-        terminal: 'Mahir Fatih — Active Builder, Full-Spectrum Coder & Architect',
         blueprint: 'Mahir Fatih — Blueprint',
         editorial: 'Mahir Fatih — Editorial'
     };
-    var COLORS = {
-        terminal: { light: '#f4f5f7', dark: '#0d1117' },
-        blueprint: { light: '#e8edf0', dark: '#0f2a44' },
-        editorial: { light: '#f6f7f9', dark: '#0b0f14' }
-    };
+
     var tabs = document.querySelectorAll('[data-spa-tab]');
     var panels = document.querySelectorAll('[role="tabpanel"]');
     var mains = document.querySelectorAll('[role="tabpanel"] main');
@@ -24,12 +21,23 @@
         return ORDER.indexOf(name) !== -1 ? name : null;
     }
 
+    function titleFor(name) {
+        if (name === 'terminal') {
+            var Site = window.Site;
+            var root = Site && Site.data && Site.data.profile;
+            var branch = root ? (root[Site.lang] || root.en || root.tr) : null;
+            if (branch && branch.name && branch.identity) return branch.name + ' — ' + branch.identity;
+            return 'Mahir Fatih';
+        }
+        return TITLES[name] || 'Mahir Fatih';
+    }
+
     function updateMeta(name) {
-        document.title = TITLES[name];
+        document.title = titleFor(name);
         var theme = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        var color = COLORS[name][theme];
+        var color = (window.Site && Site.themeColor) ? Site.themeColor(name, theme) : '';
         var metas = document.querySelectorAll('meta[name="theme-color"]');
-        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
+        if (color) for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
     }
 
     function switchTab(name, pushHistory) {
@@ -133,6 +141,9 @@
         }, { passive: true });
     });
 
+    if (window.Site && Site.ready) {
+        Site.ready.then(function () { updateMeta(html.dataset.tab || 'terminal'); });
+    }
     document.addEventListener('DOMContentLoaded', function () {
         var initial = fromHash() || html.dataset.tab || 'terminal';
         switchTab(initial, false);

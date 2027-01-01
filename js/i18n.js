@@ -245,6 +245,10 @@
         setTheme: setTheme,
         toggleTheme: toggleTheme,
         onChange: onChange,
+        themeColor: function (design, value) {
+            var colors = THEME_META[design] || THEME_META.terminal;
+            return colors[value === 'dark' ? 'dark' : 'light'];
+        },
         failure: function () { return failure; }
     };
 }());
