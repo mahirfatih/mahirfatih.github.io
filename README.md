@@ -235,7 +235,7 @@ mahirfatih.github.io/
 ├── fonts/                     # 55 self-hosted woff2 files (4.3 MB)
 │   └── LICENSES.md            # per-font license, copyright and upstream link + OFL-1.1 / MIT full text
 ├── images/                    # favicon.png · favicon.svg · og-image.png
-├── test/                      # zero-dependency runner + seven scopes (see test/README.md)
+├── test/                      # zero-dependency runner + eight scopes (see test/README.md)
 │   ├── run.mjs                # single runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # one wrapper per scope; regression.sh runs everything
 │   ├── RESPONSIVE.md          # 55-viewport matrix and the rules it guards
@@ -248,7 +248,7 @@ mahirfatih.github.io/
 └── .gitignore                 # local-only paths: DOMAINS.md, screenshots/
 ```
 
-130 tracked files: ~3 140 lines of HTML/CSS/JS, 323 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+132 tracked files: ~3 140 lines of HTML/CSS/JS, 323 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -354,7 +354,7 @@ git push origin main      # → live at https://mahirfatih.com
 
 ### 🧪 Test suites
 
-`node test/run.mjs` runs seven scopes — **smoke, sanity, unit, ui, integration, e2e, regression** — in that order, cheap first. No build step and no devDependencies: the runner uses plain Node, a DOM stub and `http.server`; only `e2e` drives a browser (Playwright with the machine's Chrome). `test/regression.sh` is the release gate: it runs everything with `--strict`, so a skipped browser scope fails.
+`node test/run.mjs` runs eight scopes — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — in that order, cheap first. No build step and no devDependencies: the runner uses plain Node, a DOM stub and `http.server`; only `e2e` and `cross` drive a browser (Playwright with the machine's Chrome, Brave, Chromium, Opera). `test/regression.sh` is the release gate: it runs everything with `--strict`, so a skipped browser scope fails.
 
 | Scope | Gate | Covers |
 | :--- | :--- | :--- |
@@ -373,7 +373,7 @@ Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/
 ## 📚 Documentation
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 27 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
-- **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
+- **[`test/README.md`](./test/README.md)** — the eight test scopes, how to run them and what each one proves.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — the device/breakpoint viewport matrix and the rules it guards.
 - **[`scripts/README.md`](./scripts/README.md)** — screenshot capture, the three static checks, `lint.sh` and `minify.sh`.
 

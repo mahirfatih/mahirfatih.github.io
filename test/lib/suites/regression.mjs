@@ -268,7 +268,7 @@ export async function run(t, context) {
         for (const suite of files) {
             t.includes(runner, "'" + suite + "'", 'test/run.mjs runs the ' + suite + ' suite');
         }
-        t.equal(files.length, 7, 'the suite folder holds all seven scopes');
+        t.equal(files.length, 8, 'the suite folder holds all eight scopes');
     }
 
     /* ================= no debug leftovers in shipped code ================= */

@@ -235,7 +235,7 @@ mahirfatih.github.io/
 ├── fonts/                     # 55 self-hosted woff2 dosyası (4.3 MB)
 │   └── LICENSES.md            # font başına lisans, telif ve kaynak bağlantısı + OFL-1.1 / MIT tam metni
 ├── images/                    # favicon.png · favicon.svg · og-image.png
-├── test/                      # bağımlılıksız runner + yedi kapsam (bkz. test/README.md)
+├── test/                      # bağımlılıksız runner + sekiz kapsam (bkz. test/README.md)
 │   ├── run.mjs                # tek runner: --only, --list, --strict, --verbose
 │   ├── *.sh                   # her kapsam için bir sarmalayıcı; regression.sh hepsini çalıştırır
 │   ├── RESPONSIVE.md          # 55 çözünürlüklü matris ve koruduğu kurallar
@@ -248,7 +248,7 @@ mahirfatih.github.io/
 └── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-130 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 323 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+132 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 323 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -354,7 +354,7 @@ git push origin main      # → https://mahirfatih.com'da canlı
 
 ### 🧪 Test takımı
 
-`node test/run.mjs` yedi kapsamı sırayla çalıştırır — **smoke, sanity, unit, ui, integration, e2e, regression** — önce ucuz olanlar. Build adımı ya da devDependency yok: runner düz Node, bir DOM taslağı ve `http.server` kullanır; yalnızca `e2e` gerçek tarayıcı sürer (Playwright + makinedeki Chrome). `test/regression.sh` yayın kapısıdır: hepsini `--strict` ile çalıştırır, yani atlanan bir tarayıcı kapsamı başarısız sayılır.
+`node test/run.mjs` sekiz kapsamı sırayla çalıştırır — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — önce ucuz olanlar. Build adımı ya da devDependency yok: runner düz Node, bir DOM taslağı ve `http.server` kullanır; yalnızca `e2e` ve `cross` gerçek tarayıcı sürer (Playwright + makinedeki Chrome, Brave, Chromium, Opera). `test/regression.sh` yayın kapısıdır: hepsini `--strict` ile çalıştırır, yani atlanan bir tarayıcı kapsamı başarısız sayılır.
 
 | Kapsam | Kapı | Kapsadığı |
 | :--- | :--- | :--- |
@@ -373,7 +373,7 @@ Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/R
 ## 📚 Dokümantasyon
 
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — font sicili: 27 satır, lisans + telif + kaynak bağlantısı, artı SIL OFL 1.1 ve MIT/Bitstream Vera tam metinleri.
-- **[`test/README.md`](./test/README.md)** — yedi test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
+- **[`test/README.md`](./test/README.md)** — sekiz test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — cihaz/kırılma noktası çözünürlük matrisi ve koruduğu kurallar.
 - **[`scripts/README.md`](./scripts/README.md)** — ekran görüntüsü üretimi, üç statik kontrol, `lint.sh` ve `minify.sh`.
 

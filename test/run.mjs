@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    run.mjs — the single test runner.
-   node test/run.mjs                 all seven scopes
+   node test/run.mjs                 all eight scopes
    node test/run.mjs --only e2e      one scope
    node test/run.mjs --list          what exists
    --strict  a skipped scope fails the run (release gate)
@@ -15,7 +15,7 @@ import { createContext, STOP } from './lib/harness.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /* Order matters: cheap first, the browser last. */
-const SUITES = ['smoke', 'sanity', 'unit', 'ui', 'integration', 'e2e', 'regression'];
+const SUITES = ['smoke', 'sanity', 'unit', 'ui', 'integration', 'e2e', 'cross', 'regression'];
 
 const LABEL = {
     smoke: 'fast post-change gate',
@@ -24,6 +24,7 @@ const LABEL = {
     ui: 'automated UI (static)',
     integration: 'modules wired together',
     e2e: 'end to end (real browser)',
+    cross: 'http + several browsers',
     regression: 'release-style pass'
 };
 
@@ -68,14 +69,14 @@ function usage() {
         '',
         bold('mahirfatih.github.io — test runner'),
         '',
-        '  node test/run.mjs                  run all seven scopes',
+        '  node test/run.mjs                  run all eight scopes',
         '  node test/run.mjs --only e2e       run one scope',
         '  node test/run.mjs --only smoke,ui  run several',
         '  node test/run.mjs --list           list the scopes',
         '  node test/run.mjs --strict         a skipped scope fails the run',
         '  node test/run.mjs --verbose        print every check',
         '',
-        '  shell wrappers: test/{smoke,sanity,unit,ui,integration,e2e,regression}.sh',
+        '  shell wrappers: test/{smoke,sanity,unit,ui,integration,e2e,cross,regression}.sh',
         ''
     ].join('\n'));
 }
