@@ -99,6 +99,27 @@ export async function run(t, context) {
     t.equal(profile.tr.rev, undefined, 'profile.tr carries no rev copy');
     t.equal(profile.en.rev, undefined, 'profile.en carries no rev copy');
 
+    /* ---- the channel list (one source in contact.json) is well formed ---- */
+    {
+        const contact = readJson(root, 'content/contact.json');
+        const channels = contact.meta && contact.meta.channels;
+        t.ok(Array.isArray(channels), 'contact.meta.channels is an array');
+        if (Array.isArray(channels)) {
+            t.equal(channels.length, 6, 'contact.meta.channels holds all six channels');
+            const ids = channels.map(function (c) { return c.id; });
+            t.equal(new Set(ids).size, ids.length, 'channel ids are unique');
+            for (const c of channels) {
+                t.ok(typeof c.id === 'string' && c.id.length > 0, 'channel ' + JSON.stringify(c.id) + ' has an id');
+                t.ok(typeof c.name === 'string' && c.name.length > 0, 'channel ' + c.id + ' has a name');
+                t.ok(typeof c.href === 'string' && /^(https?:|mailto:)/.test(c.href),
+                    'channel ' + c.id + ' has an http(s) or mailto href');
+            }
+            t.deepEqual(ids.slice().sort(),
+                ['email', 'github', 'linkedin', 'scholar', 'x', 'youtube'],
+                'contact.meta.channels carries the six known channel ids');
+        }
+    }
+
     /* ---- the manifesto and the boot log stay in step across languages ---- */
     const manifesto = readJson(root, 'content/manifesto.json');
     t.equal(manifesto.tr.length, manifesto.en.length, 'manifesto paragraph counts match');

@@ -16,7 +16,6 @@
         var rest = channels.filter(function (c) { return c.id !== 'email'; });
         // Blueprint's own order and sub lines (the list itself is contact.json).
         var ORDER = ['email', 'linkedin', 'github', 'scholar', 'x', 'youtube'];
-        var LABEL = { x: 'X' };
         var SUB = { linkedin: '/in/mahirfatih', github: 'mahirfatih' };
         var scholarLabel = (Site && Site.t) ? Site.t('contact.scholarLabel') : '';
         return channels.slice().sort(function (a, b) {
@@ -24,7 +23,7 @@
         }).map(function (c) {
             var sub = c.id === 'scholar' ? scholarLabel : (SUB[c.id] || c.handle || '');
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
-            return '<a href="' + Site.esc(c.href) + '"' + external + '>' + Site.esc(LABEL[c.id] || c.name) + ' <span>' + Site.esc(sub) + '</span></a>';
+            return '<a href="' + Site.esc(c.href) + '"' + external + '>' + Site.esc(c.label || c.name) + ' <span>' + Site.esc(sub) + '</span></a>';
         }).join('');
     }
     function render() {

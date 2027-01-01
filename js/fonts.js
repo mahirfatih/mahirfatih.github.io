@@ -44,7 +44,8 @@
     var BY_ID = Object.create(null);
     FONTS.forEach(function (font) { BY_ID[font.id] = font; });
 
-    var store = {
+    // one localStorage wrapper for the whole page (i18n.js exposes it)
+    var store = (window.Site && window.Site.store) || {
         get: function (key) { try { return localStorage.getItem(key); } catch (err) { return null; } },
         set: function (key, value) { try { localStorage.setItem(key, value); } catch (err) {} }
     };

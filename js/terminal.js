@@ -104,12 +104,11 @@
     function channelsHtml() {
         var channels = Site.channels();
         var ORDER = ['github', 'linkedin', 'x', 'youtube', 'scholar', 'email'];
-        var LABEL = { x: 'X' };
         return channels.slice().sort(function (a, b) {
             return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
         }).map(function (c) {
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
-            var label = LABEL[c.id] || c.name;
+            var label = c.label || c.name;
             return '<a href="' + Site.esc(c.href) + '"' + external + '>[' + Site.esc(label) + ']</a>';
         }).join("");
     }

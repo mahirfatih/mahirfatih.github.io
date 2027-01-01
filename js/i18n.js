@@ -294,6 +294,7 @@
         manifestoHtml: manifestoHtml,
         boot: boot,
         channels: channels,
+        store: store,
         section: section,
         esc: function (value) {
             return String(value == null ? '' : value)

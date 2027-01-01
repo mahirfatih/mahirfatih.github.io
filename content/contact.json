@@ -26,7 +26,8 @@
         "id": "x",
         "name": "Twitter / X",
         "handle": "@mahirfatihunal",
-        "href": "https://x.com/mahirfatihunal"
+        "href": "https://x.com/mahirfatihunal",
+        "label": "X"
       },
       {
         "id": "youtube",

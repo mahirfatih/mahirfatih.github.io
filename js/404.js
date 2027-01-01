@@ -106,7 +106,7 @@
                     var a = document.createElement('a');
                     a.setAttribute('href', c.href);
                     if (c.id !== 'email') { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
-                    a.textContent = '[' + (c.id === 'x' ? 'X' : c.name) + ']';
+                    a.textContent = '[' + (c.label || c.name) + ']';
                     nav.appendChild(a);
                 });
             }

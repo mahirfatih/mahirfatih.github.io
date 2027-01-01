@@ -92,6 +92,22 @@ export async function run(t, context) {
 
         const fonts = readdirSync(join(root, 'fonts')).filter(function (file) { return file.slice(-6) === '.woff2'; });
         t.equal(fonts.length, 55, 'fonts/ holds the 55 files the README promises');
+        /* boot.js runs before fonts.js (it is in <head>), so it keeps its own
+           copy of the font ids; a drift here would make a saved font silently
+           fall back. Keep the two lists equal. */
+        {
+            const boot = read(root, 'js/boot.js');
+            const fontsSource = read(root, 'js/fonts.js');
+            const known = (boot.match(/var KNOWN_FONTS = \[([\s\S]*?)\];/) || ['', ''])[1]
+                .split(',').map(function (part) { return part.trim().replace(/['"]/g, ''); }).filter(Boolean);
+            const ids = [];
+            const pattern = /\{ id: '([a-z0-9]+)'/g;
+            let m;
+            while ((m = pattern.exec(fontsSource)) !== null) ids.push(m[1]);
+            t.deepEqual(known.slice().sort(), ids.slice().sort(),
+                'boot.js KNOWN_FONTS matches the fonts.js list (no drift)');
+        }
+
 
         const contentLines = contentFiles(root).reduce(function (sum, file) {
             return sum + lineCount(read(root, 'content/' + file));
