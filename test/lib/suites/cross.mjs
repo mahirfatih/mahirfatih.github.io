@@ -14,6 +14,11 @@ import { startServer } from '../server.mjs';
 import { resolvePlaywright } from '../browser.mjs';
 
 export const id = 'cross';
+
+/* When LIVE_SITE is set (e.g. LIVE_SITE=https://mahirfatih.com), the HTTP half
+   also runs against the deployed site. Off by default: the repository tests
+   must not depend on the network. */
+const LIVE = process.env.LIVE_SITE && process.env.LIVE_SITE.length > 0 ? process.env.LIVE_SITE : null;
 export const title = 'curl-style HTTP checks and cross-browser rendering';
 export const scope = 'http + several browsers';
 
@@ -65,18 +70,18 @@ function watch(page) {
     return report;
 }
 
-async function httpChecks(t, base) {
+async function httpChecks(t, base, label) {
     for (const path of PAGES) {
         const response = await fetch(base + path);
         const type = response.headers.get('content-type') || '';
-        t.equal(response.status, 200, 'curl ' + path + ' answers 200');
-        t.includes(type, 'text/html', 'curl ' + path + ' is served as text/html');
+        t.equal(response.status, 200, (label || '') + 'curl ' + path + ' answers 200');
+        t.includes(type, 'text/html', (label || '') + 'curl ' + path + ' is served as text/html');
         await response.arrayBuffer().catch(function () {});
     }
 
     for (const path of ASSETS) {
         const response = await fetch(base + path);
-        t.equal(response.status, 200, 'curl ' + path + ' answers 200');
+        t.equal(response.status, 200, (label || '') + 'curl ' + path + ' answers 200');
         await response.arrayBuffer().catch(function () {});
     }
 
@@ -85,7 +90,7 @@ async function httpChecks(t, base) {
         const body = await response.text();
         let parsed = null;
         try { parsed = JSON.parse(body); } catch (error) { parsed = null; }
-        t.ok(parsed !== null, 'curl /content/' + name + '.json parses');
+        t.ok(parsed !== null, (label || '') + 'curl /content/' + name + '.json parses');
         if (parsed) {
             t.ok(parsed.tr !== undefined && parsed.en !== undefined, name + '.json carries tr and en');
         }
@@ -96,7 +101,7 @@ async function httpChecks(t, base) {
     t.equal(fonts.length, 55, 'fonts/ holds the 55 woff2 files');
     for (const font of fonts) {
         const response = await fetch(base + '/fonts/' + font);
-        t.equal(response.status, 200, 'curl /fonts/' + font + ' answers 200');
+        t.equal(response.status, 200, (label || '') + 'curl /fonts/' + font + ' answers 200');
         await response.arrayBuffer().catch(function () {});
     }
 
@@ -117,14 +122,15 @@ async function httpChecks(t, base) {
     t.equal(cname.trim(), 'mahirfatih.com', 'CNAME names the custom domain');
 
     const missing = await fetch(base + '/this-page-does-not-exist');
-    t.equal(missing.status, 404, 'curl an unknown path answers 404');
+    t.equal(missing.status, 404, (label || '') + 'curl an unknown path answers 404');
     await missing.arrayBuffer().catch(function () {});
 }
 
 export async function run(t, context) {
     const server = await startServer(context.root);
     try {
-        await httpChecks(t, server.base);
+        await httpChecks(t, server.base, '');
+        if (LIVE) await httpChecks(t, LIVE, '[live] ');
 
         const found = resolvePlaywright();
         if (!found.module) {
