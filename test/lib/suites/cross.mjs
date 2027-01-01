@@ -3,8 +3,8 @@
 
    Two things a visitor-facing check needs beyond the e2e Chrome journey:
    a raw HTTP pass (status, content-type, meta, robots/sitemap for every page
-   and asset) and the same rendering asserted in every other Chromium-family
-   that is installed. A browser that is not on disk is reported as a
+   and asset) and the same rendering asserted in every engine and browser that is installed
+   (Chrome, Brave, Chromium, Opera, Firefox, WebKit). A browser that is not on disk is reported as a
    warning, not a failure — the suite still proves whatever is available.
    ========================================================================== */
 
@@ -42,6 +42,12 @@ const BROWSERS = [
     { name: 'Firefox', engine: 'firefox', executablePath: null },
     { name: 'WebKit (Safari engine)', engine: 'webkit', executablePath: null }
 ];
+
+function drain(report) {
+    const snapshot = { console: report.console.slice(), errors: report.errors.slice(), failed: report.failed.slice() };
+    report.console.length = 0; report.errors.length = 0; report.failed.length = 0;
+    return snapshot;
+}
 
 function watch(page) {
     const report = { console: [], errors: [], failed: [] };
@@ -155,11 +161,12 @@ export async function run(t, context) {
                 continue;
             }
             exercised++;
+            let page = null;
             try {
                 const version = await browser.version();
                 t.ok(version.length > 0, entry.name + ' launches (' + version + ')');
 
-                const page = await browser.newPage();
+                page = await browser.newPage();
                 const report = watch(page);
                 await page.goto(server.base + '/', { waitUntil: 'load' });
                 await page.waitForFunction(function () {
@@ -184,8 +191,12 @@ export async function run(t, context) {
                 t.deepEqual(report.errors, [], entry.name + ': no uncaught exceptions');
                 t.deepEqual(report.failed, [], entry.name + ': every request succeeded');
 
+                report.console.length = 0; report.errors.length = 0; report.failed.length = 0;
                 await page.goto(server.base + '/404.html', { waitUntil: 'load' });
                 t.equal(await page.locator('h1').count(), 1, entry.name + ': 404 has one heading');
+                let phase = drain(report);
+                t.deepEqual(phase.console, [], entry.name + ' (404): no console errors');
+                t.deepEqual(phase.errors, [], entry.name + ' (404): no uncaught exceptions');
 
                 await page.goto(server.base + '/blueprint.html', { waitUntil: 'load' });
                 t.ok(page.url().indexOf('#blueprint') !== -1, entry.name + ': blueprint.html redirects to the hash');
@@ -227,8 +238,13 @@ export async function run(t, context) {
                 await page.waitForTimeout(200);
                 t.equal(await page.evaluate(function () { return document.documentElement.getAttribute('data-tab'); }), 'editorial', entry.name + ': the editorial tab activates');
 
-                await page.close();
+                phase = drain(report);
+                t.deepEqual(phase.console, [], entry.name + ' (journeys): no console errors');
+                t.deepEqual(phase.errors, [], entry.name + ' (journeys): no uncaught exceptions');
+                t.deepEqual(phase.failed, [], entry.name + ' (journeys): every request succeeded');
+
             } finally {
+                if (page) await page.close().catch(function () {});
                 await browser.close().catch(function () {});
             }
         }
