@@ -247,6 +247,12 @@
             return p;
         }).join('');
     }
+    /* The contact channel list lives once in contact.json (meta.channels). */
+    function channels() {
+        var root = data.contact;
+        var meta = root && root.meta;
+        return (meta && Array.isArray(meta.channels)) ? meta.channels : [];
+    }
     window.Site = {
         ready: ready,
         t: t,
@@ -265,6 +271,7 @@
         // shared helpers used by the design scripts (esc is the HTML-attr-safe one)
         byId: function (id) { return document.getElementById(id); },
         manifestoHtml: manifestoHtml,
+        channels: channels,
         esc: function (value) {
             return String(value == null ? '' : value)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')

@@ -11,10 +11,7 @@
        prints the email first; the rest keep the canonical order, with the
        channel handle (or the localized scholar label) as the sub line. */
     function channelsHtml(language) {
-        var Site = window.Site;
-        var root = Site && Site.data && Site.data.contact;
-        var meta = root && root.meta;
-        var channels = meta && Array.isArray(meta.channels) ? meta.channels : [];
+        var channels = Site.channels();
         var email = channels.filter(function (c) { return c.id === 'email'; });
         var rest = channels.filter(function (c) { return c.id !== 'email'; });
         // Blueprint's own order and sub lines (the list itself is contact.json).

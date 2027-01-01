@@ -71,8 +71,7 @@
             stack.innerHTML = items.map(function (item) { return '<li>' + Site.esc(item) + '</li>'; }).join('');
         }
 
-        var contactMeta = Site.data.contact && Site.data.contact.meta;
-        var channels = contactMeta && Array.isArray(contactMeta.channels) ? contactMeta.channels : [];
+        var channels = Site.channels();
         var contact = Site.byId('editorial-contact-grid');
         if (contact) contact.innerHTML = contactHtml(editorial, channels);
 

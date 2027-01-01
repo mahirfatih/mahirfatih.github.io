@@ -78,15 +78,9 @@
 
         var CHANNEL_IDS = ['github', 'linkedin', 'x', 'email'];
 
-        function channels() {
-            var Site = window.Site;
-            var root = Site && Site.data && Site.data.contact;
-            var meta = root && root.meta;
-            return (meta && Array.isArray(meta.channels)) ? meta.channels : [];
-        }
 
         function channelRows() {
-            return channels().filter(function (c) { return CHANNEL_IDS.indexOf(c.id) !== -1; });
+            return Site.channels().filter(function (c) { return CHANNEL_IDS.indexOf(c.id) !== -1; });
         }
 
         function contactOutput() {

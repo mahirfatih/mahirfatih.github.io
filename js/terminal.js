@@ -103,10 +103,7 @@
        The list lives once in content/contact.json (meta.channels); the
                                    footer is rendered from it. */
     function channelsHtml() {
-        var Site = window.Site;
-        var root = Site && Site.data && Site.data.contact;
-        var meta = root && root.meta;
-        var channels = meta && Array.isArray(meta.channels) ? meta.channels : [];
+        var channels = Site.channels();
         var ORDER = ['github', 'linkedin', 'x', 'youtube', 'scholar', 'email'];
         var LABEL = { x: 'X' };
         return channels.slice().sort(function (a, b) {
