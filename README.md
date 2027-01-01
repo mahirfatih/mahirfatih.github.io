@@ -246,11 +246,12 @@ mahirfatih.github.io/
 ├── scripts/                   # local helpers — screenshots + static checks (scripts/README.md)
 │   ├── capture-screenshots.mjs # full-page captures → screenshots/ (gitignored, never pushed)
 │   ├── lint.sh                # node --check + the three static checks
+│   ├── minify.sh              # raw / minified / gzip report (+ --out; repo untouched)
 │   └── checks/                # check-sast · check-links · check-naming
 └── .gitignore                 # local-only paths: DOMAINS.md, screenshots/
 ```
 
-128 tracked files: ~3 140 lines of HTML/CSS/JS, 323 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
+130 tracked files: ~3 140 lines of HTML/CSS/JS, 323 lines of content JSON, 55 font files, a zero-dependency test suite, plus this README and its Turkish twin.
 
 ---
 
@@ -393,7 +394,7 @@ Run `node test/run.mjs --only e2e` for one scope; see **[test/README.md](./test/
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — the font register: 27 rows with license, copyright and upstream link, plus the full SIL OFL 1.1 and MIT/Bitstream Vera texts.
 - **[`test/README.md`](./test/README.md)** — the seven test scopes, how to run them and what each one proves.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — the device/breakpoint viewport matrix and the rules it guards.
-- **[`scripts/README.md`](./scripts/README.md)** — screenshot capture, the three static checks and `lint.sh`.
+- **[`scripts/README.md`](./scripts/README.md)** — screenshot capture, the three static checks, `lint.sh` and `minify.sh`.
 
 ---
 

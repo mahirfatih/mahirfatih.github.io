@@ -246,11 +246,12 @@ mahirfatih.github.io/
 ├── scripts/                   # yerel yardımcılar — ekran görüntüsü + statik kontroller
 │   ├── capture-screenshots.mjs # tam sayfa görüntüler → screenshots/ (gitignore, asla push edilmez)
 │   ├── lint.sh                # node --check + üç statik kontrol
+│   ├── minify.sh              # ham / sıkıştırılmış / gzip raporu (+ --out; depo değişmez)
 │   └── checks/                # check-sast · check-links · check-naming
 └── .gitignore                 # yalnızca yerel yollar: DOMAINS.md, screenshots/
 ```
 
-128 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 323 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
+130 izlenen dosya: ≈3 140 satır HTML/CSS/JS, 323 satır içerik JSON'u, 55 font dosyası, bağımlılıksız test takımı, artı bu README ve Türkçe ikizi.
 
 ---
 
@@ -393,7 +394,7 @@ Tek kapsam için `node test/run.mjs --only e2e`; tüm sözleşme için **[test/R
 - **[`fonts/LICENSES.md`](./fonts/LICENSES.md)** — font sicili: 27 satır, lisans + telif + kaynak bağlantısı, artı SIL OFL 1.1 ve MIT/Bitstream Vera tam metinleri.
 - **[`test/README.md`](./test/README.md)** — yedi test kapsamı, nasıl çalıştırılacağı ve her birinin neyi kanıtladığı.
 - **[`test/RESPONSIVE.md`](./test/RESPONSIVE.md)** — cihaz/kırılma noktası çözünürlük matrisi ve koruduğu kurallar.
-- **[`scripts/README.md`](./scripts/README.md)** — ekran görüntüsü üretimi, üç statik kontrol ve `lint.sh`.
+- **[`scripts/README.md`](./scripts/README.md)** — ekran görüntüsü üretimi, üç statik kontrol, `lint.sh` ve `minify.sh`.
 
 ---
 
