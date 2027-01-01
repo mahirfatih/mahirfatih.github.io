@@ -34,17 +34,6 @@
         '</div>';
     }
 
-    function manifestoHtml(paragraphs, formula) {
-        if (!Array.isArray(paragraphs)) return '';
-        var block = formulaHtml(formula);
-        // paragraph text already carries its own inline markup (<em>, <strong>, <a>)
-        return paragraphs.map(function (text, i) {
-            var p = '<p' + (i === 0 ? ' class="lead"' : '') + '>' + text + '</p>';
-            if (i === 1) p += block;   // the core principle sits after the second paragraph
-            return p;
-        }).join('');
-    }
-
     function contactHtml(editorial, channels) {
         var ch = (editorial && editorial.channels) || {};
         return (channels || []).map(function (c) {
@@ -71,7 +60,7 @@
         var quote = Site.data.terminal && Site.data.terminal[lang] ? Site.data.terminal[lang].quote : '';
 
         var body = Site.byId('editorial-manifesto-body');
-        if (body) body.innerHTML = manifestoHtml(manifesto, formula);
+        if (body) body.innerHTML = Site.manifestoHtml(manifesto, formulaHtml(formula), 'lead');
 
         var quoteNode = Site.byId('editorial-epigraph-text');
         if (quoteNode) quoteNode.textContent = quote || '';

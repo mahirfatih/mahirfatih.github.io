@@ -235,6 +235,18 @@
             notify();
         });
 
+    /* Shared manifesto markup: <p> per paragraph, the core principle after
+       the second one. The formula block itself is design-specific markup
+       so the caller passes its renderer; leadClass marks the first <p>. */
+    function manifestoHtml(paragraphs, block, leadClass) {
+        if (!Array.isArray(paragraphs)) return '';
+        return paragraphs.map(function (text, i) {
+            var cls = (i === 0 && leadClass) ? ' class="' + leadClass + '"' : '';
+            var p = '<p' + cls + '>' + text + '</p>';
+            if (i === 1) p += block;
+            return p;
+        }).join('');
+    }
     window.Site = {
         ready: ready,
         t: t,
@@ -252,6 +264,7 @@
         failure: function () { return failure; },
         // shared helpers used by the design scripts (esc is the HTML-attr-safe one)
         byId: function (id) { return document.getElementById(id); },
+        manifestoHtml: manifestoHtml,
         esc: function (value) {
             return String(value == null ? '' : value)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')

@@ -95,18 +95,10 @@
         var manifesto = (window.Site && Site.data.manifesto) || {};
         var paragraphs = manifesto[language];
         if (!Array.isArray(paragraphs)) return '';   // not loaded yet: do NOT cache
-        var block = formulaHtml(language);
-        // paragraphs already carry their own inline markup (<em>, <strong>, <a>)
-        // Insert the core-principle formula block after the second paragraph.
-        var html = paragraphs.map(function (text, i) {
-            var p = '<p>' + text + '</p>';
-            if (i === 1) p += block;
-            return p;
-        }).join('');
+        var html = Site.manifestoHtml(paragraphs, formulaHtml(language), '');
         manifestoCache[language] = html;
         return html;
     }
-
     /* ---------------- contact channels ----------------
        The list lives once in content/contact.json (meta.channels); the
                                    footer is rendered from it. */
