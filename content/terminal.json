@@ -1,0 +1,44 @@
+{
+  "tr": {
+    "statusLeft": "ÖN SÜRÜM · AKTİF GELİŞTİRME<span class=\"status-note\"><span class=\"status-sep\">·</span>Final sürüm yok, sadece sürekli geliştirme.</span>",
+    "statusRight": "Kod Adı: STILL BUILDING",
+    "manifestoVersion": "> manifesto v2026.10 · son rev: {REV} · TR/EN [OK]",
+    "logLabel": "Sistem günlüğü",
+    "quoteLabel": "Alıntı",
+    "logs": [
+      "> initializing_system_core... [OK]",
+      "> first_contact_with_machines: age 13 — Atari 2600, 486 DX [OK]",
+      "> loading_experience_stack: work_since_1995 ({WORK_YEARS}+ yıl) · code_since_1998 ({CODE_YEARS} yıl) [OK]",
+      "> loading_early_archives: pcworld_&_pcnet_publications (2005-2006) [OK]",
+      "> mounting_modules: coding, systems_architecture, databases, infrastructure, distributed_systems, ai_agents, local_llm, blockchain [OK]",
+      "> loading_education: iktisat, işletme -> mühendislik_yönetimi (MSc) -> bilişim (MSc) [OK]",
+      "> loading_publications: \"Büyük Veri ve Semantik\" (2015), \"Dijitalleşmenin Transhümanizme Etkisi\" (2019) + 40'ı aşkın atıf [OK]",
+      "> resume_from_checkpoint: 2025-02 → {NOW} · core_running [OK]",
+      "> status: active_builder, full_spectrum_coder_architect"
+    ],
+    "quote": "Gregor Samsa bir sabah bunaltıcı düşlerden uyandığında, kendini dev bir LLM'nin bağlam (context) penceresinde milyarlarca parametreye ve sonsuz token akışına dönüşmüş hâlde buldu.",
+    "prompt": "./run-manifesto.sh",
+    "creditsLabel": "fonts"
+  },
+  "en": {
+    "statusLeft": "PRE-RELEASE · ACTIVE DEVELOPMENT<span class=\"status-note\"><span class=\"status-sep\">·</span>Continuous development only.</span>",
+    "statusRight": "Codename: STILL BUILDING",
+    "manifestoVersion": "> manifesto v2026.10 · last rev: {REV} · TR/EN [OK]",
+    "logLabel": "System log",
+    "quoteLabel": "Epigraph",
+    "logs": [
+      "> initializing_system_core... [OK]",
+      "> first_contact_with_machines: age 13 — Atari 2600, 486 DX [OK]",
+      "> loading_experience_stack: work_since_1995 ({WORK_YEARS}+ years) · code_since_1998 ({CODE_YEARS} years) [OK]",
+      "> loading_early_archives: pcworld_&_pcnet_publications (2005-2006) [OK]",
+      "> mounting_modules: coding, systems_architecture, databases, infrastructure, distributed_systems, ai_agents, local_llm, blockchain [OK]",
+      "> loading_education: economics, business -> engineering_management (MSc) -> information_systems (MSc) [OK]",
+      "> loading_publications: \"Big Data and Semantics\" (2015), \"The Effects of Digitization on Transhumanism\" (2019) + 40+ citations [OK]",
+      "> resume_from_checkpoint: 2025-02 → {NOW} · core_running [OK]",
+      "> status: active_builder, full_spectrum_coder_architect"
+    ],
+    "quote": "When Gregor Samsa awoke one morning from troubled dreams, he found himself transformed in his bed into the context window of a giant LLM, with billions of parameters and an endless stream of tokens.",
+    "prompt": "./run-manifesto.sh",
+    "creditsLabel": "fonts"
+  }
+}

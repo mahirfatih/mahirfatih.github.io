@@ -1,0 +1,16 @@
+{
+  "tr": {
+    "heading": "İletişim",
+    "ariaLabel": "İletişim kanalları",
+    "prompt": "contact --channels",
+    "channelsNote": "İletişim için buyurun",
+    "scholarLabel": "yayınlar"
+  },
+  "en": {
+    "heading": "Contact",
+    "ariaLabel": "Contact channels",
+    "prompt": "contact --channels",
+    "channelsNote": "To get in touch, here",
+    "scholarLabel": "publications"
+  }
+}

@@ -1,0 +1,5 @@
+# mahirfatih.com
+User-agent: *
+Allow: /
+
+Sitemap: https://mahirfatih.com/sitemap.xml
