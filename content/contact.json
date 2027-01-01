@@ -1,4 +1,44 @@
 {
+  "meta": {
+    "channels": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "handle": "@mahirfatih",
+        "href": "https://github.com/mahirfatih"
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "handle": "in/mahirfatih",
+        "href": "https://linkedin.com/in/mahirfatih"
+      },
+      {
+        "id": "scholar",
+        "name": "Scholar",
+        "handle": null,
+        "href": "https://scholar.google.com/citations?user=o7zAj_cAAAAJ"
+      },
+      {
+        "id": "x",
+        "name": "Twitter / X",
+        "handle": "@mahirfatihunal",
+        "href": "https://x.com/mahirfatihunal"
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube",
+        "handle": "@mahirfatihunal",
+        "href": "https://www.youtube.com/@mahirfatihunal"
+      },
+      {
+        "id": "email",
+        "name": "Email",
+        "handle": "irtibat@mahirfatih.com",
+        "href": "mailto:irtibat@mahirfatih.com"
+      }
+    ]
+  },
   "tr": {
     "heading": "İletişim",
     "ariaLabel": "İletişim kanalları",

@@ -34,7 +34,7 @@ export async function run(t, context) {
         const name = 'content/' + file;
         const data = readJson(root, name);
 
-        const allowedTop = file === 'profile.json' ? ['tr', 'en', 'meta'] : ['tr', 'en'];
+        const allowedTop = (file === 'profile.json' || file === 'contact.json') ? ['tr', 'en', 'meta'] : ['tr', 'en'];
         for (const key of Object.keys(data)) {
             t.ok(allowedTop.indexOf(key) !== -1, name + ' top-level key ' + key + ' is ' + allowedTop.join('/'));
         }

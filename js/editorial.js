@@ -7,15 +7,6 @@
 (function () {
     'use strict';
 
-    var CHANNELS = [
-        { id: 'github',   name: 'GitHub',      handle: '@mahirfatih',             href: 'https://github.com/mahirfatih' },
-        { id: 'linkedin', name: 'LinkedIn',    handle: 'in/mahirfatih',           href: 'https://linkedin.com/in/mahirfatih' },
-        { id: 'scholar',  name: 'Scholar',     handle: null,                      href: 'https://scholar.google.com/citations?user=o7zAj_cAAAAJ' },
-        { id: 'x',        name: 'Twitter / X', handle: '@mahirfatihunal',         href: 'https://x.com/mahirfatihunal' },
-        { id: 'youtube',  name: 'YouTube',     handle: '@mahirfatihunal',         href: 'https://www.youtube.com/@mahirfatihunal' },
-        { id: 'email',    name: 'Email',       handle: 'irtibat@mahirfatih.com',  href: 'mailto:irtibat@mahirfatih.com' }
-    ];
-
     function esc(value) {
         return String(value == null ? '' : value)
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -62,9 +53,9 @@
         }).join('');
     }
 
-    function contactHtml(editorial) {
+    function contactHtml(editorial, channels) {
         var ch = (editorial && editorial.channels) || {};
-        return CHANNELS.map(function (c) {
+        return (channels || []).map(function (c) {
             var handle = c.id === 'scholar' ? (ch.scholarHandle || '') : (c.handle || '');
             var sub = ch[c.id] || '';
             var external = c.id === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
@@ -75,7 +66,6 @@
             '</a>';
         }).join('');
     }
-
     function render() {
         var Site = window.Site;
         if (!Site) return;
@@ -100,8 +90,10 @@
             stack.innerHTML = items.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
         }
 
+        var contactMeta = Site.data.contact && Site.data.contact.meta;
+        var channels = contactMeta && Array.isArray(contactMeta.channels) ? contactMeta.channels : [];
         var contact = byId('editorial-contact-grid');
-        if (contact) contact.innerHTML = contactHtml(editorial);
+        if (contact) contact.innerHTML = contactHtml(editorial, channels);
 
         var work = byId('editorial-stat-work');
         if (work && profile.workStart) work.textContent = (new Date().getFullYear() - profile.workStart) + '+';
