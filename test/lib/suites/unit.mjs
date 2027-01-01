@@ -68,6 +68,14 @@ function terminalData(overrides) {
     }, overrides || {});
 }
 
+function decorateSite(site, sandbox) {
+    site.byId = function (id) { return sandbox.document.getElementById(id); };
+    site.esc = function (value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+}
 async function renderTerminal(data, lang) {
     const site = fakeSite(data, lang);
     /* the SPA ids carry the design prefix; the suite renders that page shape */
@@ -75,7 +83,8 @@ async function renderTerminal(data, lang) {
         html: '<html data-lang="tr"><body data-sections=""><main id="terminal-main">' +
             '<div id="terminal-system-logs"></div><div id="terminal-manifesto"></div>' +
             '</main></body></html>',
-        sandbox: { Site: site }
+        sandbox: { Site: site },
+        decorate: function (sandbox) { decorateSite(site, sandbox); }
     });
     await tick();
     return { site: site, loaded: loaded, logs: loaded.nodes.get('terminal-system-logs'), body: loaded.nodes.get('terminal-manifesto') };
@@ -252,7 +261,8 @@ export async function run(t, context) {
         const loaded = await runScripts(root, ['js/blueprint.js'], {
             html: '<html data-lang="tr"><body data-sections=""><main id="blueprint-main">' +
                 '<span id="blueprint-dimension-end-year"></span></main></body></html>',
-            sandbox: { Site: site }
+            sandbox: { Site: site },
+            decorate: function (sandbox) { decorateSite(site, sandbox); }
         });
         await tick();
         t.equal(loaded.nodes.get('blueprint-dimension-end-year').textContent, String(new Date().getFullYear()),

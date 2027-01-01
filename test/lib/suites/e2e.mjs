@@ -255,7 +255,7 @@ export async function run(t, context) {
             const TURKISH = 'ğĞşŞİıçÇöÖüÜ';
             const coverage = await page.evaluate(async function (text) {
                 const families = window.Fonts.list.map(function (font) {
-                    return font.stack.split('"')[1];
+                    return font.name;
                 });
                 const canvas = document.createElement('canvas');
                 canvas.width = 96; canvas.height = 96;

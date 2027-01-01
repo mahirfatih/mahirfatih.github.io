@@ -249,6 +249,13 @@
             var colors = THEME_META[design] || THEME_META.terminal;
             return colors[value === 'dark' ? 'dark' : 'light'];
         },
-        failure: function () { return failure; }
+        failure: function () { return failure; },
+        // shared helpers used by the design scripts (esc is the HTML-attr-safe one)
+        byId: function (id) { return document.getElementById(id); },
+        esc: function (value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
     };
 }());

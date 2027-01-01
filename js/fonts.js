@@ -8,39 +8,37 @@
 
     var html = document.documentElement;
 
-    var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-
-    // id, LABEL and the CSS stack must stay in sync with css/base.css
+    // id, LABEL and the CSS family name (name) must stay in sync with css/base.css
     var FONTS = [
-        { id: 'jetbrains',  label: 'JetBrains',      stack: '"JetBrains Mono", ' + MONO },
-        { id: 'cousine',    label: 'Cousine',         stack: '"Cousine", ' + MONO },
-        { id: 'cascadia',   label: 'Cascadia',        stack: '"Cascadia Code", ' + MONO },
-        { id: 'firacode',   label: 'Fira Code',       stack: '"Fira Code", ' + MONO },
-        { id: 'hack',       label: 'Hack',            stack: '"Hack", ' + MONO },
-        { id: 'victor',     label: 'Victor Mono',     stack: '"Victor Mono", ' + MONO },
-        { id: 'plex',       label: 'Plex Mono',       stack: '"IBM Plex Mono", ' + MONO },
-        { id: 'inconsolata',label: 'Inconsolata',     stack: '"Inconsolata", ' + MONO },
-        { id: 'maple',      label: 'Maple Mono',      stack: '"Maple Mono", ' + MONO },
-        { id: 'geist',      label: 'Geist Mono',      stack: '"Geist Mono", ' + MONO },
-        { id: 'departure',  label: 'Departure Mono',  stack: '"Departure Mono", ' + MONO },
-        { id: 'tiny5',      label: 'Tiny5',           stack: '"Tiny5", ' + MONO },
-        { id: 'monaspace',  label: 'Monaspace',       stack: '"Monaspace Argon", ' + MONO },
-        { id: 'commit',     label: 'Commit Mono',     stack: '"Commit Mono", ' + MONO },
-        { id: 'sourcecode', label: 'Source Code',     stack: '"Source Code Pro", ' + MONO },
-        { id: 'martian',    label: 'Martian Mono',    stack: '"Martian Mono", ' + MONO },
-        { id: 'space',      label: 'Space Mono',      stack: '"Space Mono", ' + MONO },
-        { id: 'atkinson',   label: 'Atkinson',        stack: '"Atkinson Hyperlegible Mono", ' + MONO },
-        { id: 'intelone',   label: 'Intel One',       stack: '"Intel One Mono", ' + MONO },
-        { id: 'overpass',   label: 'Overpass',        stack: '"Overpass Mono", ' + MONO },
-        { id: 'fragment',   label: 'Fragment',        stack: '"Fragment Mono", ' + MONO },
-        { id: 'azeret',     label: 'Azeret',          stack: '"Azeret Mono", ' + MONO },
-        { id: 'recursive',  label: 'Recursive',       stack: '"Recursive Mono", ' + MONO },
-        { id: 'spline',     label: 'Spline',          stack: '"Spline Sans Mono", ' + MONO },
-        { id: 'notomono',   label: 'Noto Mono',       stack: '"Noto Sans Mono", ' + MONO },
-        { id: 'openmono',   label: 'OpenMono',        stack: '"OpenMono", ' + MONO },
-        { id: 'openmononerd',label: 'OpenMono Nerd',  stack: '"OpenMono Nerd", ' + MONO },
-        { id: 'plexsans',   label: 'Plex Sans',       stack: '"IBM Plex Sans", system-ui, -apple-system, sans-serif' },
-        { id: 'plexcond',   label: 'Plex Sans Cond',  stack: '"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif' }
+        { id: 'jetbrains', label: 'JetBrains', name: 'JetBrains Mono' },
+        { id: 'cousine', label: 'Cousine', name: 'Cousine' },
+        { id: 'cascadia', label: 'Cascadia', name: 'Cascadia Code' },
+        { id: 'firacode', label: 'Fira Code', name: 'Fira Code' },
+        { id: 'hack', label: 'Hack', name: 'Hack' },
+        { id: 'victor', label: 'Victor Mono', name: 'Victor Mono' },
+        { id: 'plex', label: 'Plex Mono', name: 'IBM Plex Mono' },
+        { id: 'inconsolata', label: 'Inconsolata', name: 'Inconsolata' },
+        { id: 'maple', label: 'Maple Mono', name: 'Maple Mono' },
+        { id: 'geist', label: 'Geist Mono', name: 'Geist Mono' },
+        { id: 'departure', label: 'Departure Mono', name: 'Departure Mono' },
+        { id: 'tiny5', label: 'Tiny5', name: 'Tiny5' },
+        { id: 'monaspace', label: 'Monaspace', name: 'Monaspace Argon' },
+        { id: 'commit', label: 'Commit Mono', name: 'Commit Mono' },
+        { id: 'sourcecode', label: 'Source Code', name: 'Source Code Pro' },
+        { id: 'martian', label: 'Martian Mono', name: 'Martian Mono' },
+        { id: 'space', label: 'Space Mono', name: 'Space Mono' },
+        { id: 'atkinson', label: 'Atkinson', name: 'Atkinson Hyperlegible Mono' },
+        { id: 'intelone', label: 'Intel One', name: 'Intel One Mono' },
+        { id: 'overpass', label: 'Overpass', name: 'Overpass Mono' },
+        { id: 'fragment', label: 'Fragment', name: 'Fragment Mono' },
+        { id: 'azeret', label: 'Azeret', name: 'Azeret Mono' },
+        { id: 'recursive', label: 'Recursive', name: 'Recursive Mono' },
+        { id: 'spline', label: 'Spline', name: 'Spline Sans Mono' },
+        { id: 'notomono', label: 'Noto Mono', name: 'Noto Sans Mono' },
+        { id: 'openmono', label: 'OpenMono', name: 'OpenMono' },
+        { id: 'openmononerd', label: 'OpenMono Nerd', name: 'OpenMono Nerd' },
+        { id: 'plexsans', label: 'Plex Sans', name: 'IBM Plex Sans' },
+        { id: 'plexcond', label: 'Plex Sans Cond', name: 'IBM Plex Sans Condensed' }
     ];
 
     var BY_ID = Object.create(null);
@@ -79,7 +77,7 @@
             loadCache[id] = Promise.resolve();
             return loadCache[id];
         }
-        var quoted = '"' + font.stack.split('"')[1] + '"';
+        var quoted = '"' + font.name + '"';
         // one weight is enough to prove the face is usable: the page only ever
         // renders a single line of UI text per face.
         var promise = Promise.all([

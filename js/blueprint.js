@@ -6,13 +6,9 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return Site.byId(id); }
 
-    function esc(value) {
-        return String(value == null ? '' : value)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    function esc(value) { return Site.esc(value); }
 
     /* ---------------- contact channels ----------------
        The list lives once in content/contact.json (meta.channels). Blueprint

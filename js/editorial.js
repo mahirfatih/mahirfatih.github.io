@@ -7,17 +7,13 @@
 (function () {
     'use strict';
 
-    function esc(value) {
-        return String(value == null ? '' : value)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    function esc(value) { return Site.esc(value); }
 
     function pick(root, lang) {
         return root ? (root[lang] || root.tr || root.en || null) : null;
     }
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return Site.byId(id); }
 
     function formulaHtml(t) {
         if (!t || !t.simple) return '';

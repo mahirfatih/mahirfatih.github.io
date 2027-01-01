@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    function byId(id) { return document.getElementById(id); }
+    function byId(id) { return Site.byId(id); }
 
     /* ---------------- render cache ----------------
        Built once per language and month; a language switch or a month rollover
@@ -15,9 +15,7 @@
     var logsCache = Object.create(null);
     var manifestoCache = Object.create(null);
 
-    function escapeHtml(value) {
-        return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+    function escapeHtml(value) { return Site.esc(value); }
 
     // 'YYYY-MM' for the site's timezone, so every visitor sees the same month
     // even if their local clock is still on the previous/next one.

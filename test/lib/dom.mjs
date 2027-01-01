@@ -300,6 +300,7 @@ export async function runScripts(root, scripts, options = {}) {
         fetch: async function () { throw new Error('no network in unit tests'); }
     }, options.sandbox || {});
 
+    if (typeof options.decorate === 'function') options.decorate(sandbox);
     sandbox.window = sandbox;
     const context = vm.createContext(sandbox);
     for (const script of scripts) {
