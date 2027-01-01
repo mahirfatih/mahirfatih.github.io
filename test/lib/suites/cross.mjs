@@ -29,12 +29,17 @@ const ASSETS = [
     '/robots.txt', '/sitemap.xml', '/CNAME', '/.nojekyll'
 ];
 
-/* Chromium-family browsers installed on this Mac; a missing one is skipped. */
+/* Every engine Playwright can drive. Chromium-family browsers are launched
+   from the installed app; Firefox and WebKit use Playwright's own builds (the
+   system Firefox DEV and Safari cannot be driven over CDP). A missing browser
+   is a warning, not a failure — the suite proves whatever is available. */
 const BROWSERS = [
-    { name: 'Google Chrome', executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
-    { name: 'Brave', executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' },
-    { name: 'Chromium', executablePath: '/Applications/Chromium.app/Contents/MacOS/Chromium' },
-    { name: 'Opera', executablePath: '/Applications/Opera.app/Contents/MacOS/Opera' }
+    { name: 'Google Chrome', engine: 'chromium', executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' },
+    { name: 'Brave', engine: 'chromium', executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' },
+    { name: 'Chromium', engine: 'chromium', executablePath: '/Applications/Chromium.app/Contents/MacOS/Chromium' },
+    { name: 'Opera', engine: 'chromium', executablePath: '/Applications/Opera.app/Contents/MacOS/Opera' },
+    { name: 'Firefox', engine: 'firefox', executablePath: null },
+    { name: 'WebKit (Safari engine)', engine: 'webkit', executablePath: null }
 ];
 
 function watch(page) {
@@ -113,7 +118,8 @@ export async function run(t, context) {
         const playwright = found.module;
 
         const available = BROWSERS.filter(function (entry) {
-            return existsSync(entry.executablePath);
+            if (entry.executablePath) return existsSync(entry.executablePath);
+            return true; // firefox/webkit: Playwright's own builds, launch decides
         });
         if (!available.length) {
             t.warn('no browser binary found; cross-browser half skipped');
@@ -124,8 +130,12 @@ export async function run(t, context) {
         for (const entry of available) {
             let browser = null;
             try {
-                browser = await playwright.chromium.launch(
-                    { executablePath: entry.executablePath, timeout: 15000 }
+                const engine = playwright[entry.engine];
+                if (!engine) throw new Error('unknown engine ' + entry.engine);
+                browser = await engine.launch(
+                    entry.executablePath
+                        ? { executablePath: entry.executablePath, timeout: 15000 }
+                        : { timeout: 15000 }
                 );
             } catch (error) {
                 t.warn('could not launch ' + entry.name + ': ' + String(error.message).split('\n')[0]);
@@ -171,7 +181,7 @@ export async function run(t, context) {
                 await browser.close().catch(function () {});
             }
         }
-        t.ok(exercised >= 1, 'cross-browser: at least one Chromium-family browser was exercised');
+        t.ok(exercised >= 1, 'cross-browser: at least one browser was exercised');
     } finally {
         server.stop();
     }

@@ -354,7 +354,7 @@ git push origin main      # → https://mahirfatih.com'da canlı
 
 ### 🧪 Test takımı
 
-`node test/run.mjs` sekiz kapsamı sırayla çalıştırır — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — önce ucuz olanlar. Build adımı ya da devDependency yok: runner düz Node, bir DOM taslağı ve `http.server` kullanır; yalnızca `e2e` ve `cross` gerçek tarayıcı sürer (Playwright + makinedeki Chrome, Brave, Chromium, Opera). `test/regression.sh` yayın kapısıdır: hepsini `--strict` ile çalıştırır, yani atlanan bir tarayıcı kapsamı başarısız sayılır.
+`node test/run.mjs` sekiz kapsamı sırayla çalıştırır — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — önce ucuz olanlar. Build adımı ya da devDependency yok: runner düz Node, bir DOM taslağı ve `http.server` kullanır; yalnızca `e2e` ve `cross` gerçek tarayıcı sürer (Playwright + makinedeki Chrome, Brave, Chromium, Opera, Firefox ve WebKit). `test/regression.sh` yayın kapısıdır: hepsini `--strict` ile çalıştırır, yani atlanan bir tarayıcı kapsamı başarısız sayılır.
 
 | Kapsam | Kapı | Kapsadığı |
 | :--- | :--- | :--- |

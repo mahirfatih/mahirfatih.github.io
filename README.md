@@ -354,7 +354,7 @@ git push origin main      # → live at https://mahirfatih.com
 
 ### 🧪 Test suites
 
-`node test/run.mjs` runs eight scopes — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — in that order, cheap first. No build step and no devDependencies: the runner uses plain Node, a DOM stub and `http.server`; only `e2e` and `cross` drive a browser (Playwright with the machine's Chrome, Brave, Chromium, Opera). `test/regression.sh` is the release gate: it runs everything with `--strict`, so a skipped browser scope fails.
+`node test/run.mjs` runs eight scopes — **smoke, sanity, unit, ui, integration, e2e, cross, regression** — in that order, cheap first. No build step and no devDependencies: the runner uses plain Node, a DOM stub and `http.server`; only `e2e` and `cross` drive a browser (Playwright with the machine's Chrome, Brave, Chromium, Opera, Firefox and WebKit). `test/regression.sh` is the release gate: it runs everything with `--strict`, so a skipped browser scope fails.
 
 | Scope | Gate | Covers |
 | :--- | :--- | :--- |
